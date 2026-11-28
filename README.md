@@ -8,15 +8,38 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: November 28, 2026 at 11:16 UTC.
+> Last updated: November 28, 2026 at 19:28 UTC.
 
 ## November 28, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46092530145)  
-Summary: 1 runs • 1 commits • 1 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46172636899), [2](https://github.com/ghostty-org/ghostty/actions/runs/46167766418), [3](https://github.com/ghostty-org/ghostty/actions/runs/46092530145)  
+Summary: 3 runs • 4 commits • 3 authors
 
 ### Changes
 
+- [`ef85c9c`](https://github.com/ghostty-org/ghostty/commit/ef85c9cad60caa9b4a9f14fc06868b969e2d74d8) Update VOUCHED list ([#15384](https://github.com/ghostty-org/ghostty/issues/15384)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15383#discussioncomment-19981835)
+  from @jcollie.
+  
+  Vouch: @LordVersA
+  ```
+- [`25c129e`](https://github.com/ghostty-org/ghostty/commit/25c129efae686a0d48c11232f0fd0493fc9c8452) simdutf: build with PIC for all musl ABIs ([@goetzc](https://github.com/goetzc))
+  ```text
+  The PIC check matched only .musl, so ARM hard-float builds using
+  .musleabihf compiled simdutf without PIC. The linker then rejected
+  ARM relocations when linking the archive into shared libghostty-vt.
+  ```
+- [`efa4104`](https://github.com/ghostty-org/ghostty/commit/efa410449f547fad0d686b7fbddba7e44d43d93c) simdutf: build with PIC for all musl ABIs ([#15376](https://github.com/ghostty-org/ghostty/issues/15376)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  The PIC check matched only .musl, so ARM hard-float builds using
+  .musleabihf compiled simdutf without PIC. The linker then rejected ARM
+  relocations when linking the archive into shared libghostty-vt.
+  
+  Test: verified with Zig 0.17.1 by cross-compiling simdutf in aarch64 for
+  ARMv7 hard float and linking the entire archive into a shared library.
+  ```
 - [`c4b980b`](https://github.com/ghostty-org/ghostty/commit/c4b980bff796ec248a395241593779c5bfa08a29) Update VOUCHED list ([#15378](https://github.com/ghostty-org/ghostty/issues/15378)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
   ```text
   Triggered by
