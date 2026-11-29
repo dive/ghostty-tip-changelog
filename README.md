@@ -8,15 +8,163 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: November 28, 2026 at 19:28 UTC.
+> Last updated: November 29, 2026 at 01:49 UTC.
 
 ## November 28, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46172636899), [2](https://github.com/ghostty-org/ghostty/actions/runs/46167766418), [3](https://github.com/ghostty-org/ghostty/actions/runs/46092530145)  
-Summary: 3 runs • 4 commits • 3 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46192690605), [2](https://github.com/ghostty-org/ghostty/actions/runs/46189854789), [3](https://github.com/ghostty-org/ghostty/actions/runs/46172636899), [4](https://github.com/ghostty-org/ghostty/actions/runs/46167766418), [5](https://github.com/ghostty-org/ghostty/actions/runs/46092530145)  
+Summary: 5 runs • 16 commits • 4 authors
 
 ### Changes
 
+- [`6927073`](https://github.com/ghostty-org/ghostty/commit/692707368e77f23c5baa49897cb1fd432aaf007c) datastruct: document that queue calls must share one Io ([@jparise](https://github.com/jparise))
+  ```text
+  BlockingQueue's push, pop and drain each take a std.Io, which they use
+  to lock and wait on the queue's mutex and condition variable. That's an
+  internal detail, so the caller might not consider it, and mixing Io
+  implementations on one queue would mean locking and waiting on the same
+  primitives.
+  
+  Every caller uses global.io() today, so this can't happen yet, but let's
+  document the requirement on BlockingQueue so it stays that way.
+  
+  Storing the Io in the queue would enforce this, but that would diverge
+  from std.Io's own primitives, which take an Io on every call, and
+  require changing every caller to guard against a mismatch that can't
+  currently occur.
+  ```
+- [`a69f456`](https://github.com/ghostty-org/ghostty/commit/a69f4562bcd594ff81bad5ea95c0e21dc26b67eb) datastruct: keep waiting in a forever push until there's room ([@jparise](https://github.com/jparise))
+  ```text
+  A push with the .forever timeout waited on the not-full condition once,
+  then gave up and returned 0 if the queue was still full. A wakeup
+  doesn't guarantee room: another producer can take the freed slot
+  first. Most callers ignore the return value, so the message was
+  silently lost, and any memory it owned leaked. The app mailbox, which
+  every surface's threads push into, is the most exposed.
+  
+  Loop on the wait until there's room, so a forever push always succeeds.
+  Timed pushes still return 0 if they wake to a full queue.
+  ```
+- [`59621b1`](https://github.com/ghostty-org/ghostty/commit/59621b15165ce39fb70cec6a3bfa991944c462db) datastruct: wake every waiting producer after a drain ([@jparise](https://github.com/jparise))
+  ```text
+  Draining a queue can free every slot, but it woke only one producer
+  waiting for room. The rest stayed asleep until a later pop or drain
+  woke them one at a time. Broadcast instead, so they can all fill the
+  space that the drain freed. A pop still wakes one, since it frees only
+  one slot.
+  ```
+- [`f842791`](https://github.com/ghostty-org/ghostty/commit/f842791021117b799a04ca88541340cbcb0558c1) app: identify surface messages by surface ID ([@jparise](https://github.com/jparise))
+  ```text
+  Surface messages carried a *Surface, and the app thread checked it with
+  hasSurface before handling the message. A message can outlive its
+  surface in the mailbox, and if a new surface was allocated at the same
+  address in the meantime, the check passed and the stale message was
+  delivered to the new surface. A stale close or child_exited would then
+  close the new surface or mark its child as exited.
+  
+  Messages now carry the surface's existing unique ID, which was already
+  used for IPC, and the app thread resolves it with findSurfaceByID. A
+  message for a surface that has gone away no longer matches anything
+  and is dropped. The surface mailbox reads the ID from its surface when
+  pushing, which is safe because the ID is set once at init and only the
+  surface's own threads push. GTK's present_surface now queues the ID it
+  was given instead of looking up the surface first.
+  ```
+- [`80d273a`](https://github.com/ghostty-org/ghostty/commit/80d273a70f59a30ea70a659e28f4eac2fa9ca836) app: document that a new window's parent must be alive ([@jparise](https://github.com/jparise))
+  ```text
+  Message.NewWindow still identifies its parent surface by pointer. That's
+  safe today because only direct calls to App.newWindow set it, while the
+  surface is known to be alive. A queued message can outlive its surface,
+  whose address can then be reused by a new one, so say that parent must
+  only be set on direct calls.
+  ```
+- [`264e630`](https://github.com/ghostty-org/ghostty/commit/264e630c03763be99decbfcbee287c84beaea50e) datastruct: make blocking queue producers wait until there's room ([#15389](https://github.com/ghostty-org/ghostty/issues/15389)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  A `.forever` push into a full `BlockingQueue` waited on the not-full
+  condition once, then returned 0 if the queue was still full. A wakeup
+  doesn't guarantee room: with several producers, another one can take
+  the freed slot first. Most callers ignore the return value, so the
+  message was silently dropped, and any memory it owned leaked. The app
+  mailbox, which every surface's threads push into, is the most exposed.
+  
+  This loops on the wait until there's room, so a `.forever` push always
+  succeeds. Time-limited pushes behave as before.
+  
+  It also makes a drain wake every waiting producer (`broadcast`) instead
+  of just one, since a drain can free every slot. Before, the remaining
+  producers stayed asleep until a later pop or drain.
+  
+  See #15388
+  ```
+- [`0a3174a`](https://github.com/ghostty-org/ghostty/commit/0a3174aff491a0e7d0b2796ea69fd4feb68fb1a6) datastruct: document that queue calls must share one Io ([#15385](https://github.com/ghostty-org/ghostty/issues/15385)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  BlockingQueue's push, pop and drain each take a std.Io, which they use
+  to lock and wait on the queue's mutex and condition variable. That's an
+  internal detail, so the caller might not consider it, and mixing Io
+  implementations on one queue would mean locking and waiting on the same
+  primitives.
+  
+  Every caller uses global.io() today, so this can't happen yet, but let's
+  document the requirement on BlockingQueue so it stays that way.
+  
+  Storing the Io in the queue would enforce this, but that would diverge
+  from std.Io's own primitives, which take an Io on every call, and
+  require changing every caller to guard against a mismatch that can't
+  currently occur.
+  ```
+- [`c77492e`](https://github.com/ghostty-org/ghostty/commit/c77492eff9408d68041a2c5aab4e9152fde4b151) app: identify surface messages by surface ID ([#15390](https://github.com/ghostty-org/ghostty/issues/15390)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Surface messages carried a *Surface, and the app thread checked it with
+  hasSurface before handling the message. A message can outlive its
+  surface in the mailbox, and if a new surface was allocated at the same
+  address in the meantime, the check passed and the stale message was
+  delivered to the new surface. A stale close or child_exited would then
+  close the new surface or mark its child as exited.
+  
+  Messages now carry the surface's existing unique ID, which was already
+  used for IPC, and the app thread resolves it with findSurfaceByID. A
+  message for a surface that has gone away no longer matches anything and
+  is dropped. The surface mailbox reads the ID from its surface when
+  pushing, which is safe because the ID is set once at init and only the
+  surface's own threads push. GTK's present_surface now queues the ID it
+  was given instead of looking up the surface first.
+  ```
+- [`dc62748`](https://github.com/ghostty-org/ghostty/commit/dc627484596c8338851cd64e5d44cf212c2700af) app: remove the unused close mailbox message ([@jparise](https://github.com/jparise))
+  ```text
+  App.Message.close asks the runtime to close a surface, but nothing has
+  sent it since surfaces stopped using the app mailbox (678bd0de0). Its
+  handler, App.closeSurface, had no other callers. The embedded runtime's
+  ghostty_surface_free calls its own App.closeSurface.
+  ```
+- [`f6a8f0b`](https://github.com/ghostty-org/ghostty/commit/f6a8f0b7183fef504c1f9987387287f95718e1e8) apprt: free surface message payloads that are never handled ([@jparise](https://github.com/jparise))
+  ```text
+  Some surface messages own heap memory that is freed when they're
+  handled: Kitty clipboard read and write requests, and large clipboard
+  writes or pwd changes. When the app thread dropped a message because its
+  surface had already closed, that memory was leaked. Messages still in
+  the app mailbox at shutdown were also leaked for the same reason.
+  
+  Add apprt.surface.Message.deinit, matching termio.Message.deinit, to
+  free whatever a message owns, and call it when dropping messages.
+  ```
+- [`860e1f4`](https://github.com/ghostty-org/ghostty/commit/860e1f4cc4dc6d08d8f96ae8eef86345c23dac0b) app: remove the unused close mailbox message ([#15387](https://github.com/ghostty-org/ghostty/issues/15387)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  App.Message.close asks the runtime to close a surface, but nothing has
+  sent it since surfaces stopped using the app mailbox (678bd0de0). Its
+  handler, App.closeSurface, had no other callers. The embedded runtime's
+  ghostty_surface_free calls its own App.closeSurface.
+  ```
+- [`0f886fe`](https://github.com/ghostty-org/ghostty/commit/0f886fe009cb0f3844148e3e3f074c9ae3b67f4e) apprt: free surface message payloads that are never handled ([#15388](https://github.com/ghostty-org/ghostty/issues/15388)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Some surface messages own heap memory that is freed when they're
+  handled: Kitty clipboard read and write requests, and large clipboard
+  writes or pwd changes. When the app thread dropped a message because its
+  surface had already closed, that memory was leaked. Messages still in
+  the app mailbox at shutdown were also leaked for the same reason.
+  
+  Add apprt.surface.Message.deinit, matching termio.Message.deinit, to
+  free whatever a message owns, and call it when dropping messages.
+  ```
 - [`ef85c9c`](https://github.com/ghostty-org/ghostty/commit/ef85c9cad60caa9b4a9f14fc06868b969e2d74d8) Update VOUCHED list ([#15384](https://github.com/ghostty-org/ghostty/issues/15384)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
   ```text
   Triggered by [discussion
@@ -1321,40 +1469,5 @@ Summary: 7 runs • 35 commits • 7 authors
   
   
   </details>
-  ```
-
-## November 22, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/45058933013), [2](https://github.com/ghostty-org/ghostty/actions/runs/44979798109)  
-Summary: 2 runs • 4 commits • 3 authors
-
-### Changes
-
-- [`c56b66e`](https://github.com/ghostty-org/ghostty/commit/c56b66e630daed7155c0df3c44ed13e4776b376d) ci: compare committed `.po` files in translation check ([@trag1c](https://github.com/trag1c))
-- [`4dd09c4`](https://github.com/ghostty-org/ghostty/commit/4dd09c4688ada3315daf235135b6cb15cacfa9a2) ci: compare committed `.po` files in translation check ([#15308](https://github.com/ghostty-org/ghostty/issues/15308)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Previously, a `.po` file that was missing strings from the template
-  could never fail CI, because the `msgcmp` loop ran on files that had
-  just been regenerated, and so only the initial `.pot` comparison was
-  actually doing something useful (though that by itself has been mostly
-  sufficient; it's moreso about correctness). Such cases are now caught.
-  
-  | Scenario                              | `main` | This PR |
-  | ------------------------------------- | :----: | :-----: |
-  | Do nothing                            | ✅     | ✅      |
-  | Delete an entry from a `.po` file     | ✅     | ❌      |
-  | Add to source, regen `.pot` only      | ✅     | ❌      |
-  | Remove from source, regen `.pot` only | ✅     | ❌      |
-  | Add to source, regen nothing          | ❌     | ❌      |
-  | Remove from source, regen nothing     | ✅     | ❌      |
-  
-  **AI disclosure:** Claude Haiku 5.5 brought this up. I verified its
-  claims and wrote the fix myself.
-  ```
-- [`3283674`](https://github.com/ghostty-org/ghostty/commit/328367470e915571a8e009117ef28c5ee1bac61a) deps: Update iTerm2 color schemes ([@mitchellh](https://github.com/mitchellh))
-- [`11ed660`](https://github.com/ghostty-org/ghostty/commit/11ed660d99fd0dd8dadcaf456db31b71f0f21beb) Update iTerm2 colorschemes ([#15311](https://github.com/ghostty-org/ghostty/issues/15311)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Upstream release:
-  https://github.com/mbadolato/iTerm2-Color-Schemes/releases/tag/release-20261116-150709-494b809
   ```
 
