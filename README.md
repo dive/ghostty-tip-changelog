@@ -8,7 +8,117 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: November 29, 2026 at 01:49 UTC.
+> Last updated: November 29, 2026 at 11:24 UTC.
+
+## November 29, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46252790093), [2](https://github.com/ghostty-org/ghostty/actions/runs/46219445431), [3](https://github.com/ghostty-org/ghostty/actions/runs/46216257356)  
+Summary: 3 runs • 8 commits • 4 authors
+
+### Changes
+
+- [`e86374c`](https://github.com/ghostty-org/ghostty/commit/e86374ce0dfb636ff0b59841129f8c552d821078) apprt/gtk: implement toggle_background_opacity action ([@vancluever](https://github.com/vancluever))
+  ```text
+  This adds GTK support for the toggle_background_opacity action.
+  Incidentally, we already had everything we needed for this through the
+  "background" class in the Window widget, and were already using it on
+  fully opaque backgrounds (e.g., when "background-opacity" was 1 or
+  higher).
+  
+  Tested with background image and quick terminal as well.
+  ```
+- [`6161561`](https://github.com/ghostty-org/ghostty/commit/61615615db7a6908a5e91d4eee14bce34f30bdf5) apprt/gtk: implement toggle_background_opacity action ([#15397](https://github.com/ghostty-org/ghostty/issues/15397)) ([@pluiedev](https://github.com/pluiedev))
+  ```text
+  Fixes #5047
+  Supersedes #15375
+  
+  This adds GTK support for the `toggle_background_opacity` action.
+  Incidentally, we already had everything we needed for this through the
+  `background` class in the `Window` widget, and were already using it on
+  fully opaque backgrounds (e.g., when `background-opacity` was 1 or
+  higher).
+  
+  Tested with background image (note: not depicted in demo) and quick
+  terminal as well.
+  
+  Demo attached:
+  
+  
+  https://github.com/user-attachments/assets/2e911c36-4312-4afe-b0cd-480db39f5bab
+  ```
+- [`b234212`](https://github.com/ghostty-org/ghostty/commit/b234212a285e6708322d7afb32b01e4723d5c4d6) deps: Update iTerm2 color schemes ([@mitchellh](https://github.com/mitchellh))
+- [`67e367f`](https://github.com/ghostty-org/ghostty/commit/67e367f85da54d576cd6bdf28bf0b3c137259895) Update iTerm2 colorschemes ([#15395](https://github.com/ghostty-org/ghostty/issues/15395)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Upstream release:
+  https://github.com/mbadolato/iTerm2-Color-Schemes/releases/tag/release-20261123-150633-c7fd7a8
+  ```
+- [`c83edf1`](https://github.com/ghostty-org/ghostty/commit/c83edf15b4db2509acbef503236dd5fbe17fb2a5) terminal/kitty: drag and drop drag source ([@jcollie](https://github.com/jcollie))
+  ```text
+  Programs could not start drags out of the terminal at all. They can now
+  offer drags with pre-sent data, images, and data requested during the
+  drag, which reach the embedder through a protocol-independent drag
+  effect. Without one, drag offers are refused as before. As with drops,
+  the protocol module maps its events to the drag effect's and native drag
+  activity back to the protocol, so every embedder shares the mapping.
+  
+  kitty's clients send base64 streams without padding, which the shared
+  streaming decoder rejected, so it gains an unpadded finish for drag
+  streams to end with.
+  ```
+- [`f4150d5`](https://github.com/ghostty-org/ghostty/commit/f4150d54d254e2363123bb9c6d7f8ea377959a3a) terminal/kitty: limit buffered drag data across all MIME types ([@jcollie](https://github.com/jcollie))
+  ```text
+  The limit on drag data received after the drag started was checked for
+  each MIME type on its own. An offer can list thousands of types, and
+  the client may send data for any of them without being asked, as kitty
+  allows, so the total held for the embedder had no bound. Keep a running
+  count of the unread bytes across all of the drag's types and apply the
+  limit to that.
+  ```
+- [`2886e02`](https://github.com/ghostty-org/ghostty/commit/2886e02817dbf699d4eb877c8af3c8dc1ada9de0) terminal/kitty: let the embedder set the drag memory limits ([@jcollie](https://github.com/jcollie))
+  ```text
+  The limits on a drag's pre-sent data, images, and buffered data were
+  fixed at 64MB each, which is a lot for some embedders. Put them in a
+  Limits struct the terminal holds and handleCommand applies to every
+  command, defaulting to the current values. Exceeding a limit cancels
+  the drag, since the protocol has no way to make the client wait, so an
+  embedder lowering the buffered limit needs to take data promptly.
+  ```
+- [`bea8a51`](https://github.com/ghostty-org/ghostty/commit/bea8a51681a93ddd8e9e6364ed4729d715e88bd1) terminal/kitty: drag and drop drag source ([#15307](https://github.com/ghostty-org/ghostty/issues/15307)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Programs could not start drags out of the terminal at all. They can now
+  offer drags with pre-sent data, images, and data requested during the
+  drag, which reach the embedder through a protocol-independent drag
+  effect. Without one, drag offers are refused as before. As with drops,
+  the protocol module maps its events to the drag effect's and native drag
+  activity back to the protocol, so every embedder shares the mapping.
+  
+  kitty's clients send base64 streams without padding, which the shared
+  streaming decoder rejected, so it gains an unpadded finish for drag
+  streams to end with.
+  
+  The plan for this PR series is as follows:
+  
+  1. ~~Get current drop support in the Zig libghostty-vt API pulling data
+  lazily (this PR).
+      a. convert existing drop support to lazily read.
+  b. extract state that will be shared with drag support to a new shared
+  file
+  c. add a protocol-independent layer in case there's ever another DnD
+  protocol~~ (#14536)
+  2. Add drag support to the Zig libghostty-vt API. (this PR)
+  3. Add support to the C libghostty-vt API for drag & drop (including a C
+  example).
+  4. Run kitten dnd in CI.
+  5. Connect DnD into the apprt core.
+  6. Add support for DnD in the GTK apprt.
+  7. Add support for remote drops.
+  8. Add support for remote drags.
+  9. Wire the GTK apprt for remote drag & drop.
+  
+  Once 5 has been accomplished someone can add the macOS DnD support.
+  
+  AI disclosure: Claude Code was used in the preparation of this PR.
+  ```
 
 ## November 28, 2026
 
