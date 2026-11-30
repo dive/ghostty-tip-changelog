@@ -8,7 +8,17 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: November 30, 2026 at 02:23 UTC.
+> Last updated: November 30, 2026 at 12:50 UTC.
+
+## November 30, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46347560001)  
+Summary: 1 runs • 2 commits • 2 authors
+
+### Changes
+
+- [`9cea229`](https://github.com/ghostty-org/ghostty/commit/9cea229b81eb0c2002d49cf86379bec99bed5020) libghostty: add a Vercel rewrite for Rust docs ([@trag1c](https://github.com/trag1c))
+- [`4344d66`](https://github.com/ghostty-org/ghostty/commit/4344d66ff2b8c9d865bc648d5ae4f96abed3757a) libghostty: add a Vercel rewrite for Rust docs ([#15402](https://github.com/ghostty-org/ghostty/issues/15402)) ([@jcollie](https://github.com/jcollie))
 
 ## November 29, 2026
 
