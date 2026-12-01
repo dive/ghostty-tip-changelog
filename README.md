@@ -8,15 +8,495 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: November 30, 2026 at 12:50 UTC.
+> Last updated: December 1, 2026 at 05:25 UTC.
 
 ## November 30, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46347560001)  
-Summary: 1 runs • 2 commits • 2 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46512179483), [2](https://github.com/ghostty-org/ghostty/actions/runs/46481036176), [3](https://github.com/ghostty-org/ghostty/actions/runs/46347560001)  
+Summary: 3 runs • 26 commits • 3 authors
 
 ### Changes
 
+- [`97518dc`](https://github.com/ghostty-org/ghostty/commit/97518dc9dbf30e330bbc319e79ad2f4fcdd2c1e2) a11y: add the accessibility text snapshot and its offset math ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Two GTK-free modules that the GTK apprt will build on. They live in
+  their own src/a11y package rather than in the apprt so the viewport walk
+  and the offset arithmetic can be unit tested directly, without standing
+  up a live surface and an AT-SPI bus.
+  
+  `text.zig` walks a terminal viewport into a flat UTF-8 buffer: one line
+  per row, rows joined by '\n', trailing blanks on a row dropped and
+  interior blanks kept as spaces so columns still line up. Alongside the
+  text it records how many screen columns each codepoint occupies, which is
+  the only point where that is knowable — a double-width character is one
+  codepoint across two cells and a combining mark is a codepoint across
+  none, and neither can be recovered from the text afterwards without
+  guessing at the terminal's configured grapheme-width method.
+  
+  `offsets.zig` navigates that snapshot: byte/codepoint conversion, grid
+  and widget-space mapping, and the minimal diff between two snapshots.
+  Every offset an AT client sees is in codepoints rather than bytes, which
+  is the source of every historical crash in this area, so the arithmetic
+  lives in one tested place and the C integer types stay at the boundary.
+  Codepoint counting goes through a new simdutf `count_utf8` binding in
+  src/simd, 44-59x faster than a scalar loop on viewport-sized buffers,
+  with a scalar fallback for builds without SIMD.
+  
+  The diff is the load-bearing part. An AT client does not re-read the
+  buffer when it changes; it applies the insert/remove events to the copy
+  it already holds. So the property that matters is not that each event is
+  plausible but that replaying them reproduces the new text exactly, and
+  that is what the round-trip tests assert — by name for the shapes we emit
+  deliberately, and over 3000 generated viewports containing multi-byte
+  rows, characters that share leading bytes, and emoji.
+  ```
+- [`efbf6a7`](https://github.com/ghostty-org/ghostty/commit/efbf6a779fd2a5d9f82eb0e088eaedce7b03a81a) bench: measure the accessibility snapshot walk ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  The GTK apprt rebuilds this snapshot while holding the renderer mutex, so
+  like ScreenClone it is a lock holder that costs the IO thread directly.
+  
+  Two modes mirror the two real per-frame paths: `probe` is the change gate
+  every rendered frame pays, and `text` is the full rebuild only a frame
+  that actually changed pays. `noop` iterates the same rows building
+  nothing, to separate iteration overhead from the work.
+  
+  On this machine, ReleaseFast, best of three:
+  
+      probe   4.0us at 30x80    12.3us at 60x200
+      text    5.4us at 30x80    15.6us at 60x200
+  ```
+- [`0c49094`](https://github.com/ghostty-org/ghostty/commit/0c49094a7c9d3dcefd4d6688d0aa5dab5f7c4c94) gtk: identify the application to AT-SPI ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  The AT-SPI bridge reads g_get_prgname() for the application object's
+  Name property and g_get_application_name() for its Description. We set
+  neither, so we appear on the accessibility bus as "Unnamed" and screen
+  readers cannot locate us by name. Set both before any GTK or libadwaita
+  initialization, since g_set_application_name is one-shot and the
+  earliest setter wins.
+  
+  Visible in accerciser without a screen reader installed.
+  ```
+- [`0122158`](https://github.com/ghostty-org/ghostty/commit/01221584a439df010de98d3287d39fc18ead6bf4) gtk: set the accessible roles for windows and surfaces ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Screen readers locate a window by looking for a frame at the top of an
+  application's accessible tree, and pick how to present a widget from
+  its role.
+  
+  GhosttyWindow passes the `window` role as a construct-time property.
+  Setting it with gtk_widget_class_set_accessible_role does not propagate
+  to the AT context, which goes on reporting the default `widget` role —
+  AT-SPI "filler" — so a screen reader finds no frame and has nothing to
+  descend into. The quick terminal builds its instance directly and needs
+  the same seed.
+  
+  GhosttySurface sets the `terminal` role (added in GTK 4.14) at the
+  class level, so screen readers like Orca know to handle the widget as a
+  terminal.
+  
+  Both are visible in accerciser without a screen reader installed.
+  ```
+- [`c94a3f2`](https://github.com/ghostty-org/ghostty/commit/c94a3f26c0eddb0e3795c49dff96062318dff9ba) gtk: move focus and key handling from the render surface to the surface ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  A screen reader's flat review reads from the focused accessible object.
+  The focusable widget inside a surface was the bare render surface, which
+  has a generic role and will never carry a text interface, so focusing it
+  hands an AT client nothing to read. Make GhosttySurface itself the
+  focusable widget and move the focus and key event controllers up to it,
+  so the object that takes focus is the one with the `terminal` role and,
+  in the next commit, the accessible text.
+  
+  This is the change in this series most likely to affect sighted users:
+  it relocates click-to-focus and key routing, so click-drag selection,
+  middle-click paste, and focusing a split by clicking it deserve a look
+  from someone who can see the pointer.
+  ```
+- [`8927f06`](https://github.com/ghostty-org/ghostty/commit/8927f0605088630d303a5176f9f0c5d853aa6e86) gtk: expose terminal contents via GtkAccessibleText ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Implement the read side of GtkAccessibleText on GhosttySurface, which is
+  what lets Orca and other AT-SPI clients read a Ghostty terminal at all.
+  The surface serves its viewport as text, reports where the cursor is,
+  resolves points to offsets and offsets to on-screen rectangles, and emits
+  change events as the terminal produces output.
+  
+  Change events are gated twice, because getting this wrong is the
+  difference between a usable terminal and an unusable one. A cheap probe
+  rebuilds only the text and compares it against the last notified snapshot,
+  so an unchanged frame does no work beyond that; and when something did
+  change, the diff is reduced to the smallest remove/insert pair that
+  describes it. Emitting the whole viewport per frame makes a screen reader
+  spin in a read-interrupt-read loop and never finish a sentence, and
+  emitting it per keystroke makes Orca's terminal script read typing echo as
+  command output.
+  
+  The probe runs once per frame that reaches the screen. RenderSurface
+  gains a `present` signal, emitted from `snapshot` when it takes a new
+  frame from the renderer's queue, so the probe stays on the main thread
+  and a redraw with no new frame costs nothing.
+  
+  Extents are reported per row in widget coordinates. Flat review groups
+  zones into lines by their Y coordinate, so rows that report the same Y
+  collapse into one line; and Ghostty draws in device pixels, so on a
+  scaled display the numbers have to be converted or every row claims to be
+  larger than it is and rows fall outside the widget and get dropped.
+  
+  Selection, text attributes and links are not implemented here. GTK's
+  default_init installs implementations for those slots that decline, and
+  the two it does not cover are null-checked by their public wrappers, so
+  they read to a client as "this object has no selection / no attributes"
+  rather than crashing the bridge.
+  ```
+- [`fe31464`](https://github.com/ghostty-org/ghostty/commit/fe31464971139b21c19aae230035aec6264bc238) a11y: build the text snapshot through a std.Io.Writer ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Review feedback from pluiedev: taking a *std.ArrayList(u8) ties `build`
+  to one buffer implementation. Take a *std.Io.Writer for the text and
+  for the per-codepoint widths, which also drops the allocator parameter,
+  since a writer owns its own growth.
+  
+  The walk now counts the bytes it writes itself, because a writer has no
+  stream position to ask for. `cursor_byte` keeps its meaning for every
+  existing caller: they all start from an empty buffer.
+  
+  Callers that retain buffers across frames wrap them with
+  std.Io.Writer.Allocating.fromArrayList and take the memory back on
+  exit, so the per-frame probe keeps its retained capacity and its
+  no-allocation steady state.
+  ```
+- [`d8e648e`](https://github.com/ghostty-org/ghostty/commit/d8e648ea41e5545262674a2f9707385fc9c97635) gtk: refresh the measured probe cost in the frameRendered comment ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  The numbers now match the benchmark run posted on the PR: the same
+  ghostty-bench +a11y-text --mode=probe methodology, measured after the
+  std.Io.Writer change, came out lower than the earlier run the comment
+  recorded.
+  ```
+- [`5acb04d`](https://github.com/ghostty-org/ghostty/commit/5acb04d3af8b89539851633f22059bc3f9597fb6) unicode: move the generic UTF-8 codepoint helpers out of a11y ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Review feedback on the accessibility PR: the codepoint length, count
+  and index helpers in src/a11y/offsets.zig are generic UTF-8 arithmetic,
+  not accessibility logic. Move them (plus the continuation-byte
+  predicate) to src/unicode/utf8.zig so the a11y package only carries the
+  offset math that is specific to AT-SPI.
+  
+  No behavior change: the helpers keep their totality contract (a stray
+  continuation byte advances one byte rather than erroring).
+  ```
+- [`dae28e9`](https://github.com/ghostty-org/ghostty/commit/dae28e9b63e57b764af30f70ea4e09e3fa6f43a6) gtk: keep the search overlay's focus and keys away from the terminal ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Moving the focus and key controllers from the render surface up to the
+  surface put the search overlay inside their reach, where before it was
+  a sibling.
+  
+  Keys the search entry did not consume bubbled up to the surface's key
+  controller and were sent to the pty. Run the controller in the target
+  phase so it only sees keys aimed at the surface itself.
+  
+  EventControllerFocus's enter and leave fire when focus enters or leaves
+  the widget or any descendant, so moving focus into the search entry
+  never told the terminal it had lost focus: no focus-out report, and the
+  cursor and bell kept behaving as if the terminal were focused. Follow
+  `is-focus` instead, which is true only while the surface itself holds
+  focus.
+  ```
+- [`3d795f1`](https://github.com/ghostty-org/ghostty/commit/3d795f16bcbeda410d600e665c59a25f38c444fc) gtk: expose the surface's overlays to assistive technologies ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  The surface overrode `get_first_accessible_child` to return nothing, so
+  that the render surface and the purely visual overlays would not clutter
+  object navigation and flat review. That also hid everything a screen
+  reader user needs to reach: the search entry and its buttons, the
+  "process exited" banner, the read-only badge, and the key table and
+  progress overlays.
+  
+  Drop the override and let GTK walk the widget tree. Hidden overlays are
+  already left out, since GTK marks unmapped widgets hidden. The render
+  surface and the decorative overlays (bell border, unfocused-split dim,
+  drag handle, drop target highlight) get the presentation role, which
+  removes them from the tree.
+  ```
+- [`a1f095c`](https://github.com/ghostty-org/ghostty/commit/a1f095c76c8f40a1cb01a4a930130c427b3f5ebb) gtk: diff the first change event against what the client read ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Change events are diffed against the last notified snapshot, but the
+  text a client read before any notification was never recorded. The
+  first rendered frame after an AT client attached diffed against "" and
+  reported the whole viewport, which the client already had, as inserted
+  at offset 0.
+  
+  Record the first text served from `refreshCache` as the baseline, so the
+  first event carries only what changed since the client read it.
+  ```
+- [`860b6c7`](https://github.com/ghostty-org/ghostty/commit/860b6c7f62c33749b308173159e9f40866b3b1a1) unicode: require valid UTF-8 in countUtf8 and count with std ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  simdutf's count_utf8 does not validate, so its result on malformed
+  input is unspecified. Say so: countUtf8 now asserts valid UTF-8 (checked
+  in safe builds), and the scalar path is std.unicode.utf8CountCodepoints,
+  which makes the old cross-check in the test redundant.
+  
+  The a11y callers only pass text they encoded themselves with
+  std.unicode.utf8Encode, sliced on codepoint boundaries.
+  ```
+- [`e50f722`](https://github.com/ghostty-org/ghostty/commit/e50f72233ae04c27a2daaafc3c041389e192b4eb) a11y: drop redundant casts and look-alike characters from the tests ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  expectEqual resolves the expected and actual types together, so the
+  @as wrappers around the expected literals are noise. The past-the-end
+  cpToByte check now uses maxInt(usize) rather than an arbitrary 99.
+  
+  The box-drawing characters U+2502 and U+251C are easy to misread as
+  ASCII punctuation. The utf8 helper test only needed some three-byte
+  codepoint, so it uses the euro sign. The diff tests need exactly that
+  pair, since they share their two leading bytes, so they spell them as
+  \u{} escapes with their names.
+  ```
+- [`71baee5`](https://github.com/ghostty-org/ghostty/commit/71baee560bae2b999cd2c957abb44495542216a9) a11y: build the text snapshot with the terminal's formatter ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Replace the hand-written viewport walk with the terminal's own
+  plain-text formatter (PageListFormatter over the viewport), as review
+  asked, rather than keeping a second plain-text renderer.
+  
+  The formatter's byte-to-cell map gives what an AT client needs on top
+  of the text: the columns each codepoint covers come from the cell each
+  byte maps to, and the caret comes from matching the cursor's column
+  against those widths. Blank rows at the bottom, which the formatter
+  drops, are put back so the line index stays the row index.
+  
+  The cursor's row now comes from its viewport position. The old walk
+  compared the viewport row with the cursor's row in the active area, so
+  the caret landed on the wrong line once the user scrolled back.
+  
+  The snapshot always carries widths and the caret now, so the benchmark
+  has one mode for it. Per build, ReleaseFast: 6.2us at 30x80, 16.8us at
+  60x200, 33.1us at 87x383, against 5.3, 15.1 and 30.8 for the old
+  text-only probe.
+  ```
+- [`f9fa3a2`](https://github.com/ghostty-org/ghostty/commit/f9fa3a2a0b04a28671ad91cb120e5b531ac47c4b) gtk: build one snapshot per frame and serve it as the cache ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  The change check built the viewport text, and a frame that changed
+  then built it a second time for the cache. Now the frame builds one
+  snapshot, text, widths and caret, compares it with the cache and, if
+  it differs, swaps it in.
+  
+  The cache is also the baseline change events are diffed against, so
+  there is no separate copy of the last notified text any more. Before,
+  an unchanged frame marked the cache fresh after comparing the screen
+  with that copy, not with the cache, so nothing guaranteed the two
+  agreed. Now the cache only changes on a frame, where the change is
+  announced, or on a client's own read, so it is always what the client
+  last saw.
+  
+  The remove event is emitted while the cache still holds the old text
+  and the insert after the swap. This replaces pointing the cache at the
+  old copy for the remove, and the remove now gets the old text's widths
+  too.
+  ```
+- [`f49ced0`](https://github.com/ghostty-org/ghostty/commit/f49ced00be72d02d372b79e8ea114c6d0e42826b) gtk: check painted frames for a11y changes from an idle callback ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  The render surface's present signal fires inside GTK's snapshot vfunc,
+  and the change check, which takes the renderer mutex, builds the
+  viewport snapshot and emits AT-SPI events, ran right there. Schedule it
+  on an idle callback instead, as review asked. Frames painted before it
+  runs share one check.
+  
+  The idle runs at default priority, the same as the D-Bus traffic the
+  events go out with, so a busy bus cannot hold it back the way it would
+  hold back a default-idle source. The source is removed when the surface
+  is finalized.
+  ```
+- [`abf84e5`](https://github.com/ghostty-org/ghostty/commit/abf84e56c11fe18dd86a4898f0cf35ce1145179d) gtk: serve the live screen to reads of a surface that is not painted ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Frames are what check the a11y cache against the screen, and a surface
+  GTK does not paint gets none: a background tab, a minimized window, a
+  window the compositor covers. Its cache kept the screen from when it
+  was hidden while the program behind it kept printing, and an AT client
+  reading it got the old screen.
+  
+  A read now rebuilds the cache when the surface is unmapped or its
+  window suspended, or when a frame the renderer pushed has gone
+  unpainted for a quarter of a second, which catches a window that stops
+  being painted without GTK unmapping anything. Such a surface pays a
+  build per read and nothing is announced for it; the client reads the
+  change itself. Change events still diff against the cache, so once the
+  surface is painted again only what changed after the last read is
+  announced.
+  ```
+- [`cf34d3d`](https://github.com/ghostty-org/ghostty/commit/cf34d3d246c736e361f79aab9fe2ff473c4c020f) a11y: give a word the spaces after it, so runs of spaces resolve ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Word lookups returned just the word, bounded by spaces on both sides,
+  so an offset in the middle of a run of spaces, as in "foo   bar",
+  got an empty range. Stepping word by word continues from the end of
+  the last range, which then sat on the spaces, so a client could stall
+  there or announce nothing.
+  
+  Use GTK's word granularity instead: from the start of the current word
+  to the start of the next one. The spaces after a word belong to it, an
+  offset in them resolves to that word, and every range ends past its
+  offset. A row stays a hard boundary: its newline ends the range of its
+  last word, and spaces at the start of a row with no word before them
+  form a range of their own.
+  ```
+- [`fa0e5ec`](https://github.com/ghostty-org/ghostty/commit/fa0e5ec38e8337ccc3b353d8ac5d86e55b24f746) gtk: drop the GTK 4.16 check for the a11y text extents ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Ghostty requires GTK 4.18 now (#14330), so get_extents and get_offset
+  always exist in the interface and can be installed unconditionally.
+  ```
+- [`4289e2c`](https://github.com/ghostty-org/ghostty/commit/4289e2c5227caea972ab672122344a908948873f) a11y: shorten the comments and name the offset units ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Most comments explained history or a11y internals that a reader of
+  the code does not need. Keep what a function does and any reason the
+  code does not show.
+  
+  Add ByteOffset, CodepointOffset and GridCoordinate aliases in
+  offsets.zig, so signatures say which unit they take.
+  
+  Also fix comments that were wrong: text.zig said trailing spaces are
+  dropped, the scrollback caret test described the cursor as on screen,
+  and the test helpers named emit functions that no longer exist.
+  ```
+- [`a3d8530`](https://github.com/ghostty-org/ghostty/commit/a3d8530d2fb3d4ccef551cd92f2267d2daa0c267) gtk: implement GtkAccessibleText for the terminal surface ([#13779](https://github.com/ghostty-org/ghostty/issues/13779)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  This PR is a first step toward making Ghostty usable for blind users on
+  Linux.
+  
+  Screen reader accessibility was requested in
+  https://github.com/ghostty-org/ghostty/discussions/2351. I opened a
+  vouch
+  request for this work in
+  https://github.com/ghostty-org/ghostty/discussions/13746, which jcollie
+  granted. The staged PR order described there starts with this
+  one.
+  
+  ### What this PR does
+  
+  With this change the Orca screen reader can read the terminal viewport:
+  the
+  visible text, the cursor position, hit-testing between screen points and
+  text
+  offsets, per-row rectangles so flat review works, and change events as
+  output
+  arrives so Orca can announce what changed.
+  
+  ### What it contains
+  
+  - `src/apprt/a11y_text.zig` and `src/apprt/a11y_offsets.zig`: the
+  snapshot
+    walk and the offset math. Both are GTK-free and unit tested.
+  - `src/benchmark/A11yText.zig`: a benchmark for the snapshot walk and
+  for the
+    per-frame change probe.
+  - The `GtkAccessibleText` implementation on `GhosttySurface`.
+  - Application and window identity for AT-SPI, so the window is announced
+  with
+    a name and the right role instead of as an unnamed object.
+  
+  ### Performance
+  
+  The per-frame work is a cheap change probe, not a rebuild: 6.7us at
+  30x80 and
+  17.6us at 60x200. A full snapshot rebuild costs 9.5us and 23.2us
+  respectively
+  and only runs when the probe reports that the contents actually changed.
+  
+  To reproduce, against a ReleaseFast build:
+  
+  ghostty-gen +styled --seed=42 --style-rate=0.3 | head -c 4000000 >
+  corpus
+      ghostty-bench +a11y-text --mode=probe --terminal-rows=30 \
+          --terminal-cols=80 --loops=1000 --data=corpus
+  
+  Those figures are hyperfine medians over 10 runs after 3 warmups.
+  
+  The probe only runs once an AT client has queried the surface at least
+  once,
+  and only on frames that surface actually renders, so an idle terminal
+  and a
+  terminal nobody is inspecting both cost nothing.
+  
+  I deliberately did not gate this on focus. With splits, that would
+  silence a
+  build running in the other half of the window. Whether to speak an
+  unfocused
+  terminal is the AT client's policy call, not ours to pre-empt by
+  withholding
+  the events. There is a comment in `glareaRender` explaining this, and
+  why
+  `org.a11y.Status.IsEnabled` is not the gate it looks like either.
+  
+  ### GTK versions
+  
+  `get_extents` and `get_offset` were added to
+  `GtkAccessibleTextInterface` in
+  GTK 4.16. `G_DEFINE_INTERFACE` allocates the vtable at the running GTK's
+  `sizeof`, so writing those two slots unconditionally would write past
+  the
+  allocation on an older runtime. They are installed only when the running
+  GTK
+  is 4.16 or newer. Everything else in the interface is 4.14, and the
+  public
+  wrappers for those two null-check, so on 4.14 they simply do not
+  participate.
+  
+  ### Testing
+  
+  48 unit tests across the two new modules, 42 of them in
+  `a11y_offsets.zig`.
+  
+  The one that matters most is a 3000 iteration round-trip fuzz test. It
+  replays
+  the change events we emit against a model of the AT client's own copy of
+  the
+  text and asserts the two never diverge. That test is why I trust the
+  diff.
+  
+  Beyond the unit tests I have been driving this daily with Orca and a
+  braille
+  display.
+  
+  ### One thing I cannot test myself
+  
+  I am blind, so I cannot verify mouse behaviour.
+  
+  The change I would most like a sighted reviewer to look at is
+  `src/apprt/gtk/ui/1.2/surface.blp`: focus and both event controllers
+  move from
+  the inner `GLArea` up to `GhosttySurface`. That move is what makes the
+  surface
+  an accessible focus target, but it is also the part of this diff most
+  likely
+  to break things for sighted users. The four things need checking:
+  
+  1. Clicking a surface focuses it.
+  2. Click-drag selection copies to PRIMARY.
+  3. Middle-click pastes.
+  4. Clicking an unfocused split focuses it.
+  
+  ### What is not in this PR
+  
+  Selection, text attributes, and links, in that order.
+  
+  ### Test harness
+  
+  I have an end-to-end harness on my `gtk-accessibility-poc` branch:
+  pytest
+  driving a real Ghostty window over AT-SPI under Xvfb. 41 tests, 36 of
+  them
+  passing against this branch; the 5 failures are all features deferred to
+  the
+  later PRs (attributes, selection, set_caret).
+  
+  I left it out here because it needs a display server, so it would have
+  to be
+  opt-in and disabled in CI, the same shape as the existing macOS XCUITest
+  suite. Happy to submit it separately if you want it.
+  
+  ## AI Usage Disclosure
+  
+  This change was developed with heavy assistance from Claude Code
+  (Anthropic). I direct the design and behavior and Claude Code writes
+  most of the Zig under my review. All code was reviewed, built, and
+  tested by me before submission, including daily use with Orca and a
+  braille display.
+  ```
+- [`24d0ef5`](https://github.com/ghostty-org/ghostty/commit/24d0ef58f3544822ac5849ceed2e57f350eb1de9) libghostty: replace redirect with a rewrite for base Rust docs URL ([@trag1c](https://github.com/trag1c))
+- [`9779086`](https://github.com/ghostty-org/ghostty/commit/977908682e481598c867a1852f6cf54aef407f7f) libghostty: replace redirect with a rewrite for base Rust docs URL ([#15407](https://github.com/ghostty-org/ghostty/issues/15407)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Everything but the base path works fine.
+  ```
 - [`9cea229`](https://github.com/ghostty-org/ghostty/commit/9cea229b81eb0c2002d49cf86379bec99bed5020) libghostty: add a Vercel rewrite for Rust docs ([@trag1c](https://github.com/trag1c))
 - [`4344d66`](https://github.com/ghostty-org/ghostty/commit/4344d66ff2b8c9d865bc648d5ae4f96abed3757a) libghostty: add a Vercel rewrite for Rust docs ([#15402](https://github.com/ghostty-org/ghostty/issues/15402)) ([@jcollie](https://github.com/jcollie))
 
@@ -1134,261 +1614,5 @@ Summary: 5 runs • 19 commits • 6 authors
   dialog into the GTK test root.
   
   AI disclosure: Claude Code was used in the preparation of this PR.
-  ```
-
-## November 24, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/45511088642), [2](https://github.com/ghostty-org/ghostty/actions/runs/45457981464), [3](https://github.com/ghostty-org/ghostty/actions/runs/45447070333), [4](https://github.com/ghostty-org/ghostty/actions/runs/45443043723), [5](https://github.com/ghostty-org/ghostty/actions/runs/45315443751)  
-Summary: 5 runs • 12 commits • 4 authors
-
-### Changes
-
-- [`aeceee1`](https://github.com/ghostty-org/ghostty/commit/aeceee152f534e53b99c38590b230df0b9697948) fix(i18n/ja_JP): update Japanese translation ([@clavinjune](https://github.com/clavinjune))
-- [`64a6fed`](https://github.com/ghostty-org/ghostty/commit/64a6fedfd26d1fa687733f9f411db5eb8e205ebe) bump for lib-vt 1.0.3-dev ([@mitchellh](https://github.com/mitchellh))
-- [`ee1ceb2`](https://github.com/ghostty-org/ghostty/commit/ee1ceb20da187f9bbc3e018bd405dd948b2be7e5) fix(i18n/ja_JP): update Japanese translation ([#15336](https://github.com/ghostty-org/ghostty/issues/15336)) ([@trag1c](https://github.com/trag1c))
-- [`5e48fe3`](https://github.com/ghostty-org/ghostty/commit/5e48fe30295bdd499c8c631236aa7869992515be) build: lower minimum required version to 0.17.0 ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  We don't NEED 0.17.1, so we should support environments that have any
-  0.17.x. This was caught during an audit prior to a new libghostty-vt
-  release. We shouldn't force that ecosystem to update Zig versions here.
-  ```
-- [`16c7a73`](https://github.com/ghostty-org/ghostty/commit/16c7a734648011d0e4a6bf763e2f4e2f3bd27d8a) build: lower minimum required version to 0.17.0 ([#15339](https://github.com/ghostty-org/ghostty/issues/15339)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  We don't NEED 0.17.1, so we should support environments that have any
-  0.17.x. This was caught during an audit prior to a new libghostty-vt
-  release. We shouldn't force that ecosystem to update Zig versions here.
-  
-  Our builds and CI still run 0.17.1.
-  ```
-- [`573c4a2`](https://github.com/ghostty-org/ghostty/commit/573c4a21e02311ae87844af26b6a7a179f82858e) libghostty-vt: v1.0.2 ([@mitchellh](https://github.com/mitchellh))
-- [`7a1dbc2`](https://github.com/ghostty-org/ghostty/commit/7a1dbc2152f6cc71a4f1ffe873f4f9def4f28b3d) font: skin tone modifiers imply emoji presentation for shaping ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  See #15315 #15337
-  
-  UTS #51 says a skin tone modifier implies emoji presentation for its
-  base, with no VS16 needed. The shaper only looked for VS15 and VS16,
-  so these clusters had no preference and took the first font that had
-  every code point. If the first codepoint (such as U+1F590) defaults to
-  text, then the whole thing stayed text.
-  
-  A modifier now asks for emoji presentation like VS16 does. Unlike
-  VS16, it is only a preference: if no font supports the cluster as an
-  emoji, we search again with no preference, so a font setup with no
-  color emoji font still draws the cluster as text instead of a
-  replacement character.
-  
-  macOS was never affected since Apple Color Emoji is the only emoji
-  fallback there, and it resolves the same way before and after.
-  ```
-- [`65f9061`](https://github.com/ghostty-org/ghostty/commit/65f90613a9551c7136d78a97ba680a37f2c14b8c) font: skin tone modifiers imply emoji presentation for shaping ([#15338](https://github.com/ghostty-org/ghostty/issues/15338)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  See #15315 #15337
-  
-  UTS #51 says a skin tone modifier implies emoji presentation for its
-  base, with no VS16 needed. The shaper only looked for VS15 and VS16, so
-  these clusters had no preference and took the first font that had every
-  code point. If the first codepoint (such as U+1F590) defaults to text,
-  then the whole thing stayed text.
-  
-  A modifier now asks for emoji presentation like VS16 does. Unlike VS16,
-  it is only a preference: if no font supports the cluster as an emoji, we
-  search again with no preference, so a font setup with no color emoji
-  font still draws the cluster as text instead of a replacement character.
-  
-  macOS was never affected since Apple Color Emoji is the only emoji
-  fallback there, and it resolves the same way before and after.
-  
-  **AI usage:** Opus helped run the tests as well as do graphical runs for
-  me with screenshots across platforms.
-  ```
-- [`a0e3e25`](https://github.com/ghostty-org/ghostty/commit/a0e3e2592646d3dbc6cea7fe7051171e86f1c666) unicode: a skin tone modifier widens its grapheme cluster ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  Fixes #15315
-  
-  With grapheme clustering (mode 2027), a skin tone modifier
-  (U+1F3FB through U+1F3FF) after an emoji that is drawn as text by
-  default left the cluster 1 cell wide. For example, U+261D U+1F3FB
-  (index pointing up, light skin tone) took 1 cell, while U+261D U+FE0F
-  took 2. A modifier asks for the emoji form of its base (UTS #51,
-  section 2.4), so it should widen the cluster just like VS16 does.
-  
-  This is free, this just modifies our LUT and doesn't change any of the
-  actual print logic. I ran benchmarks to verify though.
-  ```
-- [`77c2f8b`](https://github.com/ghostty-org/ghostty/commit/77c2f8b9f706c9e7692de8eecb86c759ddc6dbc8) unicode: a skin tone modifier widens its grapheme cluster ([#15337](https://github.com/ghostty-org/ghostty/issues/15337)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  Fixes #15315
-  
-  With grapheme clustering (mode 2027), a skin tone modifier (U+1F3FB
-  through U+1F3FF) after an emoji that is drawn as text by default left
-  the cluster 1 cell wide. For example, U+261D U+1F3FB (index pointing up,
-  light skin tone) took 1 cell, while U+261D U+FE0F took 2. A modifier
-  asks for the emoji form of its base (UTS #51, section 2.4), so it should
-  widen the cluster just like VS16 does.
-  
-  Note uucode does the right thing here because it applies this logic in
-  its width function. We don't use that because we use a LUT, and our LUT
-  didn't handle this property properly.
-  
-  This is free, this just modifies our LUT and doesn't change any of the
-  actual print logic. I ran benchmarks to verify though.
-  ```
-- [`7059ea9`](https://github.com/ghostty-org/ghostty/commit/7059ea928cbe495c3da61397be8e06399c33f715) build(deps): bump cachix/install-nix-action from 31.11.5 to 32.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
-  ```text
-  Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.11.5 to 32.0.0.
-  - [Release notes](https://github.com/cachix/install-nix-action/releases)
-  - [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-  - [Commits](https://github.com/cachix/install-nix-action/compare/3dc140bfc76c49fbd4dd958429132e3746bcb086...bb0495a1086c46893eee56f32fd192dfe4a15bb9)
-  
-  ---
-  updated-dependencies:
-  - dependency-name: cachix/install-nix-action
-    dependency-version: 32.0.0
-    dependency-type: direct:production
-    update-type: version-update:semver-major
-  ...
-  ```
-- [`167acf0`](https://github.com/ghostty-org/ghostty/commit/167acf0c4e3c29c1037c4fa935dfe5c053e04849) build(deps): bump cachix/install-nix-action from 31.11.5 to 32.0.0 ([#15329](https://github.com/ghostty-org/ghostty/issues/15329)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  Bumps
-  [cachix/install-nix-action](https://github.com/cachix/install-nix-action)
-  from 31.11.5 to 32.0.0.
-  <details>
-  <summary>Release notes</summary>
-  <p><em>Sourced from <a
-  href="https://github.com/cachix/install-nix-action/releases">cachix/install-nix-action's
-  releases</a>.</em></p>
-  <blockquote>
-  <h2>v32.0.0</h2>
-  <h2>Breaking changes</h2>
-  <ul>
-  <li>Drop support for <code>x86_64-darwin</code> (Intel Macs).
-  Nix no longer provides installers and binaries for this platform.
-  Older Nix releases (&lt; 2.36) can still be installed by setting
-  <code>install_url</code>, but this action no longer tests against the
-  platform.</li>
-  </ul>
-  <h2>What's Changed</h2>
-  <ul>
-  <li>nix: 2.35.6 -&gt; 2.36.0 by <a
-  href="https://github.com/github-actions"><code>@​github-actions</code></a>[bot]
-  in <a
-  href="https://redirect.github.com/cachix/install-nix-action/pull/288">cachix/install-nix-action#288</a>
-  Release notes: <a
-  href="https://discourse.nixos.org/t/nix-2-36-0-released/81345">https://discourse.nixos.org/t/nix-2-36-0-released/81345</a>
-  <a
-  href="https://github.com/NixOS/nix/compare/2.35.6...2.36.0">https://github.com/NixOS/nix/compare/2.35.6...2.36.0</a></li>
-  </ul>
-  <p><strong>Full Changelog</strong>: <a
-  href="https://github.com/cachix/install-nix-action/compare/v31.11.5...v32.0.0">https://github.com/cachix/install-nix-action/compare/v31.11.5...v32.0.0</a></p>
-  </blockquote>
-  </details>
-  <details>
-  <summary>Changelog</summary>
-  <p><em>Sourced from <a
-  href="https://github.com/cachix/install-nix-action/blob/master/RELEASE.md">cachix/install-nix-action's
-  changelog</a>.</em></p>
-  <blockquote>
-  <h1>Release</h1>
-  <p>As of v31, releases of this action follow Semantic Versioning.</p>
-  <h3>Publishing a new release</h3>
-  <h4>Publish the release</h4>
-  <p>Draft <a
-  href="https://github.com/cachix/install-nix-action/releases">a new
-  release on GitHub</a>:</p>
-  <ul>
-  <li>In <code>Choose a tag</code>, create a new tag, like
-  <code>v32.0.0</code>, following semver.</li>
-  <li>Click <code>Generate release notes</code>.</li>
-  <li><code>Set as the latest release</code> should be selected
-  automatically.</li>
-  <li>Publish release</li>
-  </ul>
-  <h4>Update the major tag</h4>
-  <p>The major tag, like <code>v32</code>, allows downstream users to
-  opt-in to automatic non-breaking updates.</p>
-  <p>This process follows GitHub's own guidelines:
-  <a
-  href="https://github.com/actions/toolkit/blob/main/docs/action-versioning.md">https://github.com/actions/toolkit/blob/main/docs/action-versioning.md</a></p>
-  <h5>Fetch the latest tags</h5>
-  <pre><code>git pull --tags --force
-  </code></pre>
-  <h5>Move the tag</h5>
-  <pre><code>git tag -fa v32
-  </code></pre>
-  <pre><code>git push origin v32 --force
-  </code></pre>
-  <h4>Update the release notes for the major tag</h4>
-  <p>Find the release on GitHub: <a
-  href="https://github.com/cachix/install-nix-action/releases">https://github.com/cachix/install-nix-action/releases</a></p>
-  <p>Edit the release and click <code>Generate release notes</code>.
-  Edit the formatting and publish.</p>
-  </blockquote>
-  </details>
-  <details>
-  <summary>Commits</summary>
-  <ul>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/bb0495a1086c46893eee56f32fd192dfe4a15bb9"><code>bb0495a</code></a>
-  docs: bump v31 -&gt; v32</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/48ee3e5ae067ae2bb929cce004084bc74e1edfc7"><code>48ee3e5</code></a>
-  ci: bump pinned actions</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/e32e2cb6c76c7320968aa550ec16f80167b1dfb5"><code>e32e2cb</code></a>
-  docs: bump action versions in README</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/00bbf4d7087036fe23c1a44c11055447c60edb31"><code>00bbf4d</code></a>
-  breaking: drop support for x86_64-darwin</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/3546cc0ab361ed3b839171fd3984533b608ec6cf"><code>3546cc0</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/cachix/install-nix-action/issues/288">#288</a>
-  from cachix/create-pull-request/patch</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/e224a58dbd8cd5d9687bc4a1936bd554da152c1b"><code>e224a58</code></a>
-  nix: 2.35.6 -&gt; 2.36.0</li>
-  <li>See full diff in <a
-  href="https://github.com/cachix/install-nix-action/compare/3dc140bfc76c49fbd4dd958429132e3746bcb086...bb0495a1086c46893eee56f32fd192dfe4a15bb9">compare
-  view</a></li>
-  </ul>
-  </details>
-  <br />
-  
-  
-  [![Dependabot compatibility
-  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=31.11.5&new-version=32.0.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-  
-  Dependabot will resolve any conflicts with this PR as long as you don't
-  alter it yourself. You can also trigger a rebase manually by commenting
-  `@dependabot rebase`.
-  
-  [//]: # (dependabot-automerge-start)
-  [//]: # (dependabot-automerge-end)
-  
-  ---
-  
-  <details>
-  <summary>Dependabot commands and options</summary>
-  <br />
-  
-  You can trigger Dependabot actions by commenting on this PR:
-  - `@dependabot rebase` will rebase this PR
-  - `@dependabot recreate` will recreate this PR, overwriting any edits
-  that have been made to it
-  - `@dependabot show <dependency name> ignore conditions` will show all
-  of the ignore conditions of the specified dependency
-  - `@dependabot ignore this major version` will close this PR and stop
-  Dependabot creating any more for this major version (unless you reopen
-  the PR or upgrade to it yourself)
-  - `@dependabot ignore this minor version` will close this PR and stop
-  Dependabot creating any more for this minor version (unless you reopen
-  the PR or upgrade to it yourself)
-  - `@dependabot ignore this dependency` will close this PR and stop
-  Dependabot creating any more for this dependency (unless you reopen the
-  PR or upgrade to it yourself)
-  
-  
-  </details>
   ```
 
