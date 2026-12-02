@@ -8,7 +8,162 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 1, 2026 at 05:25 UTC.
+> Last updated: December 2, 2026 at 00:59 UTC.
+
+## December 1, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46709924247), [2](https://github.com/ghostty-org/ghostty/actions/runs/46708537773), [3](https://github.com/ghostty-org/ghostty/actions/runs/46699706445), [4](https://github.com/ghostty-org/ghostty/actions/runs/46686648393), [5](https://github.com/ghostty-org/ghostty/actions/runs/46671758561), [6](https://github.com/ghostty-org/ghostty/actions/runs/46611725911)  
+Summary: 6 runs • 14 commits • 7 authors
+
+### Changes
+
+- [`69722b9`](https://github.com/ghostty-org/ghostty/commit/69722b9e8db99056eb19cbd707b8b0ca73ce834d) Update VOUCHED list ([#15427](https://github.com/ghostty-org/ghostty/issues/15427)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/14735#discussioncomment-20060426)
+  from @jcollie.
+  
+  Vouch: @Zingzy
+  ```
+- [`bd17625`](https://github.com/ghostty-org/ghostty/commit/bd176255e0482cebb92054264d51edfc30fe3067) Update VOUCHED list ([#15425](https://github.com/ghostty-org/ghostty/issues/15425)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15366#discussioncomment-20060331)
+  from @jcollie.
+  
+  Vouch: @RoggerFabri
+  ```
+- [`17e0116`](https://github.com/ghostty-org/ghostty/commit/17e01166ebc05df27843bf1cafca419cab34f3b7) Fix incorrect comment about auto-update-channel ([@cammeresi](https://github.com/cammeresi))
+  ```text
+  Although a mere comment, this falsehood is repeated on the web site.
+  ```
+- [`fccc556`](https://github.com/ghostty-org/ghostty/commit/fccc556dba373b7caf567eb4624f6df9522b29e3) Fix incorrect comment about auto-update-channel ([#15331](https://github.com/ghostty-org/ghostty/issues/15331)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Although a mere comment, this falsehood is repeated on the web site.
+  
+  AI advertisement: After I read this statement on the web site, I
+  wondered why it was true, so I put the question to Claude, who responded
+  that it was NOT true, so I tested it myself and found Claude to be
+  correct. Claude suggested replacement verbiage, which was of course
+  terrible, so I edited the words myself.
+  ```
+- [`e744eb5`](https://github.com/ghostty-org/ghostty/commit/e744eb5090dba393eb76a63853b3d230e1902f9a) config/url: drop redundant nested quantifier in IPv6 URL pattern ([@Huge](https://github.com/Huge))
+  ```text
+  The inner `(?:[:0-9a-fA-F]*)+` in ipv6_url_pattern repeats the same
+  class as the leading `+`, so it matches nothing extra but makes
+  Oniguruma backtrack quadratically on a `[` followed by a long hex/colon
+  run with no closing `]`. `\[[:0-9a-fA-F]+\]` matches the same strings
+  and is linear.
+  
+  The full URL regex is still quadratic on such input because of the
+  path branches; that is left for a separate change.
+  
+  Reported-by: BS.ehlas.cz
+  ```
+- [`b1341f0`](https://github.com/ghostty-org/ghostty/commit/b1341f00af6736b0da3c204acfdee27f9ab80a67) config/url: drop redundant nested quantifier in IPv6 URL pattern ([#14905](https://github.com/ghostty-org/ghostty/issues/14905)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  `ipv6_url_pattern` is `\[[:0-9a-fA-F]+(?:[:0-9a-fA-F]*)+\]...`. The
+  inner `(?:[:0-9a-fA-F]*)+` repeats the same class as the leading `+`, so
+  it adds nothing to what matches but makes Oniguruma backtrack
+  quadratically on a `[` followed by a long hex/colon run with no closing
+  `]`. This drops the inner group; `\[[:0-9a-fA-F]+\]` matches the same
+  strings.
+  
+  Measured with Oniguruma as built by `zig build test` (Debug),
+  `re.search` on `"http://[" ++ "a" ** n`:
+  
+  | pattern | n = 1000 | n = 4000 |
+  | --- | --- | --- |
+  | IPv6 sub-pattern, before | 40 ms | 696 ms |
+  | IPv6 sub-pattern, after | 0.2 ms | 0.3 ms |
+  | scheme branch, before | 45 ms | 666 ms |
+  | scheme branch, after | 0.1 ms | 0.4 ms |
+  
+  The scheme branch also gets slow on input that does match, e.g.
+  `http://x[aaaa...` (749 ms at n = 4000, 0.8 ms after).
+  
+  The full `url.regex` stays quadratic on this input after this change, it
+  only gets faster (n = 1000: 118 ms to 65 ms; n = 10000: 12.3 s to 7.7
+  s). The rest comes from the path branches
+  (`rooted_or_relative_path_branch|bare_relative_path_branch`), which take
+  about 1.3 s at n = 4000 on `http://[aaaa...` by themselves. I left that
+  out of this PR.
+  
+  The regex only runs while link highlighting is active (Ctrl/Cmd held,
+  per the default `hover_mods`), over the viewport text.
+  
+  The new `no_match_cases` entry checks that an unclosed bracket does not
+  match; it is too short to catch a timing regression.
+  
+  Tested: `zig build test -Dtest-filter="url regex"` (78 passed), `zig fmt
+  --check src/config/url.zig`.
+  
+  AI disclosure: written with AI coding assistants( namely Antigravity and
+  a bit of Opus for the timing measurements). I reviewed the change and
+  the numbers myself.
+  ```
+- [`fbe48cc`](https://github.com/ghostty-org/ghostty/commit/fbe48ccccd16be7abb98b40b27a4d22f2fa7c210) gtk,opengl: export frames top row first to fix blurry text ([@montmejat](https://github.com/montmejat))
+- [`dc462f2`](https://github.com/ghostty-org/ghostty/commit/dc462f2f8b4903a7f8125e9def37b4ef3648d2e0) opengl: keep CPU readback independent of the export blit ([@montmejat](https://github.com/montmejat))
+- [`6c61e58`](https://github.com/ghostty-org/ghostty/commit/6c61e58493c067df632af886effd0fb5c3b4fab4) opengl: flip CPU readback on the GPU, fall back to a CPU flip ([@montmejat](https://github.com/montmejat))
+- [`357d2da`](https://github.com/ghostty-org/ghostty/commit/357d2dae4e87ea9f50349b607a65ca52a8ae1aef) gtk,opengl: export frames top row first to fix blurry text ([#15207](https://github.com/ghostty-org/ghostty/issues/15207)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  As discussed in
+  https://github.com/ghostty-org/ghostty/discussions/13911, the terminal
+  text can blur at fractional scales depending on the window layout. GTK
+  flipped the bottom-up OpenGL frame with a mirror transform, and the
+  pixel-snap offset was applied inside that mirror, moving the texture the
+  wrong way by up to half a pixel.
+  
+  My initial idea was to fix this pixel-snap offset as mentioned in the
+  discussion, however it was brought up (here
+  https://github.com/ghostty-org/ghostty/discussions/15077) that it could
+  be worth looking at the OpenGL render path instead. So this is what I
+  did, and indeed this approach seems cleaner to me :)
+  
+  This PR flips the frame in the OpenGL renderer instead, during the blit
+  into the export texture that already happens every frame. The CPU
+  readback fallback reads from the same flipped copy. GTK now draws the
+  frame as-is, and the snap lands it on a whole pixel.
+  
+  <img width="1740" height="770" alt="ghostty-blur-before-after"
+  src="https://github.com/user-attachments/assets/e0435bc3-e2b5-4c1b-a713-a37a941b76ca"
+  />
+  
+  Repro: 125% scale with `gtk-titlebar = false`. Tested on both the
+  `dmabuf` and CPU readback paths.
+  
+  *AI disclosure: written with Claude Code; I reviewed and understand all
+  of it.*
+  ```
+- [`21f96b6`](https://github.com/ghostty-org/ghostty/commit/21f96b6b5b6a7678c5a48865f73a26acffc79e72) opengl: log the error when DMABUF export fails ([@jcollie](https://github.com/jcollie))
+  ```text
+  Since #15358 the failure is logged once per surface instead of every
+  frame, so include the error to help diagnose why the export failed.
+  ```
+- [`51ec2c9`](https://github.com/ghostty-org/ghostty/commit/51ec2c94c4700e1201774bf260374a873a5aa9f9) gtk: set initial command palette focus on the dialog ([@alex19EP](https://github.com/alex19EP))
+  ```text
+  Set the search entry as the focus widget so AdwDialog applies
+  focus when it opens. With the manual focus grab after present,
+  AT-SPI could miss the initial focus event.
+  ```
+- [`6eafa6a`](https://github.com/ghostty-org/ghostty/commit/6eafa6a453376f9312b7c4391270d6d8f3c90ee2) gtk: set initial command palette focus on the dialog ([#15415](https://github.com/ghostty-org/ghostty/issues/15415)) ([@pluiedev](https://github.com/pluiedev))
+  ```text
+  Set the search entry as the focus widget so AdwDialog applies
+  focus when it opens. With the manual focus grab after present,
+  AT-SPI could miss the initial focus event.
+  
+  ## AI Usage Disclosure
+  
+  I used codex to Cherry pick this from my branch for blind users. Code
+  was reviewed and tested by me.
+  ```
+- [`7c727a2`](https://github.com/ghostty-org/ghostty/commit/7c727a2563c0f343ba6fc9a026b9cd73ba69d9f3) opengl: log the error when DMABUF export fails ([#15401](https://github.com/ghostty-org/ghostty/issues/15401)) ([@pluiedev](https://github.com/pluiedev))
+  ```text
+  Since #15358 the failure is logged once per surface instead of every
+  frame, so include the error to help diagnose why the export failed.
+  
+  AI disclosure: Claude Code was used in the preparation of this PR.
+  ```
 
 ## November 30, 2026
 
@@ -1451,168 +1606,5 @@ Summary: 3 runs • 6 commits • 4 authors
 - [`69023b8`](https://github.com/ghostty-org/ghostty/commit/69023b8169389ff57c9453b390691e543f5438e8) i18n: Added Dutch translation for tab colors ([#15341](https://github.com/ghostty-org/ghostty/issues/15341)) ([@mtak](https://github.com/mtak))
   ```text
   Added translations for new tab colors feature.
-  ```
-
-## November 25, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/45669916609), [2](https://github.com/ghostty-org/ghostty/actions/runs/45655415768), [3](https://github.com/ghostty-org/ghostty/actions/runs/45640498209), [4](https://github.com/ghostty-org/ghostty/actions/runs/45586322325), [5](https://github.com/ghostty-org/ghostty/actions/runs/45549462296)  
-Summary: 5 runs • 19 commits • 6 authors
-
-### Changes
-
-- [`6be3e37`](https://github.com/ghostty-org/ghostty/commit/6be3e37f320be45865e575cd58133f7842283f5e) gtk: wait for the bell test's pipelines before dropping them ([@jcollie](https://github.com/jcollie))
-  ```text
-  GTK's GStreamer backend unrefs its source element on dispose without
-  checking that it was created, which happens asynchronously. The test
-  dropped each MediaFile within milliseconds, logging a g_object_unref
-  critical. Wait until each stream is prepared or has failed first.
-  ```
-- [`b3f3248`](https://github.com/ghostty-org/ghostty/commit/b3f32483e02d724452249857b494584a83329f8e) gtk: wait for the bell test's pipelines before dropping them ([#15355](https://github.com/ghostty-org/ghostty/issues/15355)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  GTK's GStreamer backend unrefs its source element on dispose without
-  checking that it was created, which happens asynchronously. The test
-  dropped each MediaFile within milliseconds, logging a g_object_unref
-  critical. Wait until each stream is prepared or has failed first.
-  
-  AI disclosure: Claude Code was used in the preparation of this PR.
-  ```
-- [`107f448`](https://github.com/ghostty-org/ghostty/commit/107f44866c1af539f44f72a636c742fc1f604543) Update VOUCHED list ([#15356](https://github.com/ghostty-org/ghostty/issues/15356)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15349#discussioncomment-19897234)
-  from @jcollie.
-  
-  Vouch: @abhinavgautam01
-  ```
-- [`ee01281`](https://github.com/ghostty-org/ghostty/commit/ee01281f1bb4d7dbe2af97c72f771fc21c04a844) i18n: add missing Polish translations ([@trag1c](https://github.com/trag1c))
-- [`8fd700c`](https://github.com/ghostty-org/ghostty/commit/8fd700c872ba2e18bcf5760332d5c28a2f0c1fce) i18n: add missing Polish translations ([#15340](https://github.com/ghostty-org/ghostty/issues/15340)) ([@trag1c](https://github.com/trag1c))
-- [`70cee58`](https://github.com/ghostty-org/ghostty/commit/70cee5810605052227608295f2b097322d20e49b) valgrind: suppress definite leaks from the fontconfig init thread ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  This was from the new GTK tests we expose. These are out of control so
-  we shuld suppress like our other fontconfig leaks.
-  ```
-- [`b445ef1`](https://github.com/ghostty-org/ghostty/commit/b445ef1967621c9bde7c053dea4215094ab3b4b0) terminal: HTML formatter only links allowlist of OSC 8 URI schemes ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  The formatter now only writes the URI as the link target if it starts
-  with `http://`, `https://`, `mailto:` or `file://`. Any other link
-  keeps its text and its tag but points at `#`. This allowlist is based on
-  a broad survey of tools like Go's `html/template`, `ansi2html`,
-  `terminal-to-html` and others.
-  
-  Previously, the HTML formatter wrote the URI of an OSC 8 hyperlink
-  into the `href` exactly as sent on the pty. A program could print
-  
-      printf '\033]8;;javascript:alert(1)\033\\click me\033]8;;\033\\'
-  
-  and the HTML for that screen had `<a href="javascript:alert(1)">`.
-  Clicking that link in a browser runs the script in whatever origin the
-  HTML was opened from.
-  
-  `file://` is allowed with any host so that links from programs like
-  `ls --hyperlink` are kept, since those write `file://hostname/path`.
-  The tradeoff is that on Windows a `file://` link that specifies a host is
-  a network path, so following it connects to that host. Only Edge,
-  though. Chrome and Firefox reject it.
-  
-  This also fixes non-ASCII URIs in HTML output. Each byte of the URI was
-  written as its own character reference, so a URI with `café` in it
-  pointed at `cafÃ©` instead. Bytes outside printable ASCII are now
-  percent-encoded, which keeps the bytes the program sent whether or not
-  they are valid UTF-8.
-  ```
-- [`c50ec0b`](https://github.com/ghostty-org/ghostty/commit/c50ec0bb5549bcca37d8ea6f078676fa99734ea8) terminal: HTML formatter only links allowlist of OSC 8 URI schemes ([#15347](https://github.com/ghostty-org/ghostty/issues/15347)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  The formatter now only writes the URI as the link target if it starts
-  with `http://`, `https://`, `mailto:` or `file://`. Any other link keeps
-  its text and its tag but points at `#`. This allowlist is based on a
-  broad survey of tools like Go's `html/template`, `ansi2html`,
-  `terminal-to-html` and others.
-  
-  Previously, the HTML formatter wrote the URI of an OSC 8 hyperlink into
-  the `href` exactly as sent on the pty. A program could print
-  
-      printf '\033]8;;javascript:alert(1)\033\\click me\033]8;;\033\\'
-  
-  and the HTML for that screen had `<a href="javascript:alert(1)">`.
-  Clicking that link in a browser runs the script in whatever origin the
-  HTML was opened from.
-  
-  `file://` is allowed with any host so that links from programs like `ls
-  --hyperlink` are kept, since those write `file://hostname/path`. The
-  tradeoff is that on Windows a `file://` link that specifies a host is a
-  network path, so following it connects to that host. Only Edge, though.
-  Chrome and Firefox reject it.
-  
-  This also fixes non-ASCII URIs in HTML output. Each byte of the URI was
-  written as its own character reference, so a URI with `café` in it
-  pointed at `cafÃ©` instead. Bytes outside printable ASCII are now
-  percent-encoded, which keeps the bytes the program sent whether or not
-  they are valid UTF-8.
-  
-  **AI usage:** Opus for tests and Fable for adversarial validation.
-  ```
-- [`9fd1ebf`](https://github.com/ghostty-org/ghostty/commit/9fd1ebf21f04f81b0cc21ad28fcef91aa51b016f) gtk: skip display tests when GTK has no display ([@mitchellh](https://github.com/mitchellh))
-- [`c97b4d0`](https://github.com/ghostty-org/ghostty/commit/c97b4d0b26f114a5e2e96e9f9c9788d7fc42a7bc) i18n: Latvian color names and other string translations ([@EriksRemess](https://github.com/EriksRemess))
-- [`17e7851`](https://github.com/ghostty-org/ghostty/commit/17e7851f7b1a85a38eded59cc8a198bf8afc0808) fix(i18n/id_ID): update Bahasa Indonesia translation ([@clavinjune](https://github.com/clavinjune))
-- [`b78ea4c`](https://github.com/ghostty-org/ghostty/commit/b78ea4c69bc3aac5fb30d8830b47a528999fcf6d) fix(i18n/id_ID): update Bahasa Indonesia translation ([#15335](https://github.com/ghostty-org/ghostty/issues/15335)) ([@trag1c](https://github.com/trag1c))
-- [`57c8bb9`](https://github.com/ghostty-org/ghostty/commit/57c8bb9dbc97b416980d7c84483666a88245a5f7) i18n: Latvian color names and other string translations ([#15333](https://github.com/ghostty-org/ghostty/issues/15333)) ([@trag1c](https://github.com/trag1c))
-  ```text
-  Translated new tab color related strings in Latvian
-  ```
-- [`18c4192`](https://github.com/ghostty-org/ghostty/commit/18c4192f5238b0dd1b2cc9002f8d1e88c19f86fd) gtk: use adw.AccentColor directly for tab colors ([@jcollie](https://github.com/jcollie))
-  ```text
-  Replace the TabColor enum, a copy of adw.AccentColor plus `none`, with
-  `?adw.AccentColor`. Move swatch drawing into tab_color_swatch.zig.
-  
-  The old tests never ran, since class.zig's refAllDecls doesn't reach
-  class/. Replace them with a test of the dialog's choices and wire the
-  dialog into the GTK test root.
-  ```
-- [`f9704a3`](https://github.com/ghostty-org/ghostty/commit/f9704a382d9e6752e760cece09ead0b49f31929b) gtk: run tests in tab.zig, gsettings.zig and media.zig ([@jcollie](https://github.com/jcollie))
-  ```text
-  Their tests were never collected, since those files are only reached
-  through private imports. Import them from the GTK test blocks.
-  
-  That shows the bellMediaFile test could not pass: fromFilename needs the
-  file to exist and GtkMediaFile needs GTK initialized. Create the files in
-  a temporary directory, and skip when GTK cannot initialize.
-  ```
-- [`e6ad393`](https://github.com/ghostty-org/ghostty/commit/e6ad393d7917776914716b3fd474b96b67ae6e73) ci: download Zig from the community mirrors in the Debian build ([@jcollie](https://github.com/jcollie))
-  ```text
-  ziglang.org is slow enough at times to time out the Debian job. Add
-  download-zig.sh, which tries the community mirrors in random order with
-  ziglang.org last, skips slow ones, and verifies each download with
-  minisign, checking that the signature names the requested file.
-  ```
-- [`5f1681c`](https://github.com/ghostty-org/ghostty/commit/5f1681c3b5d7d989817c002f663ec6765986ca03) ci: download Zig from the community mirrors in the Debian build ([#15345](https://github.com/ghostty-org/ghostty/issues/15345)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  ziglang.org is slow enough at times to time out the Debian job. Add
-  download-zig.sh, which tries the community mirrors in random order with
-  ziglang.org last, skips slow ones, and verifies each download with
-  minisign, checking that the signature names the requested file.
-  
-  AI disclosure: Claude Code was used in the preparation of this PR.
-  ```
-- [`0b2a612`](https://github.com/ghostty-org/ghostty/commit/0b2a61201948f954e303a97c1fbc2453b17df8a7) gtk: run tests in tab.zig, gsettings.zig and media.zig ([#15344](https://github.com/ghostty-org/ghostty/issues/15344)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  Their tests were never collected, since those files are only reached
-  through private imports. Import them from the GTK test blocks.
-  
-  That shows the bellMediaFile test could not pass: fromFilename needs the
-  file to exist and GtkMediaFile needs GTK initialized. Create the files
-  in a temporary directory, and skip when GTK cannot initialize.
-  
-  AI disclosure: Claude Code was used in the preparation of this PR.
-  ```
-- [`10473f6`](https://github.com/ghostty-org/ghostty/commit/10473f62e2e5fc60e3098da9f28057e67b696135) gtk: use adw.AccentColor directly for tab colors ([#15343](https://github.com/ghostty-org/ghostty/issues/15343)) ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  Replace the TabColor enum, a copy of adw.AccentColor plus `none`, with
-  `?adw.AccentColor`. Move swatch drawing into tab_color_swatch.zig.
-  
-  The old tests never ran, since class.zig's refAllDecls doesn't reach
-  class/. Replace them with a test of the dialog's choices and wire the
-  dialog into the GTK test root.
-  
-  AI disclosure: Claude Code was used in the preparation of this PR.
   ```
 
