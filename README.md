@@ -8,7 +8,43 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 2, 2026 at 00:59 UTC.
+> Last updated: December 3, 2026 at 01:29 UTC.
+
+## December 2, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46906910000)  
+Summary: 1 runs • 2 commits • 2 authors
+
+### Changes
+
+- [`7bcb8c4`](https://github.com/ghostty-org/ghostty/commit/7bcb8c479812892f8f278a9cab8695fea42a9381) renderer: decode color glyphs before premultiplying ([@AnthonyZhOon](https://github.com/AnthonyZhOon))
+  ```text
+  FreeType and CoreText both supply premultiplied-alpha sRGB atlas entries,
+  these cannot use the graphics API sRGB decoding, which expects straight-alpha.
+  
+  We must directly upload the pixels which inverts our linear/native color decoding
+  in the shaders for Metal and OpenGL.
+  ```
+- [`6956bc6`](https://github.com/ghostty-org/ghostty/commit/6956bc6a0996d4bc6a42de4ccecc3ea0c7750709) renderer: decode color glyphs before premultiplying ([#14967](https://github.com/ghostty-org/ghostty/issues/14967)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  # AI Disclosure
+  Bug was brought up by an LLM, I asked for docs to cite and then
+  generated the code to fix it. I wrote the comments and commit
+  description.
+  
+  # Bug
+  While looking into fractional scaling blurriness, it was raised that we
+  decode srgb to rgba incorrectly as the font libraries provided
+  premulitplied-alpha while graphics api srgb formats do straight-alpha
+  decoding.
+  Checking the Freetype docs it emits in premultiplied sRGB while the
+  opengl upload of bgra -> srgba assumes straight alpha. Changing this to
+  a direct bgra -> rgba upload means we need to flip the conditional on
+  linear blending inside the shaders as well.
+  
+  CoreText on macos is also limited to providing premultiplied-alpha
+  Display-P3 (sRGB-encoded) so a similar issue happens there.
+  ```
 
 ## December 1, 2026
 
@@ -1548,63 +1584,5 @@ Summary: 1 runs • 5 commits • 3 authors
   
   
   </details>
-  ```
-
-## November 26, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/45911520331), [2](https://github.com/ghostty-org/ghostty/actions/runs/45803745959), [3](https://github.com/ghostty-org/ghostty/actions/runs/45727229222)  
-Summary: 3 runs • 6 commits • 4 authors
-
-### Changes
-
-- [`444ba97`](https://github.com/ghostty-org/ghostty/commit/444ba9781552bb9aa42cad8f91449c80e328eaf9) docs: update required blueprint-compiler version in HACKING.md ([@abhinavgautam01](https://github.com/abhinavgautam01))
-  ```text
-  The build has required blueprint-compiler 0.20.0 since 9573ecd03, but
-  HACKING.md still said 0.16.0.
-  ```
-- [`c6bac30`](https://github.com/ghostty-org/ghostty/commit/c6bac303bb9fb98e55250060d32ba1fb30ab1fe2) docs: update required blueprint-compiler version in HACKING.md ([#15359](https://github.com/ghostty-org/ghostty/issues/15359)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  I mentioned this in my vouch request #15349
-  
-  `HACKING.md` says building from a Git checkout needs
-  `blueprint-compiler` 0.16.0 or newer, but the build has required 0.20.0
-  since 9573ecd03 (`required_blueprint_version` in
-  `src/apprt/gtk/build/blueprint.zig`).
-  
-  The build's error message points people to `HACKING.md`, so anyone
-  following it with 0.16–0.19 still hits the "`blueprint-compiler` is the
-  wrong version" error... i ran into this myself while building on Ubuntu
-  26.04
-  
-  ### AI disclosure
-  
-  I used Claude Code to help confirm the mismatch and also verified it
-  myself, while setting it up on WSL.
-  ```
-- [`19da8d4`](https://github.com/ghostty-org/ghostty/commit/19da8d4c75b0f37d3cf53c3718d4538049c3f214) Update VOUCHED list ([#15368](https://github.com/ghostty-org/ghostty/issues/15368)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15367#discussioncomment-19935758)
-  from @pluiedev.
-  
-  Vouch: @tomups
-  ```
-- [`4ebafeb`](https://github.com/ghostty-org/ghostty/commit/4ebafeb70b3dde9de578040f90fa9d8c13dfa2d0) Update VOUCHED list ([#15362](https://github.com/ghostty-org/ghostty/issues/15362)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by
-  [comment](https://github.com/ghostty-org/ghostty/issues/15360#issuecomment-7189692822)
-  from @bo2themax.
-  
-  Vouch: @joariasl
-  ```
-- [`68bd03f`](https://github.com/ghostty-org/ghostty/commit/68bd03ffaf7be2c584d28780158c3a678d894e89) gtk: tidy tab color lifecycle ([@jcollie](https://github.com/jcollie))
-  ```text
-  Release the dialog's Tab reference in dispose rather than finalize.
-  Cache the indicator texture on the Tab so it is rendered only when the
-  color changes, not each time the tab is attached to a window.
-  ```
-- [`69023b8`](https://github.com/ghostty-org/ghostty/commit/69023b8169389ff57c9453b390691e543f5438e8) i18n: Added Dutch translation for tab colors ([#15341](https://github.com/ghostty-org/ghostty/issues/15341)) ([@mtak](https://github.com/mtak))
-  ```text
-  Added translations for new tab colors feature.
   ```
 
