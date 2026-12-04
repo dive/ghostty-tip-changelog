@@ -8,7 +8,287 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 4, 2026 at 03:50 UTC.
+> Last updated: December 4, 2026 at 14:13 UTC.
+
+## December 4, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47350820454), [2](https://github.com/ghostty-org/ghostty/actions/runs/47265989961)  
+Summary: 2 runs • 3 commits • 3 authors
+
+### Changes
+
+- [`8f4c3b6`](https://github.com/ghostty-org/ghostty/commit/8f4c3b61853a9554c2862f330790cf58605f5683) Update VOUCHED list ([#15476](https://github.com/ghostty-org/ghostty/issues/15476)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15473#discussioncomment-20138612)
+  from @jcollie.
+  
+  Vouch: @summuning
+  ```
+- [`d7170bf`](https://github.com/ghostty-org/ghostty/commit/d7170bf50f8f961bd8ac56b7f4e16e7f4774c683) build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5.
+  - [Release notes](https://github.com/softprops/action-gh-release/releases)
+  - [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+  - [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: softprops/action-gh-release
+    dependency-version: 3.0.5
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+  ```
+- [`0915660`](https://github.com/ghostty-org/ghostty/commit/09156609ea3c45b5c574c7d98f4806022e4f7cb7) build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 ([#15469](https://github.com/ghostty-org/ghostty/issues/15469)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Bumps
+  [softprops/action-gh-release](https://github.com/softprops/action-gh-release)
+  from 3.0.4 to 3.0.5.
+  <details>
+  <summary>Release notes</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/softprops/action-gh-release/releases">softprops/action-gh-release's
+  releases</a>.</em></p>
+  <blockquote>
+  <h2>v3.0.5</h2>
+  <p>Release reruns now replace generated notes instead of duplicating
+  them, and asset-only runs skip unchanged release metadata. Explicitly
+  requested edits still fail if GitHub denies them. Draft discovery avoids
+  downloading unrelated releases' asset lists, and overlapping file
+  patterns upload each matched path once.</p>
+  <ul>
+  <li>Notes and metadata: <a
+  href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>)
+  and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>),
+  integrated in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>.
+  With <code>generate_release_notes: true</code>, reruns replace existing
+  notes, including manual edits. Supply <code>body</code> or
+  <code>body_path</code> on each run to keep an introduction. Set
+  <code>append_body: true</code> only if you want the old text and another
+  generated block.</li>
+  <li>Draft lookup: <a
+  href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/834">#834</a>),
+  integrated in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/871">#871</a>.
+  A draft deleted by another job during lookup no longer hides other
+  matching drafts. Servers without a GraphQL endpoint retain a REST
+  fallback.</li>
+  <li>Overlapping globs: <a
+  href="https://github.com/simpleqt"><code>@​simpleqt</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/860">#860</a>).
+  This deduplicates matched paths, not distinct files with the same asset
+  name.</li>
+  <li>Documentation and maintenance: corrected CI badge by <a
+  href="https://github.com/sarankumar1325"><code>@​sarankumar1325</code></a>
+  (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/858">#858</a>);
+  dependency updates in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/870">#870</a>.</li>
+  </ul>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Changelog</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md">softprops/action-gh-release's
+  changelog</a>.</em></p>
+  <blockquote>
+  <h2>3.0.5</h2>
+  <p>Release reruns now replace generated notes instead of duplicating
+  them, and asset-only runs skip unchanged release metadata. Explicitly
+  requested edits still fail if GitHub denies them. Draft discovery avoids
+  downloading unrelated releases' asset lists, and overlapping file
+  patterns upload each matched path once.</p>
+  <ul>
+  <li>Notes and metadata: <a
+  href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>)
+  and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>),
+  integrated in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>.
+  With <code>generate_release_notes: true</code>, reruns replace existing
+  notes, including manual edits. Supply <code>body</code> or
+  <code>body_path</code> on each run to keep an introduction. Set
+  <code>append_body: true</code> only if you want the old text and another
+  generated block.</li>
+  <li>Draft lookup: <a
+  href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/834">#834</a>),
+  integrated in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/871">#871</a>.
+  A draft deleted by another job during lookup no longer hides other
+  matching drafts. Servers without a GraphQL endpoint retain a REST
+  fallback.</li>
+  <li>Overlapping globs: <a
+  href="https://github.com/simpleqt"><code>@​simpleqt</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/860">#860</a>).
+  This deduplicates matched paths, not distinct files with the same asset
+  name.</li>
+  <li>Documentation and maintenance: corrected CI badge by <a
+  href="https://github.com/sarankumar1325"><code>@​sarankumar1325</code></a>
+  (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/858">#858</a>);
+  dependency updates in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/870">#870</a>.</li>
+  </ul>
+  <h2>3.0.4</h2>
+  <ul>
+  <li>maintenance release with updated dependencies</li>
+  </ul>
+  <h2>3.0.3</h2>
+  <p><code>3.0.3</code> is a maintenance release with updated
+  dependencies. It also safely
+  classifies malformed GitHub API errors to avoid secondary failures (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/822">#822</a>).</p>
+  <h2>What's Changed</h2>
+  <h3>Bug fixes 🐛</h3>
+  <ul>
+  <li>fix: safely classify GitHub API errors by <a
+  href="https://github.com/chenrui333"><code>@​chenrui333</code></a> in <a
+  href="https://redirect.github.com/softprops/action-gh-release/pull/822">softprops/action-gh-release#822</a></li>
+  </ul>
+  <h3>Other Changes 🔄</h3>
+  <ul>
+  <li>dependency updates</li>
+  </ul>
+  <h2>3.0.2</h2>
+  <p><code>3.0.2</code> is a patch release focused on release reliability
+  and compatibility. It
+  reuses existing draft releases when publishing prereleases, supports
+  replacing
+  release assets on Gitea, hardens streamed asset uploads, and provides
+  clearer
+  release-creation diagnostics. It also includes TypeScript, coverage, and
+  tooling
+  maintenance merged since <code>3.0.1</code>.</p>
+  <p>This release fixes <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/795">#795</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/438">#438</a>,
+  and <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/803">#803</a>.
+  The upload transport hardening covers the
+  historical failure reported in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/790">#790</a>,
+  although current hosted Node 24 runners did
+  not reproduce it naturally. The diagnostics work is related to <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/786">#786</a>
+  and does not
+  claim a reproducible release-creation fix.</p>
+  <h2>What's Changed</h2>
+  <h3>Exciting New Features 🎉</h3>
+  <ul>
+  <li>feat: improve release error reporting and test coverage by <a
+  href="https://github.com/chenrui333"><code>@​chenrui333</code></a> in <a
+  href="https://redirect.github.com/softprops/action-gh-release/pull/813">softprops/action-gh-release#813</a></li>
+  </ul>
+  <h3>Bug fixes 🐛</h3>
+  <ul>
+  <li>fix: publish existing draft releases as prereleases by <a
+  href="https://github.com/godfengliang"><code>@​godfengliang</code></a>
+  in <a
+  href="https://redirect.github.com/softprops/action-gh-release/pull/801">softprops/action-gh-release#801</a></li>
+  </ul>
+  <!-- raw HTML omitted -->
+  </blockquote>
+  <p>... (truncated)</p>
+  </details>
+  <details>
+  <summary>Commits</summary>
+  <ul>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/88b783939ccdbabad21b9a37510aed7fad5f2e60"><code>88b7839</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/874">#874</a>
+  from softprops/fix-disappearing-release-candidate</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/bbaf5033302ba51dbd76d0e1ca500955eacbe6c0"><code>bbaf503</code></a>
+  fix: continue lookup when a matching draft has disappeared</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/58c181c365cc00df39e8b26b650d11bdd50863b2"><code>58c181c</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/873">#873</a>
+  from softprops/release-3.0.5</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/515c106ee6152544e99d9a344752b11080ea4a86"><code>515c106</code></a>
+  release 3.0.5</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/ee3ec8fedbb38f2a7e529e1494b43286d12fb136"><code>ee3ec8f</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/860">#860</a>
+  from simpleqt/fix/dedupe-overlapping-file-patterns</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/bf90d3b6d359b29ba51914f2226c123dffd15ac7"><code>bf90d3b</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/858">#858</a>
+  from sarankumar1325/docs/fix-readme-ci-badge</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/45a868eabf7681898b2be252339ee36813f5dab2"><code>45a868e</code></a>
+  Merge updated release lookup and metadata handling into the overlap
+  fix</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/8f0b0bad505fbdff5185a9ca4da9e3c0d5228978"><code>8f0b0ba</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/871">#871</a>
+  from softprops/triagelookup-834</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/a7097a7c2a8302f334380bf1d75d832839828d96"><code>a7097a7</code></a>
+  Merge commit '5ab500f55b5715f3603106d792676d1fe357d5ae' into
+  triagelookup-834</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/5ab500f55b5715f3603106d792676d1fe357d5ae"><code>5ab500f</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>
+  from softprops/triagemeta-notes</li>
+  <li>Additional commits viewable in <a
+  href="https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60">compare
+  view</a></li>
+  </ul>
+  </details>
+  <br />
+  
+  
+  [![Dependabot compatibility
+  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=softprops/action-gh-release&package-manager=github_actions&previous-version=3.0.4&new-version=3.0.5)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+  
+  Dependabot will resolve any conflicts with this PR as long as you don't
+  alter it yourself. You can also trigger a rebase manually by commenting
+  `@dependabot rebase`.
+  
+  [//]: # (dependabot-automerge-start)
+  [//]: # (dependabot-automerge-end)
+  
+  ---
+  
+  <details>
+  <summary>Dependabot commands and options</summary>
+  <br />
+  
+  You can trigger Dependabot actions by commenting on this PR:
+  - `@dependabot rebase` will rebase this PR
+  - `@dependabot recreate` will recreate this PR, overwriting any edits
+  that have been made to it
+  - `@dependabot show <dependency name> ignore conditions` will show all
+  of the ignore conditions of the specified dependency
+  - `@dependabot ignore this major version` will close this PR and stop
+  Dependabot creating any more for this major version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this minor version` will close this PR and stop
+  Dependabot creating any more for this minor version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this dependency` will close this PR and stop
+  Dependabot creating any more for this dependency (unless you reopen the
+  PR or upgrade to it yourself)
+  
+  
+  </details>
+  ```
 
 ## December 3, 2026
 
