@@ -8,7 +8,87 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 3, 2026 at 01:29 UTC.
+> Last updated: December 4, 2026 at 03:50 UTC.
+
+## December 3, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47212509172), [2](https://github.com/ghostty-org/ghostty/actions/runs/47024479953)  
+Summary: 2 runs • 12 commits • 3 authors
+
+### Changes
+
+- [`f07f402`](https://github.com/ghostty-org/ghostty/commit/f07f402c4e520ad87ba6f12cf7d233570397560b) config: add window-close-tab-focus option ([@nicolaair](https://github.com/nicolaair))
+- [`5db68af`](https://github.com/ghostty-org/ghostty/commit/5db68afc1036bcf09a3a577b0e40d043e631e921) gtk: honor window-close-tab-focus when closing a tab ([@nicolaair](https://github.com/nicolaair))
+- [`16885fc`](https://github.com/ghostty-org/ghostty/commit/16885fc3742345c0e738bfa4e96e1d1d85238a46) macos: read window-close-tab-focus config ([@nicolaair](https://github.com/nicolaair))
+- [`139cdac`](https://github.com/ghostty-org/ghostty/commit/139cdace56b4a4fdd8508fe4e3453c85d7fcb229) macos: honor window-close-tab-focus when closing a tab ([@nicolaair](https://github.com/nicolaair))
+- [`ed26321`](https://github.com/ghostty-org/ghostty/commit/ed263217c4e454b13d4bc8bdc165405a8c538a01) Merge branch 'ghostty-org:main' into feat/window-close-tab-focus ([@nicolaair](https://github.com/nicolaair))
+- [`146cb73`](https://github.com/ghostty-org/ghostty/commit/146cb736303cd07e6039afc3efff69d41b92002a) config: mark window-close-tab-focus as available since 1.4.0 ([@nicolaair](https://github.com/nicolaair))
+- [`92eda8b`](https://github.com/ghostty-org/ghostty/commit/92eda8b621737c3913ad9523b7316f84f254d26c) window-close-tab-focus: rename values to left/right, address review ([@nicolaair](https://github.com/nicolaair))
+  ```text
+  - Rename `next`/`previous` to `right`/`left`; `previous` could be read
+    as a last-active tab behavior.
+  - gtk: drop the always-true `confirm` parameter from `finishCloseTab`.
+  - macos: move tab selection into `selectTabBeforeClosing()` and also
+    call it when the surface tree becomes empty in `surfaceTreeDidChange`.
+  ```
+- [`fe69f4a`](https://github.com/ghostty-org/ghostty/commit/fe69f4a7fe02bec0bf51028ee9bfd205bb5ac393) macos: select the neighbor tab with makeKeyAndOrderFront ([@nicolaair](https://github.com/nicolaair))
+  ```text
+  Setting `tabGroup.selectedWindow` can raise an Objective-C exception and
+  may leave the new tab without keyboard focus. Select it the same way
+  goto_tab does instead.
+  
+  Also drop the extra call from `surfaceTreeDidChange`: the tree only
+  becomes empty there when the whole window is closing.
+  ```
+- [`4141b4f`](https://github.com/ghostty-org/ghostty/commit/4141b4f138acacf28b0b816ee287dbaae01dc92d) gtk: mirror window-close-tab-focus in right-to-left layouts ([@nicolaair](https://github.com/nicolaair))
+  ```text
+  In right-to-left locales the tab bar is mirrored, so the tab before the
+  closed one in order is on the right. Check the widget direction so
+  `left` and `right` always refer to the side shown on screen, and
+  document that.
+  ```
+- [`bd5d0eb`](https://github.com/ghostty-org/ghostty/commit/bd5d0ebc943d0647d5c65d2b173ea4e00a4badb6) config: mark window-close-tab-focus as available since 1.5.0 ([@nicolaair](https://github.com/nicolaair))
+- [`3e18912`](https://github.com/ghostty-org/ghostty/commit/3e189128c8b94f3a32394a4399d61923c0e57b93) config: add window-close-tab-focus option ([#14370](https://github.com/ghostty-org/ghostty/issues/14370)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Adds a `window-close-tab-focus` config option that controls which tab
+  gets focus after the focused tab is closed:
+  - `right` (default) — focus the tab to the right, today's behavior;
+  - `left` — focus the tab to the left.
+  
+  Left and right follow the tab bar as displayed, so on GTK they're
+  flipped in right-to-left locales where the tab bar is mirrored. If the
+  closed tab has no neighbor in the chosen direction, focus falls back to
+  the only available one. Closing a tab that isn't focused never changes
+  focus. Implemented for macOS (AppKit tab group) and GTK (AdwTabView).
+  Sits next to `window-new-tab-position`.
+  
+  Discussion: #12741. Vouch: #14209.
+  Testing: `zig build test` passes on macOS and Linux, including a Config
+  test for the option. On macOS I built the app and closed tabs with
+  `close_tab`, `exit`, closing the surface, a command exiting on its own
+  and killing the shell, with both values, and checked by hand that the
+  newly selected tab gets keyboard focus. On GTK I ran Ghostty on Debian
+  13 (X11) with both values in English and Hebrew locales, closing tabs
+  via `exit`, `close_tab`, `close_surface` and a command exiting on its
+  own; the expected tab gets selected and receives keyboard focus. Not
+  tested on Wayland yet.
+  
+  Demo with new option from macOS:
+  <img width="400" height="303" alt="ghostty-window-close-tab-focus-left"
+  src="https://github.com/user-attachments/assets/0bec96ab-7fa8-4853-b249-7209c97dbbb3"
+  />
+  
+  AI disclosure: written mostly with Claude Code, with me driving the
+  design and reviewing every change.
+  ```
+- [`5207048`](https://github.com/ghostty-org/ghostty/commit/5207048aea7d069085138ae3c756ea221d2f99cf) Update VOUCHED list ([#15447](https://github.com/ghostty-org/ghostty/issues/15447)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15446#discussioncomment-20097085)
+  from @jcollie.
+  
+  Vouch: @3x-haust
+  ```
 
 ## December 2, 2026
 
@@ -1410,179 +1490,5 @@ Summary: 5 runs • 16 commits • 4 authors
   from @mitchellh.
   
   Vouch: @goetzc
-  ```
-
-## November 27, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46064826275)  
-Summary: 1 runs • 5 commits • 3 authors
-
-### Changes
-
-- [`edf1235`](https://github.com/ghostty-org/ghostty/commit/edf1235fe05996671efb7d73e16ac6c3c4ca7c62) gtk: offload terminal render surfaces ([@tomups](https://github.com/tomups))
-  ```text
-  Wrap GhosttyRenderSurface in GtkGraphicsOffload to reduce fullscreen
-  mouse and typing lag with background blur on Intel/Wayland. Preserve
-  the render surface ID, focus properties, and signal handlers.
-  ```
-- [`cf61027`](https://github.com/ghostty-org/ghostty/commit/cf610274190de6f8373d829f87a9ec1208c7eaca) gtk: preserve transparency with graphics offload ([@tomups](https://github.com/tomups))
-  ```text
-  Enable the black offload background only for fully opaque terminals.
-  Update it through the existing config-change handler so transparency
-  changes take effect after a reload.
-  ```
-- [`e12540e`](https://github.com/ghostty-org/ghostty/commit/e12540ee25a744b684b31f8688a5d6e59e990854) build(deps): bump cachix/install-nix-action from 32.0.0 to 32.1.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
-  ```text
-  Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 32.0.0 to 32.1.0.
-  - [Release notes](https://github.com/cachix/install-nix-action/releases)
-  - [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-  - [Commits](https://github.com/cachix/install-nix-action/compare/bb0495a1086c46893eee56f32fd192dfe4a15bb9...382a9ed9481c7c1f94f68b72ef105b3417c73877)
-  
-  ---
-  updated-dependencies:
-  - dependency-name: cachix/install-nix-action
-    dependency-version: 32.1.0
-    dependency-type: direct:production
-    update-type: version-update:semver-minor
-  ...
-  ```
-- [`ff7068f`](https://github.com/ghostty-org/ghostty/commit/ff7068f4eb7d6d93778327e3948a86b2a42c1197) gtk: use GraphicsOffload for background blur lag ([#15371](https://github.com/ghostty-org/ghostty/issues/15371)) ([@jcollie](https://github.com/jcollie))
-  ````text
-  I was getting mouse and typing lag while running Codex on Intel/Wayland.
-  I have narrowed this down to background blur, even with a fully opaque
-  background. The minimal config is:
-  
-  ```ini
-  background-blur = 32
-  ```
-  
-  Without blur, mouse movement and typing are smooth. Enabling blur again
-  brings the lag back.
-  
-  My setup is CachyOS (Linux 7.3.5), MangoWM 0.18.6 on Wayland, Intel
-  Raptor Lake integrated graphics with Mesa 26.3.1, GTK 4.24.1, and
-  libadwaita 1.10.0. The screen is 2560×1600 at 240 Hz with 1.625×
-  scaling. The laptop also has an RTX 4090 Laptop GPU but I'm using the
-  iGPU for Ghostty.
-  
-  This patch wraps the terminal's render surface in `GtkGraphicsOffload`
-  to improve responsiveness with blur enabled.
-  
-  Measured latency on my system went from around 105–133 ms to 62–70 ms
-  with an opaque background, and the mouse stopped lagging.
-  
-  This has only been tested on my laptop, including the container and
-  headless sessions. These checks passed:
-  
-  - Intel and NVIDIA on Wayland, plus X11 with software GL and Cairo:
-  keyboard, mouse reporting, resize, tabs, splits, and search focus.
-  - Transparency reloads and opaque background colors, including padding,
-  matched the original rendering.
-  - Headless Weston rendering at scales 1 and 2 with GL and Cairo.
-  - Builds with GTK 4.18.6 and 4.24.1, all 121 selected GTK tests, and
-  formatting checks.
-  
-  Codex with GPT6.2-Sol Extra High thinking wrote the patch and ran the
-  checks, with my feedback.
-  ````
-- [`d552137`](https://github.com/ghostty-org/ghostty/commit/d5521378d8673e7cbce390d5cef5751076683676) build(deps): bump cachix/install-nix-action from 32.0.0 to 32.1.0 ([#15369](https://github.com/ghostty-org/ghostty/issues/15369)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Bumps
-  [cachix/install-nix-action](https://github.com/cachix/install-nix-action)
-  from 32.0.0 to 32.1.0.
-  <details>
-  <summary>Release notes</summary>
-  <p><em>Sourced from <a
-  href="https://github.com/cachix/install-nix-action/releases">cachix/install-nix-action's
-  releases</a>.</em></p>
-  <blockquote>
-  <h2>v32.1.0</h2>
-  <h2>What's Changed</h2>
-  <ul>
-  <li>feat: add <code>install_sha256</code> to allow validating the
-  installer's hash by <a
-  href="https://github.com/Fumesover"><code>@​Fumesover</code></a> in <a
-  href="https://redirect.github.com/cachix/install-nix-action/pull/287">cachix/install-nix-action#287</a>
-  The action can now verify the SHA-256 hash of the installer before it
-  runs it. This is already enabled for the default installer.
-  When using a custom <code>install_url</code>, set
-  <code>install_sha256</code> to the hash of that installer to have it
-  verified. This step is optional, but recommended.</li>
-  </ul>
-  <p><strong>Full Changelog</strong>: <a
-  href="https://github.com/cachix/install-nix-action/compare/v32.0.0...v32.1.0">https://github.com/cachix/install-nix-action/compare/v32.0.0...v32.1.0</a></p>
-  </blockquote>
-  </details>
-  <details>
-  <summary>Commits</summary>
-  <ul>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/382a9ed9481c7c1f94f68b72ef105b3417c73877"><code>382a9ed</code></a>
-  refact: simplify the install_sha256 option handling</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/e19f2024ad696b1d492050eeccb646839d3f00c9"><code>e19f202</code></a>
-  docs: reword comments and docs</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/73a9ecf65956d9fd71e10717a92f7c6060cb9b04"><code>73a9ecf</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/cachix/install-nix-action/issues/287">#287</a>
-  from Fumesover/master</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/3affbe43c94284c01f1c04cd010dc56a5982b3e2"><code>3affbe4</code></a>
-  docs: recommend install_sha256 and explain what it does</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/a7bc07bff241dda491476cd64104318d61552869"><code>a7bc07b</code></a>
-  ci: test that a SHA-256 mismatch aborts the install</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/788d88a082f294f8a32334ef386308cd4458c784"><code>788d88a</code></a>
-  install-nix: rename install_hash to install_sha256</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/1616c9a22c95a0a54ff91c98d2642eb8c13df1f5"><code>1616c9a</code></a>
-  install-nix: make install_hash optional</li>
-  <li><a
-  href="https://github.com/cachix/install-nix-action/commit/f4c81564be6a9591afc5e4de78481282819419b2"><code>f4c8156</code></a>
-  install-nix: validate installer's hash</li>
-  <li>See full diff in <a
-  href="https://github.com/cachix/install-nix-action/compare/bb0495a1086c46893eee56f32fd192dfe4a15bb9...382a9ed9481c7c1f94f68b72ef105b3417c73877">compare
-  view</a></li>
-  </ul>
-  </details>
-  <br />
-  
-  
-  [![Dependabot compatibility
-  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=32.0.0&new-version=32.1.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-  
-  Dependabot will resolve any conflicts with this PR as long as you don't
-  alter it yourself. You can also trigger a rebase manually by commenting
-  `@dependabot rebase`.
-  
-  [//]: # (dependabot-automerge-start)
-  [//]: # (dependabot-automerge-end)
-  
-  ---
-  
-  <details>
-  <summary>Dependabot commands and options</summary>
-  <br />
-  
-  You can trigger Dependabot actions by commenting on this PR:
-  - `@dependabot rebase` will rebase this PR
-  - `@dependabot recreate` will recreate this PR, overwriting any edits
-  that have been made to it
-  - `@dependabot show <dependency name> ignore conditions` will show all
-  of the ignore conditions of the specified dependency
-  - `@dependabot ignore this major version` will close this PR and stop
-  Dependabot creating any more for this major version (unless you reopen
-  the PR or upgrade to it yourself)
-  - `@dependabot ignore this minor version` will close this PR and stop
-  Dependabot creating any more for this minor version (unless you reopen
-  the PR or upgrade to it yourself)
-  - `@dependabot ignore this dependency` will close this PR and stop
-  Dependabot creating any more for this dependency (unless you reopen the
-  PR or upgrade to it yourself)
-  
-  
-  </details>
   ```
 
