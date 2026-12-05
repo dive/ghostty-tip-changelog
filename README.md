@@ -8,7 +8,23 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 5, 2026 at 05:45 UTC.
+> Last updated: December 5, 2026 at 15:04 UTC.
+
+## December 5, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47521690694)  
+Summary: 1 runs • 1 commits • 1 authors
+
+### Changes
+
+- [`6268cca`](https://github.com/ghostty-org/ghostty/commit/6268ccae1a8718641b9c7300b9e29ca5c7ece05b) Update VOUCHED list ([#15494](https://github.com/ghostty-org/ghostty/issues/15494)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15493#discussioncomment-20160206)
+  from @trag1c.
+  
+  Vouch: @Malix-Labs
+  ```
 
 ## December 4, 2026
 
