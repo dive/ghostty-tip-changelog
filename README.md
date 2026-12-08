@@ -8,7 +8,474 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 7, 2026 at 18:15 UTC.
+> Last updated: December 8, 2026 at 06:57 UTC.
+
+## December 7, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47914733211)  
+Summary: 1 runs • 20 commits • 6 authors
+
+### Changes
+
+- [`ce988a8`](https://github.com/ghostty-org/ghostty/commit/ce988a8d63e1189391353c8424af449fbb92ea92) flatpak: fix FD passing to host command ([@alaviss](https://github.com/alaviss))
+  ```text
+  The `{uh}` type refers to the index of the entry in the FD array, and
+  not the FD number itself.
+  
+  This went unnoticed as the flatpak portal did not use the provided
+  mapping and simply matched FDs directly to the same indices attached
+  alongside the D-Bus message. Newer versions of flatpak now uses the
+  mapping correctly, which revealed this bug.
+  
+  Ref: https://github.com/flatpak/flatpak/commit/e1836516e1a974c0efa6bf57f742c1bad0e76081
+  Fixes https://github.com/ghostty-org/ghostty/discussions/15482
+  ```
+- [`6d29add`](https://github.com/ghostty-org/ghostty/commit/6d29add2b67b486067ed79d35ac1c79d0823cdb7) extra: support platform-aware completions for union types ([@bo2themax](https://github.com/bo2themax))
+- [`332e207`](https://github.com/ghostty-org/ghostty/commit/332e20719d6c8e7bb6fa20a97aa26739fcb36f8d) apprt/embedded: accept a working directory we can only search ([@jcollie](https://github.com/jcollie))
+  ```text
+  Fixes #15517
+  
+  To check that a requested working directory was a directory, the
+  embedded apprt opened it and called stat on the handle. On macOS,
+  opening a directory requires read permission, so a directory with mode
+  100 or 300 failed with AccessDenied. The surface then silently started
+  in $HOME, even though a shell can start in such a directory: chdir(2)
+  only needs search permission. On Linux, Zig opens directories with
+  O_PATH, which needs no permission, so this only affected macOS, where
+  opening a folder from Finder or `open` goes through this check.
+  
+  Add os.checkWorkingDirectory, which stats the path without opening it
+  and then checks for search permission with access(2), the same
+  permissions chdir needs. This also rejects a directory we can read but
+  not search, which the old check accepted and the shell then failed to
+  start in.
+  ```
+- [`83fbe39`](https://github.com/ghostty-org/ghostty/commit/83fbe39d4102802cfdbb3aef79087174035a57b5) extra: support platform-aware completions for union types ([#15419](https://github.com/ghostty-org/ghostty/issues/15419)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Prior work for #15409, in the future, we can update the completions for
+  existing union types as well.
+  
+  ## AI Disclosure
+  
+  Claude did the heavy lifting, I reviewed the changes, wrote the commits
+  and this pr myself.
+  ```
+- [`c3b915a`](https://github.com/ghostty-org/ghostty/commit/c3b915aef6a83b518f92f6e14924be95f3f3e810) crash: don't free the Sentry options after sentry_init fails ([@jcollie](https://github.com/jcollie))
+  ```text
+  sentry_init takes ownership of the options and frees them itself when
+  it fails, for example when the database directory can't be created
+  because $HOME is not writable. The errdefer then called
+  sentry_options_free on the freed pointer. Its first step is an atomic
+  decrement of the refcount, which wrote -1 into freed memory while the
+  main thread was allocating concurrently (Oniguruma init), and could
+  corrupt whatever reused that block.
+  
+  Nothing between sentry_options_new and sentry_init can fail, so the
+  errdefer only ever ran on this path. Remove it, and replace the stale
+  comment about the commented-out transport errdefer: the options own
+  the transport, so freeing it on error would be a double free too.
+  
+  Fixes #15519
+  ```
+- [`b029a3a`](https://github.com/ghostty-org/ghostty/commit/b029a3aa20f7c4b7fc3634fe7a0a9ad068710427) cli: free each discovered face in +list-fonts ([@jcollie](https://github.com/jcollie))
+  ```text
+  `+list-fonts` never deinitialized the faces returned by the discovery
+  iterator. With fontconfig each one owns a pattern from
+  FcFontRenderPrepare, so one leaked per font listed: about 34MB on a
+  system with ~14,000 faces, as reported by valgrind.
+  ```
+- [`0fad905`](https://github.com/ghostty-org/ghostty/commit/0fad905cb01658c7bd8ce6bdd44fd3b1dce09db0) build(deps): bump cachix/cachix-action from 17 to 18 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 17 to 18.
+  - [Release notes](https://github.com/cachix/cachix-action/releases)
+  - [Changelog](https://github.com/cachix/cachix-action/blob/master/RELEASE.md)
+  - [Commits](https://github.com/cachix/cachix-action/compare/38b082610b782e7e93e209c35fd730d399dee866...982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: cachix/cachix-action
+    dependency-version: '18'
+    dependency-type: direct:production
+    update-type: version-update:semver-major
+  ...
+  ```
+- [`0799c34`](https://github.com/ghostty-org/ghostty/commit/0799c34421e1c42e09d7e6413bc5fc6865388ad7) crash: don't free the Sentry options after sentry_init fails ([#15520](https://github.com/ghostty-org/ghostty/issues/15520)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  sentry_init takes ownership of the options and frees them itself when it
+  fails, for example when the database directory can't be created because
+  $HOME is not writable. The errdefer then called sentry_options_free on
+  the freed pointer. Its first step is an atomic decrement of the
+  refcount, which wrote -1 into freed memory while the main thread was
+  allocating concurrently (Oniguruma init), and could corrupt whatever
+  reused that block.
+  
+  Nothing between sentry_options_new and sentry_init can fail, so the
+  errdefer only ever ran on this path. Remove it, and replace the stale
+  comment about the commented-out transport errdefer: the options own the
+  transport, so freeing it on error would be a double free too.
+  
+  Fixes #15519
+  
+  AI disclosure: Claude Code was used in the development of this PR.
+  ```
+- [`e6b3a32`](https://github.com/ghostty-org/ghostty/commit/e6b3a3280a1d3a39aa477b0a851ef1b719ba01fa) build(deps): bump cachix/cachix-action from 17 to 18 ([#15521](https://github.com/ghostty-org/ghostty/issues/15521)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action)
+  from 17 to 18.
+  <details>
+  <summary>Release notes</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/cachix/cachix-action/releases">cachix/cachix-action's
+  releases</a>.</em></p>
+  <blockquote>
+  <h2>v18.0.0</h2>
+  <h2>Breaking changes</h2>
+  <ul>
+  <li>
+  <p>The action now installs a pinned Cachix CLI version. by <a
+  href="https://github.com/domenkozar"><code>@​domenkozar</code></a> in <a
+  href="https://redirect.github.com/cachix/cachix-action/pull/228">cachix/cachix-action#228</a>
+  The current default is 1.15.0.
+  On Intel Macs, the default is 1.11.1, because it is the last release
+  with a prebuilt binary for that platform.</p>
+  <p>Each update to the Cachix CLI gets a new release of the action.</p>
+  <pre lang="yaml"><code>- uses: cachix/cachix-action@v18.0.0
+    with:
+      name: cachix
+  </code></pre>
+  <p>The major version tag, for example <code>v18</code>, will be kept up
+  to date with the latest release of that major version.</p>
+  <p>To restore the previous behavior of automatic, rolling CLI upgrades,
+  set <code>cachixVersion: latest</code> and use the major version tag for
+  the action (<code>v18</code>).</p>
+  <pre lang="yaml"><code>- uses: cachix/cachix-action@v18
+    with:
+      name: cachix
+      cachixVersion: latest
+  </code></pre>
+  <p>To use a different version, set <code>cachixVersion</code> to that
+  version.</p>
+  <pre lang="yaml"><code>- uses: cachix/cachix-action@v18
+    with:
+      name: cachix
+      cachixVersion: 1.14.0
+  </code></pre>
+  </li>
+  <li>
+  <p>Input combinations that conflict now fail with an error that explains
+  the conflict. by <a
+  href="https://github.com/sandydoo"><code>@​sandydoo</code></a> in <a
+  href="https://redirect.github.com/cachix/cachix-action/pull/231">cachix/cachix-action#231</a></p>
+  </li>
+  <li>
+  <p><code>installCommand</code> and <code>cachixVersion</code> now take
+  precedence over a <code>cachix</code> binary that is already on
+  <code>PATH</code>. by <a
+  href="https://github.com/sandydoo"><code>@​sandydoo</code></a> in <a
+  href="https://redirect.github.com/cachix/cachix-action/pull/231">cachix/cachix-action#231</a></p>
+  </li>
+  </ul>
+  <h2>Features</h2>
+  <ul>
+  <li>Add the <code>cachixVersion</code> input to install a specific
+  Cachix CLI version, or <code>latest</code>. by <a
+  href="https://github.com/sandydoo"><code>@​sandydoo</code></a> in <a
+  href="https://redirect.github.com/cachix/cachix-action/pull/229">cachix/cachix-action#229</a>
+  and <a
+  href="https://redirect.github.com/cachix/cachix-action/pull/233">cachix/cachix-action#233</a></li>
+  <li>Add the <code>host</code> input to connect to a custom Cachix
+  server. by <a
+  href="https://github.com/sandydoo"><code>@​sandydoo</code></a> in <a
+  href="https://redirect.github.com/cachix/cachix-action/pull/232">cachix/cachix-action#232</a></li>
+  <li>Log which Cachix CLI version the action uses, how it got the CLI,
+  and why. by <a
+  href="https://github.com/sandydoo"><code>@​sandydoo</code></a> in <a
+  href="https://redirect.github.com/cachix/cachix-action/pull/229">cachix/cachix-action#229</a></li>
+  </ul>
+  <h2>Fixes and changes</h2>
+  <ul>
+  <li>Updated dependencies.</li>
+  </ul>
+  <p><strong>Full Changelog</strong>: <a
+  href="https://github.com/cachix/cachix-action/compare/v17...v18.0.0">https://github.com/cachix/cachix-action/compare/v17...v18.0.0</a></p>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Changelog</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/cachix/cachix-action/blob/master/RELEASE.md">cachix/cachix-action's
+  changelog</a>.</em></p>
+  <blockquote>
+  <h1>Release</h1>
+  <p>Bump the major version for breaking changes, the minor version for
+  new features, and the patch version for fixes.
+  A change to the default Cachix CLI version in
+  <code>cachix-version.json</code> bumps the same part of the version as
+  the CLI change.
+  For example, a CLI update from 1.15.0 to 1.16.0 is a minor release of
+  the action.</p>
+  <ol>
+  <li>
+  <p>Create and push a tag for the new release:</p>
+  <pre lang="console"><code>git tag -a v18.0.0 -m v18.0.0
+  git push origin v18.0.0
+  </code></pre>
+  </li>
+  <li>
+  <p>Wait for CI to pass.</p>
+  </li>
+  <li>
+  <p><a href="https://github.com/cachix/cachix-action/releases/new">Create
+  a release</a> for the new tag.</p>
+  </li>
+  <li>
+  <p>Move the major version tag to the new release:</p>
+  <pre lang="console"><code>git tag -fa v18 -m v18 v18.0.0^{}
+  git push origin v18 --force
+  </code></pre>
+  </li>
+  </ol>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Commits</summary>
+  <ul>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d"><code>982fc1d</code></a>
+  ci: release with semver tags and a moving major tag</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/e13596b6982e70e9c09a45bf273e9ca6a13040f6"><code>e13596b</code></a>
+  test: fetch nixpkgs with fetchTree</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/ce46f1ac6ecec035f7b25b96f111b996c9420ed7"><code>ce46f1a</code></a>
+  chore: bump nixpkgs to 26.11 and update npm packages</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/2f0c0118cc8f4fd0b7432f2e60121824a37c7898"><code>2f0c011</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/cachix/cachix-action/issues/234">#234</a>
+  from cachix/feat-ci-test-groups</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/8fb5951936d0036dc5556fcdf812ccb5bd2e473c"><code>8fb5951</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/cachix/cachix-action/issues/233">#233</a>
+  from cachix/feat-latest-version</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/5b4ef854f5e69308b42677ebf3062e308ec66005"><code>5b4ef85</code></a>
+  ci: split tests into installation, behavior, and Nix compatibility
+  workflows</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/b4ae7584bfc342fcafce6822702853ab0dbf4cca"><code>b4ae758</code></a>
+  feat: add <code>latest</code> option to <code>cachixVersion</code></li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/4a9c9681c090d0e1cc63cb9d435b332282b841e0"><code>4a9c968</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/cachix/cachix-action/issues/232">#232</a>
+  from cachix/feat-host</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/f35c1aff24dfd86f4922412f321f136d07961a17"><code>f35c1af</code></a>
+  feat: add <code>host</code> input for connecting to a custom cachix
+  server</li>
+  <li><a
+  href="https://github.com/cachix/cachix-action/commit/bca0a9db3df946a600b0dff07d09b547f59606f9"><code>bca0a9d</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/cachix/cachix-action/issues/231">#231</a>
+  from cachix/refactor/typed-inputs</li>
+  <li>Additional commits viewable in <a
+  href="https://github.com/cachix/cachix-action/compare/38b082610b782e7e93e209c35fd730d399dee866...982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d">compare
+  view</a></li>
+  </ul>
+  </details>
+  <br />
+  
+  
+  [![Dependabot compatibility
+  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/cachix-action&package-manager=github_actions&previous-version=17&new-version=18)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+  
+  Dependabot will resolve any conflicts with this PR as long as you don't
+  alter it yourself. You can also trigger a rebase manually by commenting
+  `@dependabot rebase`.
+  
+  [//]: # (dependabot-automerge-start)
+  [//]: # (dependabot-automerge-end)
+  
+  ---
+  
+  <details>
+  <summary>Dependabot commands and options</summary>
+  <br />
+  
+  You can trigger Dependabot actions by commenting on this PR:
+  - `@dependabot rebase` will rebase this PR
+  - `@dependabot recreate` will recreate this PR, overwriting any edits
+  that have been made to it
+  - `@dependabot show <dependency name> ignore conditions` will show all
+  of the ignore conditions of the specified dependency
+  - `@dependabot ignore this major version` will close this PR and stop
+  Dependabot creating any more for this major version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this minor version` will close this PR and stop
+  Dependabot creating any more for this minor version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this dependency` will close this PR and stop
+  Dependabot creating any more for this dependency (unless you reopen the
+  PR or upgrade to it yourself)
+  
+  
+  </details>
+  ```
+- [`b814973`](https://github.com/ghostty-org/ghostty/commit/b8149735989ed4d125750846ee86fb9624e0aa0f) name the indices ([@alaviss](https://github.com/alaviss))
+- [`e92100b`](https://github.com/ghostty-org/ghostty/commit/e92100b9874c33aa8a1d6b27304a19758ca42e04) flatpak: fix FD passing to host command ([#15489](https://github.com/ghostty-org/ghostty/issues/15489)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  The `{uh}` type refers to the index of the entry in the FD array, and
+  not the FD number itself.
+  
+  This went unnoticed as the flatpak portal did not use the provided
+  mapping and simply matched FDs directly to the same indices attached
+  alongside the D-Bus message. Newer versions of flatpak now uses the
+  mapping correctly, which revealed this bug.
+  
+  Ref:
+  https://github.com/flatpak/flatpak/commit/e1836516e1a974c0efa6bf57f742c1bad0e76081
+  Fixes https://github.com/ghostty-org/ghostty/discussions/15496
+  ```
+- [`2dfd9ba`](https://github.com/ghostty-org/ghostty/commit/2dfd9bafd13cf8ab4918b9c02b0f593ac26b40a1) ci: store macOS app resource names in NFD before signing ([@jcollie](https://github.com/jcollie))
+  ```text
+  Some bundled theme names contain accented characters (e.g. "Wixárika
+  Haramara (Dark)"), which the themes package spells in precomposed
+  Unicode (NFC). The code signature seals each resource by its exact
+  bytes. When the app is dragged out of the DMG, Finder writes those
+  names in decomposed Unicode (NFD), so the copy no longer matches its
+  seal and Gatekeeper reports Ghostty as damaged. Copies made with ditto
+  or rsync keep the bytes and stay valid, which is how this was narrowed
+  down to Finder.
+  
+  Rename every file under Contents/Resources to its NFD form, using macOS
+  iconv's UTF-8-MAC encoding, before each release and tip build is
+  signed. Finder then has nothing to change. Theme lookup is unaffected,
+  since APFS matches names regardless of normalization.
+  
+  Fixes #15529
+  ```
+- [`2f48b03`](https://github.com/ghostty-org/ghostty/commit/2f48b039c139b8afac2677e46b6a2aab6e9d24d6) ci: store macOS app resource names in NFD before signing ([#15530](https://github.com/ghostty-org/ghostty/issues/15530)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Some bundled theme names contain accented characters (e.g. "Wixárika
+  Haramara (Dark)"), which the themes package spells in precomposed
+  Unicode (NFC). The code signature seals each resource by its exact
+  bytes. When the app is dragged out of the DMG, Finder writes those names
+  in decomposed Unicode (NFD), so the copy no longer matches its seal and
+  Gatekeeper reports Ghostty as damaged. Copies made with ditto or rsync
+  keep the bytes and stay valid, which is how this was narrowed down to
+  Finder.
+  
+  Rename every file under Contents/Resources to its NFD form, using macOS
+  iconv's UTF-8-MAC encoding, before each release and tip build is signed.
+  Finder then has nothing to change. Theme lookup is unaffected, since
+  APFS matches names regardless of normalization.
+  
+  Fixes #15529
+  
+  AI disclosure: Claude Code was used in the development of this PR.
+  ```
+- [`334b0c6`](https://github.com/ghostty-org/ghostty/commit/334b0c6f0ee20cb5659d9f69b7d94da84f8f000e) apprt/embedded: check cwd with effective credentials ([@jparise](https://github.com/jparise))
+  ```text
+  The previous search check used the process's real user and group IDs,
+  while the child uses effective IDs to enter its working directory. When
+  those IDs differ, the embedder could reject a directory the child can
+  enter and fall back to the configured directory.
+  
+  Validate the absolute path in the embedded runtime and use AT_EACCESS
+  on POSIX to check search permission without requiring read access.
+  Keep the permission tests next to the check, including a macOS case
+  with distinct real and effective IDs.
+  
+  See #15517, #15518
+  ```
+- [`330d49f`](https://github.com/ghostty-org/ghostty/commit/330d49f3ad6dcf472caaf4347ff886069df0c4d2) cli: free each discovered face in +list-fonts ([#15522](https://github.com/ghostty-org/ghostty/issues/15522)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  `+list-fonts` never deinitialized the faces returned by the discovery
+  iterator. With fontconfig each one owns a pattern from
+  FcFontRenderPrepare, so one leaked per font listed: about 34MB on a
+  system with ~14,000 faces, as reported by valgrind.
+  
+  AI disclosure: Claude Code was used in the development of this PR.
+  ```
+- [`235230d`](https://github.com/ghostty-org/ghostty/commit/235230d598842b090c5fb1b45a6fec63a6135dd3) apprt/embedded: keep the effective-ID test's child off std.Io ([@jcollie](https://github.com/jcollie))
+  ```text
+  The test forks the multithreaded test runner and called
+  validateWorkingDirectory in the child, which stats the path through
+  std.Io and can log. The child is a copy of only the forking thread, so
+  any lock another thread held at the fork stays held, and the child
+  could hang.
+  
+  Move the faccessat call into searchPermission, which makes only the
+  syscall and returns the errno, and have the child call that.
+  validateWorkingDirectory maps the errno and logs as before.
+  
+  Run the test on Linux too. It set the tmp dir's mode through its
+  handle, which Zig opens with O_PATH on Linux, where fchmod fails with
+  EBADF; set the mode on a subdirectory by name instead.
+  ```
+- [`59400c0`](https://github.com/ghostty-org/ghostty/commit/59400c06f6712ec5809761dd7b1f2440a2a647a8) cli/boo: inflate the frames with Wuffs instead of std.compress.flate ([@jcollie](https://github.com/jcollie))
+  ```text
+  +boo was the last user of std.compress.flate.Decompress. Kitty graphics
+  moved to Wuffs in #14422, after Zig's decoder crashed on a valid stream
+  (#15513). Use Wuffs here too, so that there's one inflate implementation
+  in Ghostty.
+  
+  The frames are raw deflate, so add wuffs.deflate.decode next to
+  wuffs.zlib.decode. Both now share the loop that grows the output up to
+  a limit, moved from zlib.zig into transform.zig.
+  
+  Add tests for raw deflate, including back-references across more than
+  the window, and for inflating the frames +boo ships with.
+  ```
+- [`7b46d89`](https://github.com/ghostty-org/ghostty/commit/7b46d89f80b6ddec706ec3304b67ea0afd6625f4) cli/boo: store the frames as zlib and inflate them with wuffs.zlib ([@jcollie](https://github.com/jcollie))
+  ```text
+  framegen wrote the frames as raw deflate, so +boo needed a raw deflate
+  decoder of its own, and the zlib decoder's loop was shared with it
+  through a transform.zig that looked up the Wuffs C functions by name.
+  
+  Write a zlib stream instead. The deflate data is the same; the wrapper
+  adds a 2-byte header and a 4-byte Adler-32 trailer, 6 bytes in all,
+  and lets Wuffs check the inflated frames. +boo then inflates them with
+  wuffs.zlib.decode, the decoder Kitty graphics already uses, so
+  deflate.zig and transform.zig go and zlib.zig is as it was.
+  
+  Keep the back-references test, as a zlib stream.
+  ```
+- [`f64ac25`](https://github.com/ghostty-org/ghostty/commit/f64ac25df1e85bb86e68eca74eb92c95a2f81c8e) cli/boo: inflate the frames with Wuffs instead of std.compress.flate ([#15515](https://github.com/ghostty-org/ghostty/issues/15515)) ([@pluiedev](https://github.com/pluiedev))
+  ```text
+  `+boo` was the last user of `std.compress.flate.Decompress`. Kitty
+  graphics moved to Wuffs in #14422, after Zig's decoder crashed on a
+  valid stream (#15513). Use Wuffs here too, so that there's one inflate
+  implementation in Ghostty.
+  
+  Switch to compressing the frames in `+boo` with Zlib so that we don't
+  need to add a deflate compressor to Wuffs.
+  
+  AI disclosure: Claude Code was used in the development of this PR.
+  ```
+- [`c459db3`](https://github.com/ghostty-org/ghostty/commit/c459db3f53ab2d94309434c4a67bfd0287844f14) apprt/embedded: accept a working directory we can only search ([#15518](https://github.com/ghostty-org/ghostty/issues/15518)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Fixes #15517
+  
+  To check that a requested working directory was a directory, the
+  embedded apprt opened it and called stat on the handle. On macOS,
+  opening a directory requires read permission, so a directory with mode
+  100 or 300 failed with AccessDenied. The surface then silently started
+  in $HOME, even though a shell can start in such a directory: chdir(2)
+  only needs search permission. On Linux, Zig opens directories with
+  O_PATH, which needs no permission, so this only affected macOS, where
+  opening a folder from Finder or `open` goes through this check.
+  
+  Add os.checkWorkingDirectory, which stats the path without opening it
+  and then checks for search permission with access(2), the same
+  permissions chdir needs. This also rejects a directory we can read but
+  not search, which the old check accepted and the shell then failed to
+  start in.
+  
+  AI disclosure: Claude Code was used in the development of this PR.
+  ```
 
 ## December 6, 2026
 
@@ -686,160 +1153,5 @@ Summary: 1 runs • 2 commits • 2 authors
   
   CoreText on macos is also limited to providing premultiplied-alpha
   Display-P3 (sRGB-encoded) so a similar issue happens there.
-  ```
-
-## December 1, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/46709924247), [2](https://github.com/ghostty-org/ghostty/actions/runs/46708537773), [3](https://github.com/ghostty-org/ghostty/actions/runs/46699706445), [4](https://github.com/ghostty-org/ghostty/actions/runs/46686648393), [5](https://github.com/ghostty-org/ghostty/actions/runs/46671758561), [6](https://github.com/ghostty-org/ghostty/actions/runs/46611725911)  
-Summary: 6 runs • 14 commits • 7 authors
-
-### Changes
-
-- [`69722b9`](https://github.com/ghostty-org/ghostty/commit/69722b9e8db99056eb19cbd707b8b0ca73ce834d) Update VOUCHED list ([#15427](https://github.com/ghostty-org/ghostty/issues/15427)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/14735#discussioncomment-20060426)
-  from @jcollie.
-  
-  Vouch: @Zingzy
-  ```
-- [`bd17625`](https://github.com/ghostty-org/ghostty/commit/bd176255e0482cebb92054264d51edfc30fe3067) Update VOUCHED list ([#15425](https://github.com/ghostty-org/ghostty/issues/15425)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15366#discussioncomment-20060331)
-  from @jcollie.
-  
-  Vouch: @RoggerFabri
-  ```
-- [`17e0116`](https://github.com/ghostty-org/ghostty/commit/17e01166ebc05df27843bf1cafca419cab34f3b7) Fix incorrect comment about auto-update-channel ([@cammeresi](https://github.com/cammeresi))
-  ```text
-  Although a mere comment, this falsehood is repeated on the web site.
-  ```
-- [`fccc556`](https://github.com/ghostty-org/ghostty/commit/fccc556dba373b7caf567eb4624f6df9522b29e3) Fix incorrect comment about auto-update-channel ([#15331](https://github.com/ghostty-org/ghostty/issues/15331)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Although a mere comment, this falsehood is repeated on the web site.
-  
-  AI advertisement: After I read this statement on the web site, I
-  wondered why it was true, so I put the question to Claude, who responded
-  that it was NOT true, so I tested it myself and found Claude to be
-  correct. Claude suggested replacement verbiage, which was of course
-  terrible, so I edited the words myself.
-  ```
-- [`e744eb5`](https://github.com/ghostty-org/ghostty/commit/e744eb5090dba393eb76a63853b3d230e1902f9a) config/url: drop redundant nested quantifier in IPv6 URL pattern ([@Huge](https://github.com/Huge))
-  ```text
-  The inner `(?:[:0-9a-fA-F]*)+` in ipv6_url_pattern repeats the same
-  class as the leading `+`, so it matches nothing extra but makes
-  Oniguruma backtrack quadratically on a `[` followed by a long hex/colon
-  run with no closing `]`. `\[[:0-9a-fA-F]+\]` matches the same strings
-  and is linear.
-  
-  The full URL regex is still quadratic on such input because of the
-  path branches; that is left for a separate change.
-  
-  Reported-by: BS.ehlas.cz
-  ```
-- [`b1341f0`](https://github.com/ghostty-org/ghostty/commit/b1341f00af6736b0da3c204acfdee27f9ab80a67) config/url: drop redundant nested quantifier in IPv6 URL pattern ([#14905](https://github.com/ghostty-org/ghostty/issues/14905)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  `ipv6_url_pattern` is `\[[:0-9a-fA-F]+(?:[:0-9a-fA-F]*)+\]...`. The
-  inner `(?:[:0-9a-fA-F]*)+` repeats the same class as the leading `+`, so
-  it adds nothing to what matches but makes Oniguruma backtrack
-  quadratically on a `[` followed by a long hex/colon run with no closing
-  `]`. This drops the inner group; `\[[:0-9a-fA-F]+\]` matches the same
-  strings.
-  
-  Measured with Oniguruma as built by `zig build test` (Debug),
-  `re.search` on `"http://[" ++ "a" ** n`:
-  
-  | pattern | n = 1000 | n = 4000 |
-  | --- | --- | --- |
-  | IPv6 sub-pattern, before | 40 ms | 696 ms |
-  | IPv6 sub-pattern, after | 0.2 ms | 0.3 ms |
-  | scheme branch, before | 45 ms | 666 ms |
-  | scheme branch, after | 0.1 ms | 0.4 ms |
-  
-  The scheme branch also gets slow on input that does match, e.g.
-  `http://x[aaaa...` (749 ms at n = 4000, 0.8 ms after).
-  
-  The full `url.regex` stays quadratic on this input after this change, it
-  only gets faster (n = 1000: 118 ms to 65 ms; n = 10000: 12.3 s to 7.7
-  s). The rest comes from the path branches
-  (`rooted_or_relative_path_branch|bare_relative_path_branch`), which take
-  about 1.3 s at n = 4000 on `http://[aaaa...` by themselves. I left that
-  out of this PR.
-  
-  The regex only runs while link highlighting is active (Ctrl/Cmd held,
-  per the default `hover_mods`), over the viewport text.
-  
-  The new `no_match_cases` entry checks that an unclosed bracket does not
-  match; it is too short to catch a timing regression.
-  
-  Tested: `zig build test -Dtest-filter="url regex"` (78 passed), `zig fmt
-  --check src/config/url.zig`.
-  
-  AI disclosure: written with AI coding assistants( namely Antigravity and
-  a bit of Opus for the timing measurements). I reviewed the change and
-  the numbers myself.
-  ```
-- [`fbe48cc`](https://github.com/ghostty-org/ghostty/commit/fbe48ccccd16be7abb98b40b27a4d22f2fa7c210) gtk,opengl: export frames top row first to fix blurry text ([@montmejat](https://github.com/montmejat))
-- [`dc462f2`](https://github.com/ghostty-org/ghostty/commit/dc462f2f8b4903a7f8125e9def37b4ef3648d2e0) opengl: keep CPU readback independent of the export blit ([@montmejat](https://github.com/montmejat))
-- [`6c61e58`](https://github.com/ghostty-org/ghostty/commit/6c61e58493c067df632af886effd0fb5c3b4fab4) opengl: flip CPU readback on the GPU, fall back to a CPU flip ([@montmejat](https://github.com/montmejat))
-- [`357d2da`](https://github.com/ghostty-org/ghostty/commit/357d2dae4e87ea9f50349b607a65ca52a8ae1aef) gtk,opengl: export frames top row first to fix blurry text ([#15207](https://github.com/ghostty-org/ghostty/issues/15207)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  As discussed in
-  https://github.com/ghostty-org/ghostty/discussions/13911, the terminal
-  text can blur at fractional scales depending on the window layout. GTK
-  flipped the bottom-up OpenGL frame with a mirror transform, and the
-  pixel-snap offset was applied inside that mirror, moving the texture the
-  wrong way by up to half a pixel.
-  
-  My initial idea was to fix this pixel-snap offset as mentioned in the
-  discussion, however it was brought up (here
-  https://github.com/ghostty-org/ghostty/discussions/15077) that it could
-  be worth looking at the OpenGL render path instead. So this is what I
-  did, and indeed this approach seems cleaner to me :)
-  
-  This PR flips the frame in the OpenGL renderer instead, during the blit
-  into the export texture that already happens every frame. The CPU
-  readback fallback reads from the same flipped copy. GTK now draws the
-  frame as-is, and the snap lands it on a whole pixel.
-  
-  <img width="1740" height="770" alt="ghostty-blur-before-after"
-  src="https://github.com/user-attachments/assets/e0435bc3-e2b5-4c1b-a713-a37a941b76ca"
-  />
-  
-  Repro: 125% scale with `gtk-titlebar = false`. Tested on both the
-  `dmabuf` and CPU readback paths.
-  
-  *AI disclosure: written with Claude Code; I reviewed and understand all
-  of it.*
-  ```
-- [`21f96b6`](https://github.com/ghostty-org/ghostty/commit/21f96b6b5b6a7678c5a48865f73a26acffc79e72) opengl: log the error when DMABUF export fails ([@jcollie](https://github.com/jcollie))
-  ```text
-  Since #15358 the failure is logged once per surface instead of every
-  frame, so include the error to help diagnose why the export failed.
-  ```
-- [`51ec2c9`](https://github.com/ghostty-org/ghostty/commit/51ec2c94c4700e1201774bf260374a873a5aa9f9) gtk: set initial command palette focus on the dialog ([@alex19EP](https://github.com/alex19EP))
-  ```text
-  Set the search entry as the focus widget so AdwDialog applies
-  focus when it opens. With the manual focus grab after present,
-  AT-SPI could miss the initial focus event.
-  ```
-- [`6eafa6a`](https://github.com/ghostty-org/ghostty/commit/6eafa6a453376f9312b7c4391270d6d8f3c90ee2) gtk: set initial command palette focus on the dialog ([#15415](https://github.com/ghostty-org/ghostty/issues/15415)) ([@pluiedev](https://github.com/pluiedev))
-  ```text
-  Set the search entry as the focus widget so AdwDialog applies
-  focus when it opens. With the manual focus grab after present,
-  AT-SPI could miss the initial focus event.
-  
-  ## AI Usage Disclosure
-  
-  I used codex to Cherry pick this from my branch for blind users. Code
-  was reviewed and tested by me.
-  ```
-- [`7c727a2`](https://github.com/ghostty-org/ghostty/commit/7c727a2563c0f343ba6fc9a026b9cd73ba69d9f3) opengl: log the error when DMABUF export fails ([#15401](https://github.com/ghostty-org/ghostty/issues/15401)) ([@pluiedev](https://github.com/pluiedev))
-  ```text
-  Since #15358 the failure is logged once per surface instead of every
-  frame, so include the error to help diagnose why the export failed.
-  
-  AI disclosure: Claude Code was used in the preparation of this PR.
   ```
 
