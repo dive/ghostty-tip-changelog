@@ -8,15 +8,131 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 10, 2026 at 02:13 UTC.
+> Last updated: December 10, 2026 at 17:37 UTC.
 
 ## December 10, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48443640644)  
-Summary: 1 runs • 13 commits • 7 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48598945707), [2](https://github.com/ghostty-org/ghostty/actions/runs/48582892764), [3](https://github.com/ghostty-org/ghostty/actions/runs/48580261718), [4](https://github.com/ghostty-org/ghostty/actions/runs/48474121682), [5](https://github.com/ghostty-org/ghostty/actions/runs/48472571834), [6](https://github.com/ghostty-org/ghostty/actions/runs/48443640644)  
+Summary: 6 runs • 23 commits • 10 authors
 
 ### Changes
 
+- [`61e61e0`](https://github.com/ghostty-org/ghostty/commit/61e61e0c3cedea6e07cbc2cfe21c4db899c11a25) libghostty-vt: Fix CMake module for when static library is not present ([@Conan-Kudo](https://github.com/Conan-Kudo))
+  ```text
+  Linux distributions typically split up the static link library from the
+  main development files, and some even do not ship static link libraries
+  at all. Adjust the CMake module configuration file to tolerate these
+  scenarios.
+  ```
+- [`d7af338`](https://github.com/ghostty-org/ghostty/commit/d7af338540bb07c0210b815d47b49cdd1850226a) libghostty-vt: Fix CMake module for when static library is not present ([#15579](https://github.com/ghostty-org/ghostty/issues/15579)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Linux distributions typically split up the static link library from the
+  main development files, and some even do not ship static link libraries
+  at all. Adjust the CMake module configuration file to tolerate these
+  scenarios.
+  ```
+- [`ba53121`](https://github.com/ghostty-org/ghostty/commit/ba53121d56e1672a658e58e6c47699e2403a1e10) input: fixes for win32 key records on non-US layouts ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  The new win32-input-mode encoder was tested to match 100% of modifier
+  and key combinations in a Windows VM but this was only done on a US layout.
+  Some records (e.g. punctuation keys) gave the wrong vk code on on-US layouts
+  and every key other than a letter/digit got the position on a US keyboard.
+  
+  Our encoder doesn't know the layout. We could pipe the layout through
+  and make it the caller responsibility (e.g. call Win32 APIs), but thats
+  a big lift. Its still what we'll probably do OPTIONALLY in the future.
+  
+  This change instead mapped through EVERY keyboard layout that ships with
+  Windows and lowers our error rate from 187 to 145. This will always be
+  the fallback in the future for callers who do not specify the layout
+  themselves.
+  
+  I will follow up with plumbing the full layout through.
+  ```
+- [`498244d`](https://github.com/ghostty-org/ghostty/commit/498244d9464b2a51ca53c0e17c0b114f78216c00) Update VOUCHED list ([#15577](https://github.com/ghostty-org/ghostty/issues/15577)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15575#discussioncomment-20293826)
+  from @jcollie.
+  
+  Vouch: @Conan-Kudo
+  ```
+- [`ee95250`](https://github.com/ghostty-org/ghostty/commit/ee9525019145117071f55b5efe7ab9d9e77d4199) terminal: clear every row of a wrapped line for redraw=last ([@teddytennant](https://github.com/teddytennant))
+  ```text
+  After a resize, readline redraws the line the cursor is on from its
+  first row, which it finds by moving up the number of rows the line took
+  at the old width. We blanked only the cursor's row, so when a command
+  had wrapped, the rows above it reflowed on their own and the line no
+  longer took the number of rows readline expected.
+  
+  Since #15199, narrowing by even one column leaves a stale copy of the
+  command, and dragging the window edge leaves one per step. Widening a
+  command of three or more rows can make bash redraw over the output above
+  the prompt, which is older.
+  
+  A column reflow now blanks the whole line. Resizes that don't reflow are
+  unchanged, and rows without a prompt mark are kept. Text a background
+  job printed after the prompt has the mark and is cleared too, as it
+  already is with redraw=true.
+  ```
+- [`89b48be`](https://github.com/ghostty-org/ghostty/commit/89b48bebd9eef854bb8946347cec297dcc325819) terminal: test a prompt ending a soft wrap without redraw ([@teddytennant](https://github.com/teddytennant))
+- [`f042126`](https://github.com/ghostty-org/ghostty/commit/f042126a620e2e7eaa8fa89c289e8524f1191fc7) terminal: only unwrap above a prompt on 133;A ([@teddytennant](https://github.com/teddytennant))
+  ```text
+  Shells send 133;P at column 0 to repaint a row of their own wrapped
+  prompt, so unwrapping there split it. Clearing the wrap also left a
+  spacer head on an unwrapped row and tripped page integrity; use
+  rowClearWrap, which handles that.
+  ```
+- [`2f1c682`](https://github.com/ghostty-org/ghostty/commit/2f1c682bc2443198540ddf5eca5e863b65489fb5) command: don't let the child inherit fds above stderr ([@jcollie](https://github.com/jcollie))
+  ```text
+  A spawned command got every file descriptor in our process that was
+  opened without CLOEXEC. Ghostty's own fds all set it, but libraries
+  don't always: with the NVIDIA driver under GTK on Wayland, each shell
+  inherited the dma-buf fds that were open when it started, and kept
+  the GPU memory behind them allocated long after Ghostty and the
+  compositor had released it.
+  
+  Right before exec, mark every fd above stderr close-on-exec with
+  close_range(CLOSE_RANGE_CLOEXEC), so exec drops them but they are still
+  there if exec fails. Other platforms are unchanged.
+  
+  Fixes https://github.com/ghostty-org/ghostty/issues/15567
+  ```
+- [`da95e03`](https://github.com/ghostty-org/ghostty/commit/da95e03be70b629996a8cdc7fc9c3a9126354408) libghostty: restored snapshot keeps long graphemes on a full page ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  Restoring a snapshot could lose a grapheme cluster with more than four
+  codepoints after its base, such as a family emoji if the page was full
+  and the managed memory was in the right (or wrong, i guess) shape.
+  
+  The decoder attached each cluster one codepoint at a time. A cluster
+  that grows this way is copied to a larger allocation every four
+  codepoints while the old one is still held, so it needs more free
+  memory than the finished cluster uses. The page is sized for the
+  finished clusters, so the last ones decoded could run out of room.
+  
+  The decoder now collects a cluster and attaches it with one allocation
+  of its exact size, the same as a page clone does. A snapshot whose
+  graphemes truly don't fit still drops the ones that don't, and the
+  snapshot format is unchanged.
+  ```
+- [`cc975a4`](https://github.com/ghostty-org/ghostty/commit/cc975a401b1af070b400321447aad167b3a6104f) terminal: fix resize crash when a row doesn't fit in its new page ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  If a row doesn't fit in the current page, we'd create a new page at the
+  same capacity and put the row there. We assumed the row would always fit
+  but there's actually scenarios it doesn't. And when it doesn't we'd crash:
+  
+      panic: unexpected copy row failure
+  
+  This is the same reason as #15463, just applied to more locations. We
+  use a similar solution and continue to grow the page to fit the row.
+  
+  This is very unlikely in practice. It needs a page that is already
+  full and a row with a lot of long multi-codepoint characters. I only
+  reproduced it with a unit test.
+  
+  This code only runs when a page is already full, so a normal resize is
+  no slower.
+  ```
 - [`c1d196f`](https://github.com/ghostty-org/ghostty/commit/c1d196f7805b1754149165cdcafdf3775695f209) libghostty: add trailing slash for Rust docs base rewrite ([@trag1c](https://github.com/trag1c))
 - [`b295cbf`](https://github.com/ghostty-org/ghostty/commit/b295cbfc542ae088edd11fff25ad166b34f114eb) Add win32-input-mode key encoding ([@mitchellh](https://github.com/mitchellh))
   ```text
