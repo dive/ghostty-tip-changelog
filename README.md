@@ -8,15 +8,343 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 9, 2026 at 09:13 UTC.
+> Last updated: December 10, 2026 at 02:13 UTC.
 
-## December 9, 2026
+## December 10, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48235428240)  
-Summary: 1 runs • 1 commits • 1 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48443640644)  
+Summary: 1 runs • 13 commits • 7 authors
 
 ### Changes
 
+- [`c1d196f`](https://github.com/ghostty-org/ghostty/commit/c1d196f7805b1754149165cdcafdf3775695f209) libghostty: add trailing slash for Rust docs base rewrite ([@trag1c](https://github.com/trag1c))
+- [`b295cbf`](https://github.com/ghostty-org/ghostty/commit/b295cbfc542ae088edd11fff25ad166b34f114eb) Add win32-input-mode key encoding ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  This adds win32-input-mode encoding to the key encoder. When it is enabled,
+  keys are encoded according to the win32 input mode spec:
+  https://github.com/microsoft/terminal/blob/main/doc/specs/%234999%20-%20Improved%20keyboard%20handling%20in%20Conpty.md
+  
+  The encoding must be set by setting the
+  `GHOSTTY_KEY_ENCODER_OPT_WIN32_INPUT` option. We never automatically
+  turn it on (even with mode 9001 on) because that isn't safe to do:
+  ConPTY unconditionally sets mode 9001, but programs can set
+  ENABLE_VIRTUAL_TERMINAL_INPUT on the Windows console object to request
+  raw (non-win32) input. But the terminal state alone can't know about this;
+  it requires Win32 API calls on the console object! So setting this field
+  is left to the caller.
+  
+  ## Compatibility
+  
+  **I believe this is the most comprehensive and correct implementation of
+  win32 input mode across all terminals (except Windows Terminal
+  itself).**
+  
+  I ran a differential analysis on every possible key press combination
+  on a US layout keyboard on Windows 11 and recorded the encoded values across
+  a variety of programs and this implementation is the only one that
+  perfectly matches what Windows natively produces. This breaks from what
+  Windows Termial itself does in some cases, but I think matching Windows
+  the OS is more imortant.
+  
+  The specifics are noted below:
+  
+  - Ctrl+Pause is Break. Windows sends `VK_CANCEL` with scan code E0 46,
+    and the console host only raises `CTRL_BREAK_EVENT` for `VK_CANCEL`.
+    Windows Terminal and WezTerm send `VK_PAUSE`, so Ctrl+Pause never
+    breaks anything there.
+  - Every record carries the lock state and the side of each modifier,
+    as a real keyboard's records do. WezTerm and xterm.js never set the
+    lock bits, and Contour never sets the side bits.
+  - Ctrl characters follow Windows's table. Contour uses the Kitty Ctrl
+    table and xterm.js only handles letters, so both differ from Windows
+    for digits, Enter, Backspace, Space and Ctrl+Shift.
+  - A key released while Alt is held has no character, matching Windows.
+    Windows Terminal, Contour, WezTerm, xterm.js repeat the press.
+  - Shift with a keypad digit and Num Lock on is a navigation key, and
+    Windows clears Shift in its record. Windows also wraps the key in a
+    Shift release and press, which Windows Terminal, WezTerm and Contour
+    pass on. We only send the key's own record.
+  
+  Two other cases popped up since our encoder is cross-platform. This
+  means you can do win32 encoding from non win32 platforms. As such, the
+  ther terminals don't handle this correctly but I think thats justified
+  for them:
+  
+  - macOS never reports Num Lock and a Mac keypad always types digits.
+    A keypad digit key that typed its digit reports Num Lock on.
+    Otherwise we would send an Up arrow carrying an "8", but no key combination
+    on Windows can ever produce this.
+  - An Option key that types text, rather than acting as Alt (based on
+    `macos-option-as-alt`), is reported as AltGr: right Alt with left
+    Ctrl. A Windows program reads left Alt with a character as an Alt
+    shortcut, so Option+A typing "å" would otherwise run PSReadLine's
+    Alt+A binding instead of inserting "å".
+  ```
+- [`b485449`](https://github.com/ghostty-org/ghostty/commit/b485449e407dfbbb787d0cf993beffd7897bae75) libghostty: add trailing slash for Rust docs base rewrite ([#15550](https://github.com/ghostty-org/ghostty/issues/15550)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Third time's the charm; this time I actually deployed a preview instead
+  of going blind so I'm a bit more confident here lol
+  ```
+- [`f468658`](https://github.com/ghostty-org/ghostty/commit/f4686582ee8bfa23fd081dec707eaf0bfda02da8) core: reset the mouse shape when a mouse event changes the mods ([@jcollie](https://github.com/jcollie))
+  ```text
+  A modifier key sets the mouse shape, such as the crosshair for
+  rectangle select, but only a key event could set it back. When the
+  release never reached us, the next mouse event quietly brought our mods
+  up to date and left the crosshair behind for good. On macOS that
+  happens when a global hotkey switches apps while Option is held, or
+  when Option is released while a dead key is composing.
+  
+  A mouse event that changes the mods now sets the shape from them too.
+  
+  Fixes #12265
+  ```
+- [`5b21dd0`](https://github.com/ghostty-org/ghostty/commit/5b21dd02ef248b6ad8c063ca3ce90e660472cb44) terminal: report modifyOtherKeys state via XTQMODKEYS ([@aymanbagabas](https://github.com/aymanbagabas))
+  ```text
+  #13331
+  
+  Ghostty encodes ambiguous modified keys in the numeric form by default,
+  but it did not answer queries for the active modifyOtherKeys mode.
+  
+  Support XTQMODKEYS through CSI ? 4 m and the DECRQSS form
+  (DCS $ q > 4 m ST). Share the report payload between both query forms
+  and the terminal handlers. Report mode 2 when enabled and mode 1
+  otherwise, since Ghostty always provides mode 1 behavior. Ignore
+  unsupported resources.
+  
+  Add tests for the parser, report payload, mode changes, and unsupported
+  resources.
+  ```
+- [`9702d0f`](https://github.com/ghostty-org/ghostty/commit/9702d0f8b0d08c65069c0095be101b703c93923c) terminal: answer DECDSR printer, UDK, keyboard, locator, macro and session status ([@jcollie](https://github.com/jcollie))
+  ```text
+  esctest's DECDSR tests timed out waiting for replies to status requests
+  Ghostty ignored. Each now gets the reply for hardware or a feature
+  Ghostty doesn't have.
+  ```
+- [`83a98fa`](https://github.com/ghostty-org/ghostty/commit/83a98fa82ebac9cafc3b35fd690e9afb00b48803) terminal: grow bitmap memory when increaseCapacity's clone runs out ([@jcollie](https://github.com/jcollie))
+  ```text
+  increaseCapacity clones the page into one at least as large in every
+  dimension and panicked if the clone failed, assuming it never could.
+  But graphemes and hyperlink strings live in bitmap allocators, where an
+  allocation can't span two bitmap words. The clone allocates them in row
+  order, which can pack worse than the order the source page did, so a
+  clone can run out of grapheme or string memory that the source page
+  didn't. Growing any dimension, including a rehash at the same capacity,
+  then crashed with "unexpected clone failure".
+  
+  On a failed clone, grow the dimension that ran out and clone again,
+  returning OutOfSpace if it can't grow, which callers already handle.
+  The growth math moves into grownCapacity so both paths share it.
+  
+  Fixes #15462
+  ```
+- [`ed86457`](https://github.com/ghostty-org/ghostty/commit/ed86457eca9f55fa61b11b844ec090e6f0e26378) libghostty-vt: expose the XTSHIFTESCAPE state ([@fornwall](https://github.com/fornwall))
+  ```text
+  XTSHIFTESCAPE (CSI > Ps s) controls whether mouse events with shift held
+  are sent to the program, or shift bypasses mouse tracking, for example
+  to select text.
+  
+  The terminal tracks this, but libghostty embedders couldn't read it.
+  
+  Add GHOSTTY_TERMINAL_DATA_MOUSE_SHIFT_CAPTURE. It returns
+  GHOSTTY_NO_VALUE until the program sets it, so embedders can tell unset
+  from an explicit 0 and apply their own default.
+  ```
+- [`45b9942`](https://github.com/ghostty-org/ghostty/commit/45b9942a498931ac9cb2bc638f1e0608fce4d6a6) libghostty-vt: add terminal data for modifyOtherKeys state 2 ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  This adds `GHOSTTY_TERMINAL_DATA_MODIFY_OTHER_KEYS_STATE_2` so embedders
+  can read whether the program in a terminal has turned on xterm's
+  modifyOtherKeys state 2 (`CSI > 4 ; 2 m`).
+  ```
+- [`23d4f27`](https://github.com/ghostty-org/ghostty/commit/23d4f275e5a955e10d4ddbe8db5c6d9426de4be7) build(deps): bump cachix/cachix-action from 17 to 18 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 17 to 18.
+  - [Release notes](https://github.com/cachix/cachix-action/releases)
+  - [Changelog](https://github.com/cachix/cachix-action/blob/master/RELEASE.md)
+  - [Commits](https://github.com/cachix/cachix-action/compare/v17...982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: cachix/cachix-action
+    dependency-version: '18'
+    dependency-type: direct:production
+    update-type: version-update:semver-major
+  ...
+  ```
+- [`6127d17`](https://github.com/ghostty-org/ghostty/commit/6127d17b66326121c03a3b77d7dd8e67ce952a4f) terminal: resize without reflow no longer loops when a row fails to copy ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  Growing the column count without reflow copies each row into new, wider
+  pages. If the first row going into a new page failed to copy, the page
+  was inserted empty and the loop tried the same row again in another new
+  page, forever.
+  
+  This would lead to an infinite loop in release builds that just consumed
+  memory until the system killed the process, or the system died.
+  
+  The comment said the copy shouldn't be able to fail, but it can
+  for the same reason as #15463, which is how I found it.
+  
+  When a new page can't take even one row, we now grow the capacity that
+  ran out and try again, the same as increaseCapacity does. A page that
+  took at least one row is still cut short and the failed row goes first
+  into the next page.
+  ```
+- [`9663185`](https://github.com/ghostty-org/ghostty/commit/966318548b9442eed2073c5cb3c3bf20e0f11c34) terminal: fix out-of-bounds read in large bitmap allocations ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  Allocations over 64 chunks search for a span that starts in the free
+  top bits of one bitmap and continues into the bitmaps after it. The
+  search only checked that it was still inside the bitmaps while more
+  than 64 chunks remained. If the span reached the end of the bitmaps
+  with 1 to 64 chunks still needed, it read one bitmap past the end.
+  
+  In a safe build that is a panic:
+  
+      panic: index out of bounds: index 1, len 1
+  
+  Terminal input can't trigger this today since our OSC parser limits to
+  2048 bytes, which is just lucky. But it can now be triggered via
+  libghostty-vt via direct terminal manipulation or a manipulated snapshot.
+  
+  This only runs for allocations over 64 chunks, so it costs nothing on
+  the fast paths terminal input uses.
+  
+  Found while reviewing #15463.
+  ```
+- [`50930a4`](https://github.com/ghostty-org/ghostty/commit/50930a4f24ed6a565dd3174491a4d841b08dba03) Revert "ci: run libghostty-vt tests on macOS 14" ([@Uzaaft](https://github.com/Uzaaft))
+  ```text
+  This reverts commit 64262d53321d2b0924676939598b3862c92fbd2e.
+  ```
+
+## December 9, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48368609180), [2](https://github.com/ghostty-org/ghostty/actions/runs/48283888130), [3](https://github.com/ghostty-org/ghostty/actions/runs/48279819878), [4](https://github.com/ghostty-org/ghostty/actions/runs/48235428240)  
+Summary: 4 runs • 10 commits • 6 authors
+
+### Changes
+
+- [`681c1ba`](https://github.com/ghostty-org/ghostty/commit/681c1baa4670fa60583eb82a1f931c9bd23746b3) core: keep the scroll remainder past a whole cell ([@jcollie](https://github.com/jcollie))
+  ```text
+  Once accumulated scroll passed a cell, the pending remainder was set
+  to poff - (poff / cell_size) * cell_size, which is always zero, so the
+  fraction of a cell past the last whole one was dropped. The comment
+  says it saves the remainder; it never did. Slow fractional scrolling
+  lost up to a cell each time it crossed one.
+  
+  Both axes now go through ScrollAmount.accumulate, which keeps the
+  remainder after rounding towards zero.
+  ```
+- [`2be7d47`](https://github.com/ghostty-org/ghostty/commit/2be7d4706e1f97d91819546209f3ab9481c37b4e) libghostty-vt: check the aarch64-macos ABI from any host ([@jcollie](https://github.com/jcollie))
+  ```text
+  The ABI tool reads the cross-compiled library rather than running it,
+  so `zig build update-lib-vt-abi -Dtarget=aarch64-macos` works from
+  Linux and records the same manifest. The docs said it needed a Mac.
+  
+  The check for that target still failed from Linux: the dylib Zig links
+  there exports _mh_dylib_header and __dso_handle, which aren't in
+  symbols.txt. Those are the linker's own symbols, not ABI, so
+  machoExports skips them, as wasm_runtime_exports covers the
+  WebAssembly linker's.
+  ```
+- [`0283f03`](https://github.com/ghostty-org/ghostty/commit/0283f0337b0aaf1eb6ebadd85a9bf9b2e2484f49) build: lower libghostty-vt's macOS deployment target to 11.0 ([@Uzaaft](https://github.com/Uzaaft))
+  ```text
+  libghostty-vt used the app's macOS deployment target (13.0). It
+  doesn't need the newer macOS APIs the app uses, so it now has its
+  own minimum of 11.0, the oldest macOS that libc++ supports since
+  LLVM 22. The app stays at 13.0.
+  
+  genericMacOSTarget now takes the minimum OS version from its caller.
+  Previously it always applied the app's minimum, which also replaced
+  any version given in -Dtarget when building on macOS. A version in
+  -Dtarget is now kept, and a target without one gets the default for
+  the build.
+  
+  Change-Id: Ia05b5658c7094870f724e5b7531423316a6a6964
+  ```
+- [`2149eeb`](https://github.com/ghostty-org/ghostty/commit/2149eeba6f69d12b0e8960f79f02778eb8905f61) doc: list macOS 11 to 13 as libghostty-vt tier 2 platforms ([@Uzaaft](https://github.com/Uzaaft))
+  ```text
+  Change-Id: I22a49e328f8d4fcbd70f2a424951737d6a6a6964
+  ```
+- [`64262d5`](https://github.com/ghostty-org/ghostty/commit/64262d53321d2b0924676939598b3862c92fbd2e) ci: run libghostty-vt tests on macOS 14 ([@Uzaaft](https://github.com/Uzaaft))
+  ```text
+  The libghostty-vt tests only ran on Linux. On macOS, CI built the
+  library and checked the dylib and ABI, and the app's test suite ran on
+  the golden runner, which is on a current macOS release.
+  
+  This adds a job on a macOS 14 runner, the oldest macOS we can run in
+  CI, that runs test-lib-vt with -Demit-lib-vt. The tests are then built
+  for the library's macOS 11 minimum and run on macOS 14, which is the
+  oldest release we list as tested.
+  
+  Change-Id: I78522f4d20a20478e174b2dc901e24026a6a6964
+  ```
+- [`934b754`](https://github.com/ghostty-org/ghostty/commit/934b754d767a176d7f214452000febe306ca9d29) macOS: keep tab order in sync when undoing a closed tab ([@3x-haust](https://github.com/3x-haust))
+  ```text
+  Undoing a closed tab calls showWindow before re-inserting the window at
+  its old index. The new window still has tabbingMode = .preferred at that
+  point, so AppKit already adds it to the tab group. Adding it again with
+  addTabbedWindow leaves tabbedWindows out of sync with the visual tab
+  order: goto_tab labels are shuffled and double-click rename edits the
+  title of a different tab.
+  
+  Remove the window from the auto-joined group first, like newTab does.
+  ```
+- [`e1435a3`](https://github.com/ghostty-org/ghostty/commit/e1435a3e1d80f13f0d6c9a17167d8df2e8d1510c) macOS: keep tab order in sync when undoing a closed tab ([#15448](https://github.com/ghostty-org/ghostty/issues/15448)) ([@bo2themax](https://github.com/bo2themax))
+  ```text
+  Fixes #15445
+  
+  Undoing a closed tab calls `showWindow` before re-inserting the window
+  at its old index. The new window still has `tabbingMode = .preferred` at
+  that point, so AppKit has already added it to the tab group. Adding it
+  again with `addTabbedWindow` leaves `tabbedWindows` out of sync with the
+  visual tab order: the `goto_tab` labels get shuffled and double-click
+  rename edits the title of a different tab.
+  
+  This removes the window from the auto-joined group first, the same way
+  `newTab` already does.
+  
+  ### Testing
+  
+  Built a Debug app and, with 5 tabs, closed tab 1, 3, 4 and 5 and undid
+  each. Compared `tabbedWindows` order against the visual tab button order
+  (temporary logging, not included):
+  
+  - Before: closing tab 4 → model `T1 T2 T3 T4' T5`, visual `T1 T2 T3 T5
+  T4'`, labels ⌘1 ⌘2 ⌘3 ⌘5 ⌘4
+  - After: the restored tab goes back to its original position and both
+  orders match in every case
+  
+  ### AI disclosure
+  
+  I used Claude Code to find the cause, write the fix and run the tests
+  above. I reviewed the change and checked the behavior myself.
+  
+  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  ```
+- [`377563e`](https://github.com/ghostty-org/ghostty/commit/377563eac5209a27a89f1523d75714e789b62826) gtk: take both scroll axes in one controller ([@jcollie](https://github.com/jcollie))
+  ```text
+  Each axis had its own EventControllerScroll, and the horizontal one
+  runs first. Since #12659 it forwards wheel scrolls to the terminal and
+  claims the event, so a scroll with any sideways movement never reached
+  the vertical handler. A tablet pen panning with xf86-input-wacom
+  almost always has some, and so barely scrolled at all.
+  
+  One controller now gets both axes and handles each of them.
+  
+  https://github.com/ghostty-org/ghostty/discussions/15527
+  ```
+- [`cdd2e0c`](https://github.com/ghostty-org/ghostty/commit/cdd2e0c64083be2172145ee63acfa9d84fc8b670) gtk: take both scroll axes in one controller ([#15543](https://github.com/ghostty-org/ghostty/issues/15543)) ([@pluiedev](https://github.com/pluiedev))
+  ```text
+  Each axis had its own EventControllerScroll, and the horizontal one runs
+  first. Since #12659 it forwards wheel scrolls to the terminal and claims
+  the event, so a scroll with any sideways movement never reached the
+  vertical handler. A tablet pen panning with xf86-input-wacom almost
+  always has some, and so barely scrolled at all.
+  
+  One controller now gets both axes and handles each of them.
+  
+  https://github.com/ghostty-org/ghostty/discussions/15527
+  
+  AI disclosure: Claude Code was used in the development of this PR.
+  ```
 - [`57f843b`](https://github.com/ghostty-org/ghostty/commit/57f843b352563043c9bce45a9c44b12c59f4d902) terminal: add mode 9001 (win32-input-mode) to the mode table ([@mitchellh](https://github.com/mitchellh))
   ```text
   This adds mode 9001 awareness to the mode table so that setting, DECRQM,
@@ -1188,85 +1516,5 @@ Summary: 5 runs • 23 commits • 6 authors
   
   
   </details>
-  ```
-
-## December 3, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47212509172), [2](https://github.com/ghostty-org/ghostty/actions/runs/47024479953)  
-Summary: 2 runs • 12 commits • 3 authors
-
-### Changes
-
-- [`f07f402`](https://github.com/ghostty-org/ghostty/commit/f07f402c4e520ad87ba6f12cf7d233570397560b) config: add window-close-tab-focus option ([@nicolaair](https://github.com/nicolaair))
-- [`5db68af`](https://github.com/ghostty-org/ghostty/commit/5db68afc1036bcf09a3a577b0e40d043e631e921) gtk: honor window-close-tab-focus when closing a tab ([@nicolaair](https://github.com/nicolaair))
-- [`16885fc`](https://github.com/ghostty-org/ghostty/commit/16885fc3742345c0e738bfa4e96e1d1d85238a46) macos: read window-close-tab-focus config ([@nicolaair](https://github.com/nicolaair))
-- [`139cdac`](https://github.com/ghostty-org/ghostty/commit/139cdace56b4a4fdd8508fe4e3453c85d7fcb229) macos: honor window-close-tab-focus when closing a tab ([@nicolaair](https://github.com/nicolaair))
-- [`ed26321`](https://github.com/ghostty-org/ghostty/commit/ed263217c4e454b13d4bc8bdc165405a8c538a01) Merge branch 'ghostty-org:main' into feat/window-close-tab-focus ([@nicolaair](https://github.com/nicolaair))
-- [`146cb73`](https://github.com/ghostty-org/ghostty/commit/146cb736303cd07e6039afc3efff69d41b92002a) config: mark window-close-tab-focus as available since 1.4.0 ([@nicolaair](https://github.com/nicolaair))
-- [`92eda8b`](https://github.com/ghostty-org/ghostty/commit/92eda8b621737c3913ad9523b7316f84f254d26c) window-close-tab-focus: rename values to left/right, address review ([@nicolaair](https://github.com/nicolaair))
-  ```text
-  - Rename `next`/`previous` to `right`/`left`; `previous` could be read
-    as a last-active tab behavior.
-  - gtk: drop the always-true `confirm` parameter from `finishCloseTab`.
-  - macos: move tab selection into `selectTabBeforeClosing()` and also
-    call it when the surface tree becomes empty in `surfaceTreeDidChange`.
-  ```
-- [`fe69f4a`](https://github.com/ghostty-org/ghostty/commit/fe69f4a7fe02bec0bf51028ee9bfd205bb5ac393) macos: select the neighbor tab with makeKeyAndOrderFront ([@nicolaair](https://github.com/nicolaair))
-  ```text
-  Setting `tabGroup.selectedWindow` can raise an Objective-C exception and
-  may leave the new tab without keyboard focus. Select it the same way
-  goto_tab does instead.
-  
-  Also drop the extra call from `surfaceTreeDidChange`: the tree only
-  becomes empty there when the whole window is closing.
-  ```
-- [`4141b4f`](https://github.com/ghostty-org/ghostty/commit/4141b4f138acacf28b0b816ee287dbaae01dc92d) gtk: mirror window-close-tab-focus in right-to-left layouts ([@nicolaair](https://github.com/nicolaair))
-  ```text
-  In right-to-left locales the tab bar is mirrored, so the tab before the
-  closed one in order is on the right. Check the widget direction so
-  `left` and `right` always refer to the side shown on screen, and
-  document that.
-  ```
-- [`bd5d0eb`](https://github.com/ghostty-org/ghostty/commit/bd5d0ebc943d0647d5c65d2b173ea4e00a4badb6) config: mark window-close-tab-focus as available since 1.5.0 ([@nicolaair](https://github.com/nicolaair))
-- [`3e18912`](https://github.com/ghostty-org/ghostty/commit/3e189128c8b94f3a32394a4399d61923c0e57b93) config: add window-close-tab-focus option ([#14370](https://github.com/ghostty-org/ghostty/issues/14370)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Adds a `window-close-tab-focus` config option that controls which tab
-  gets focus after the focused tab is closed:
-  - `right` (default) — focus the tab to the right, today's behavior;
-  - `left` — focus the tab to the left.
-  
-  Left and right follow the tab bar as displayed, so on GTK they're
-  flipped in right-to-left locales where the tab bar is mirrored. If the
-  closed tab has no neighbor in the chosen direction, focus falls back to
-  the only available one. Closing a tab that isn't focused never changes
-  focus. Implemented for macOS (AppKit tab group) and GTK (AdwTabView).
-  Sits next to `window-new-tab-position`.
-  
-  Discussion: #12741. Vouch: #14209.
-  Testing: `zig build test` passes on macOS and Linux, including a Config
-  test for the option. On macOS I built the app and closed tabs with
-  `close_tab`, `exit`, closing the surface, a command exiting on its own
-  and killing the shell, with both values, and checked by hand that the
-  newly selected tab gets keyboard focus. On GTK I ran Ghostty on Debian
-  13 (X11) with both values in English and Hebrew locales, closing tabs
-  via `exit`, `close_tab`, `close_surface` and a command exiting on its
-  own; the expected tab gets selected and receives keyboard focus. Not
-  tested on Wayland yet.
-  
-  Demo with new option from macOS:
-  <img width="400" height="303" alt="ghostty-window-close-tab-focus-left"
-  src="https://github.com/user-attachments/assets/0bec96ab-7fa8-4853-b249-7209c97dbbb3"
-  />
-  
-  AI disclosure: written mostly with Claude Code, with me driving the
-  design and reviewing every change.
-  ```
-- [`5207048`](https://github.com/ghostty-org/ghostty/commit/5207048aea7d069085138ae3c756ea221d2f99cf) Update VOUCHED list ([#15447](https://github.com/ghostty-org/ghostty/issues/15447)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15446#discussioncomment-20097085)
-  from @jcollie.
-  
-  Vouch: @3x-haust
   ```
 
