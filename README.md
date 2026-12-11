@@ -8,15 +8,50 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 10, 2026 at 17:37 UTC.
+> Last updated: December 11, 2026 at 08:48 UTC.
 
 ## December 10, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48598945707), [2](https://github.com/ghostty-org/ghostty/actions/runs/48582892764), [3](https://github.com/ghostty-org/ghostty/actions/runs/48580261718), [4](https://github.com/ghostty-org/ghostty/actions/runs/48474121682), [5](https://github.com/ghostty-org/ghostty/actions/runs/48472571834), [6](https://github.com/ghostty-org/ghostty/actions/runs/48443640644)  
-Summary: 6 runs • 23 commits • 10 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48647405286), [2](https://github.com/ghostty-org/ghostty/actions/runs/48637393845), [3](https://github.com/ghostty-org/ghostty/actions/runs/48632886912), [4](https://github.com/ghostty-org/ghostty/actions/runs/48622840315), [5](https://github.com/ghostty-org/ghostty/actions/runs/48598945707), [6](https://github.com/ghostty-org/ghostty/actions/runs/48582892764), [7](https://github.com/ghostty-org/ghostty/actions/runs/48580261718), [8](https://github.com/ghostty-org/ghostty/actions/runs/48474121682), [9](https://github.com/ghostty-org/ghostty/actions/runs/48472571834), [10](https://github.com/ghostty-org/ghostty/actions/runs/48443640644)  
+Summary: 10 runs • 28 commits • 10 authors
 
 ### Changes
 
+- [`90c6085`](https://github.com/ghostty-org/ghostty/commit/90c60853de95b1131cb560f443e429b22950bf1f) prep for libghostty dev branch ([@mitchellh](https://github.com/mitchellh))
+- [`58deb5f`](https://github.com/ghostty-org/ghostty/commit/58deb5fb92503433c9da25047f9e7932b0ef1a2c) fix typos in libghostty-vt 1.1 release notes ([@mitchellh](https://github.com/mitchellh))
+- [`d515910`](https://github.com/ghostty-org/ghostty/commit/d515910eef6e17209761d549d928d450f1e587f7) libghostty-vt v1.1.0 ([@mitchellh](https://github.com/mitchellh))
+- [`eab9d18`](https://github.com/ghostty-org/ghostty/commit/eab9d18bcf61cf4899616fdc6ece62db7914f26d) input: add optional key event field for Win32 event metadata ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  This is the follow up to the non-US layout fixes for win32-input-mode
+  that achieves 100% accuracy across all keyboard layouts for win32
+  encoding, but requires the caller to specify some win32 event metadata
+  that they should generally have access to.
+  
+  Note it's OPTIONAL! Without specifying the metadata, we fall back to our
+  prior heuristics. Across every keyboard layout shipped with Windows 11
+  with every single key+mod combo possible (~24k per layout), our encoder
+  still matches conhost 98% of the time. By specifying this optional
+  metadata, callers get 100% accuracy.
+  
+  This is additive to the C API, so the ABI is safe.
+  ```
+- [`983d596`](https://github.com/ghostty-org/ghostty/commit/983d5961802d5f1cf35c7507ed3b363a60f31091) terminal: fix crash when cloneRow is used without managed mem space ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  Supercedes #15003
+  
+  Printing a lot of hyperlinks and then inserting lines, deleting lines
+  or doing some kinds of scrolling could crash the terminal in safe
+  builds. Basically anything that uses `cloneRow` operations.
+  
+  For row clone operations which are used by many terminal ops, we now
+  split the page when we are out of capacity and continue to do that until
+  we can fit. If the data can't ever fit we gracefully degrade and drop
+  the managed data.
+  
+  This only runs when a page is already full, so inserting lines,
+  deleting lines and scrolling have zero performance changes. I ran
+  benchmarks to verify that.
+  ```
 - [`61e61e0`](https://github.com/ghostty-org/ghostty/commit/61e61e0c3cedea6e07cbc2cfe21c4db899c11a25) libghostty-vt: Fix CMake module for when static library is not present ([@Conan-Kudo](https://github.com/Conan-Kudo))
   ```text
   Linux distributions typically split up the static link library from the
@@ -1144,493 +1179,5 @@ Summary: 2 runs • 4 commits • 3 authors
   from @trag1c.
   
   Vouch: @Malix-Labs
-  ```
-
-## December 4, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47438550303), [2](https://github.com/ghostty-org/ghostty/actions/runs/47404768549), [3](https://github.com/ghostty-org/ghostty/actions/runs/47390742365), [4](https://github.com/ghostty-org/ghostty/actions/runs/47350820454), [5](https://github.com/ghostty-org/ghostty/actions/runs/47265989961)  
-Summary: 5 runs • 23 commits • 6 authors
-
-### Changes
-
-- [`93f027d`](https://github.com/ghostty-org/ghostty/commit/93f027d1f2225ef671bffc57f1b37f195963c0dd) ci: accept the flake's Nix config to silence warnings ([@jcollie](https://github.com/jcollie))
-  ```text
-  flake.nix sets extra-substituters and extra-trusted-public-keys for
-  ghostty.cachix.org, which Nix ignores without --accept-flake-config, so
-  every nix command in CI warned about both. Accept the flake's config in
-  every Nix install. Both installers make the runner a trusted user by
-  default, so Nix applies the settings rather than warning about them.
-  ```
-- [`72196e1`](https://github.com/ghostty-org/ghostty/commit/72196e1eb0a0243b036717bd8abc21d8eb285e6d) ci: pick the bin output of xorriso and qemu in the FreeBSD VM script ([@jcollie](https://github.com/jcollie))
-  ```text
-  vm.sh took the first path nix build printed for xorriso, but xorriso
-  also has a man output, and nix build does not always print the two in
-  the same order. When the man output came first, writing the seed image
-  failed because there was no bin/xorriso. Ask for the out output by name
-  instead, for qemu as well.
-  ```
-- [`9807565`](https://github.com/ghostty-org/ghostty/commit/9807565491241b825ac3c01b2dce4d89bea3d8d9) ci: set up the FreeBSD VM with less memory while the tests build ([@jcollie](https://github.com/jcollie))
-  ```text
-  The test-lib-vt-freebsd job sets up the VM in the background while it
-  compiles the test binary. With an empty cache, setup boots the VM for
-  the first time, at full size: every CPU and three quarters of the
-  runner's memory. Compiling the test binary takes about 10 GB on its
-  own, and on a 16 GB runner the compiler was killed for lack of memory.
-  
-  Give that first boot 2 GB and two CPUs. The VM's size is chosen each
-  time it boots, so the test run still gets the full size.
-  ```
-- [`9f5ca91`](https://github.com/ghostty-org/ghostty/commit/9f5ca91112c9775dd7e6f288ee23b77c8b5ecaff) terminal: size a moved reflow row's page from the page it left ([@jcollie](https://github.com/jcollie))
-  ```text
-  Widening can join rows from two source pages into one destination row
-  that needs more grapheme memory than either has. If a later cell in
-  that row is out of space, moveLastRowToNewPage sized the new page from
-  the current source page, so the row didn't fit and cloning it panicked.
-  Give the new page at least the old page's managed memory.
-  
-  Fixes #15443
-  ```
-- [`dadd9bd`](https://github.com/ghostty-org/ghostty/commit/dadd9bd857a4c75e795b4fc2d4b10d56c4ab38b9) terminal: build the moved row's capacity in a labeled block ([@jcollie](https://github.com/jcollie))
-- [`55d44cc`](https://github.com/ghostty-org/ghostty/commit/55d44cc15c30ff4a2659040a4bbba2b8fb765a01) terminal: size a moved reflow row's page from the page it left ([#15444](https://github.com/ghostty-org/ghostty/issues/15444)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Widening can join rows from two source pages into one destination row
-  that needs more grapheme memory than either has. If a later cell in that
-  row is out of space, moveLastRowToNewPage sized the new page from the
-  current source page, so the row didn't fit and cloning it panicked. Give
-  the new page at least the old page's managed memory.
-  
-  Fixes #15443
-  
-  AI disclosure: Claude Code was used in the development of this PR.
-  ```
-- [`1cc29db`](https://github.com/ghostty-org/ghostty/commit/1cc29db489e0c6522bd2902f5ecf39e5e4b253c4) terminal: count a wide character once when clicking to move at a prompt ([@jcollie](https://github.com/jcollie))
-  ```text
-  With OSC 133 cl=line, promptClickLine sent one arrow key per input cell
-  between the cursor and the click, so a wide character took two and the
-  cursor went one character too far for each one crossed. The spec asks
-  for a single sequence per double-width character.
-  
-  Skip the right half of a wide character and the spacer that ends a row
-  when one wraps, and treat a click on either as a click on the
-  character. testWriteString now marks the row after such a spacer as a
-  prompt continuation, as Terminal.print already does, so the tests can
-  cover it.
-  
-  Fixes #15465
-  ```
-- [`38cc657`](https://github.com/ghostty-org/ghostty/commit/38cc65712981650ee9ae37f3f498706ef1012a62) terminal: rename isPromptClickMoveCell to ignoreCellForPromptClick ([@jcollie](https://github.com/jcollie))
-  ```text
-  Flip the result to match, since both callers use it to skip cells.
-  ```
-- [`b3210e2`](https://github.com/ghostty-org/ghostty/commit/b3210e27a30ea69bbf490397411f1104ad8fc892) terminal: keep clear and Cmd+K from scrolling the screen into scrollback ([@jcollie](https://github.com/jcollie))
-  ```text
-  Since #14668, ED2 scrolls the screen into the scrollback whenever the
-  last non-blank row is a prompt, even when the prompt isn't on the last
-  row. That keeps Ctrl+L at a prompt working (#905), but it also catches
-  two clears that erase the scrollback first and then the screen:
-  
-    - macOS `clear` sends `CSI 3 J CSI H CSI 2 J`. Everything below the
-      `clear` line is blank, so the prompt it was typed at is the last
-      non-blank row, and the screen goes into the scrollback that was
-      just erased.
-    - Cmd+K (Termio.clearScreen) erases the scrollback, then sends ED2
-      with the cursor at the prompt.
-  
-  ED2 now only scrolls when no command is running, that is, when the
-  cursor isn't in command output (after OSC 133;C). An erase from a
-  running command isn't Ctrl+L at a prompt. Cmd+K now erases the
-  scrollback after the screen, which replaces the commented-out TODO
-  that tried to do the same by marking the row.
-  
-  Fixes #15478
-  ```
-- [`7e87c99`](https://github.com/ghostty-org/ghostty/commit/7e87c995ddfc67c57adbb91c9a8ac77696c9dafc) terminal/kitty: apply the storage limit while chunks arrive ([@PwnFunction](https://github.com/PwnFunction))
-- [`dd63f69`](https://github.com/ghostty-org/ghostty/commit/dd63f6986ebfa7e4c9fc9de0673f0df7fdd79b5f) terminal/kitty: check the first chunk and return OutOfMemory ([@PwnFunction](https://github.com/PwnFunction))
-- [`5ca5564`](https://github.com/ghostty-org/ghostty/commit/5ca55640b5312593ae1ff980ea85d26784497f98) ci: make Nix downloads more resilient to network errors ([@jcollie](https://github.com/jcollie))
-  ```text
-  Nix gives up on a connection after 15 seconds, and one timeout
-  fails the whole step. Raise the connect timeout and download attempts
-  on every Nix install, and add a nix-develop-prefetch action that
-  fetches the dev shell with retries before the first `nix develop`,
-  so a network error doesn't fail a build or test.
-  ```
-- [`784f608`](https://github.com/ghostty-org/ghostty/commit/784f60871b82cf5ba9a75b49e6d872ff88b31c57) libghostty-vt: always show an empty global cache with --system ([@jcollie](https://github.com/jcollie))
-  ```text
-  With Zig 0.17, `zig build --system` crashes with "reached unreachable
-  code" when the global cache holds an archive of an optional package that
-  the build doesn't use. Building the Ghostty app leaves such archives in
-  ~/.cache/zig, so the bare `zig build --system ../libghostty-vt-X-deps`
-  shown in the dist-deps comments crashes for anyone who has built Ghostty.
-  
-  Set a new, empty ZIG_GLOBAL_CACHE_DIR in those examples, point the
-  --system option in PACKAGING-LIBGHOSTTY.md at the note that explains it,
-  and make that note say which archives cause the crash.
-  
-  Also say where the offline Git checkout build is described that it needs
-  -Demit-lib-vt. Without it the checkout builds the app, which fails because
-  the app's packages aren't in the --system directory.
-  ```
-- [`872408d`](https://github.com/ghostty-org/ghostty/commit/872408de5cf7735d1ce75f9dc9ea00c3af00fff2) ci: build libghostty-vt for arm-linux-musleabihf ([@jcollie](https://github.com/jcollie))
-  ```text
-  simdutf was compiled without PIC on musl ABIs other than plain .musl,
-  so linking the shared libghostty-vt for ARM hard-float musl failed with
-  R_ARM_ABS32 relocation errors (fixed in #15376). No CI target used one
-  of those ABIs, so nothing caught it. Build that target alongside the
-  other libghostty-vt cross-compiles so a regression fails CI.
-  ```
-- [`951d181`](https://github.com/ghostty-org/ghostty/commit/951d181fdbb89ec7c369e7686e8e9757ccc5ad89) simdutf: use Abi.isAndroid() for the PIC check ([@jcollie](https://github.com/jcollie))
-  ```text
-  Match the Android ABIs with Abi.isAndroid(), as this file already does
-  for the NDK setup, instead of listing .android and .androideabi.
-  ```
-- [`a2125e4`](https://github.com/ghostty-org/ghostty/commit/a2125e4d25bde3cef5fee98bd03a801ec124f507) termio: drop a check for a forever push failing ([@jparise](https://github.com/jparise))
-  ```text
-  Since #15389, a push with the .forever timeout waits until there's room
-  and always succeeds, so the mailbox's slow path no longer needs to
-  handle it failing.
-  ```
-- [`2689fdc`](https://github.com/ghostty-org/ghostty/commit/2689fdcc18b3444db9a6f007d7138890f72df475) cli: make --help work for +new-window, +new-tab, +toggle-quick-terminal ([@jcollie](https://github.com/jcollie))
-  ```text
-  The generic argument parser calls an action's parseManuallyHook before
-  it checks for --help/-h. The +new-window and +new-tab hooks consume
-  every argument and forward them over IPC, so `ghostty +new-window
-  --help` opened a window instead of printing help. Check for help in
-  the hooks, but only before -e, since everything after -e belongs to
-  the command.
-  
-  +toggle-quick-terminal never parsed its arguments at all, so its help
-  and its documented --class flag were both dead. Parse its options and
-  use --class to pick the instance to contact.
-  
-  Fixes #15428
-  ```
-- [`9786498`](https://github.com/ghostty-org/ghostty/commit/97864985058847105758b625b1b405c03c978a13) core: don't draw a stale frame on every key press ([@teddytennant](https://github.com/teddytennant))
-  ```text
-  A key press wakes the renderer twice before the child has answered.
-  keyCallback ends with an unconditional queueRender, and the IO thread
-  redraws after every mailbox message, including the pty write. The
-  renderer draws a frame identical to the last one and, on macOS, starts
-  the display link. The echo lands about a millisecond later, finds
-  the link already running, and waits for the next tick.
-  
-  Writing to the pty doesn't change anything we draw, and whatever the
-  child prints back queues its own render from the output path. So termio
-  no longer redraws after write_small, write_stable or write_alloc, and
-  keyCallback no longer queues a render for the key itself.
-  scrollToBottom now returns early when the viewport is already at the
-  bottom, so the text, csi, esc and cursor_key bindings and paste stop
-  drawing the stale frame too. That also stops restarting scrollback
-  compression on every keystroke, which PageList.scroll tolerates as a
-  cheap false positive.
-  
-  A few paths change what we draw and then only write to the pty, so
-  they relied on that redraw. keyCallback, scrollCallback with mouse
-  reporting, its alternate scroll, and mouseButtonCallback with mouse
-  reporting clear the selection; they now use clearSelection, which
-  queues a render only when there was one. That also fixes the cases
-  where nothing was written, like an X10 release or a scroll that rounds
-  to zero, which left the cleared highlight on screen even before this.
-  cursorPosCallback with mouse reporting queues one when it was over a
-  link. selection_clear_on_copy already cleared and rendered by hand; it
-  calls clearSelection now.
-  
-  Measured in Ghostty.app on an M1 Pro's built-in 120 Hz display, 100 key
-  presses per run: key press to echo frame presented went from a median
-  of 12.8 ms to 3.7 ms with keys 100 ms apart, and 12.0 ms to 3.3 ms
-  with keys 30 ms apart. Frames drawn per 100 keys went from 192 to 100
-  and 182 to 100. With the change, 24 and 17 of 100 echoes still waited
-  for a tick because of a separate race when the display link starts.
-  ```
-- [`3ef308a`](https://github.com/ghostty-org/ghostty/commit/3ef308a398af4888639911df3e7dcb13055c5d84) gtk: handle main-thread app actions directly ([@jparise](https://github.com/jparise))
-  ```text
-  GTK's activate handler and its open-config and present-surface actions
-  pushed messages into the app mailbox with a .forever timeout. They run
-  on the main thread, which is also the mailbox's only consumer, so if
-  surface threads had filled the mailbox, the push would block forever:
-  nothing else could make room, and the UI would hang.
-  
-  Do the work directly instead: open the new window, perform the
-  open_config action, or present the surface. Each reaches the same
-  handler as the queued message did, just without waiting for the next
-  tick. The macOS app already opens its config the same way.
-  ```
-- [`06fe463`](https://github.com/ghostty-org/ghostty/commit/06fe4639e5d38bb3783bad9bc383b338e7dce107) app: remove unused app messages ([@jparise](https://github.com/jparise))
-  ```text
-  Nothing sends new_window, open_config or quit to the app mailbox anymore.
-  GTK's activate and open-config handlers now act directly on the main
-  thread, and nothing sends quit at all. Surface messages are now the only
-  thing the mailbox contains.
-  ```
-- [`8f4c3b6`](https://github.com/ghostty-org/ghostty/commit/8f4c3b61853a9554c2862f330790cf58605f5683) Update VOUCHED list ([#15476](https://github.com/ghostty-org/ghostty/issues/15476)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15473#discussioncomment-20138612)
-  from @jcollie.
-  
-  Vouch: @summuning
-  ```
-- [`d7170bf`](https://github.com/ghostty-org/ghostty/commit/d7170bf50f8f961bd8ac56b7f4e16e7f4774c683) build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
-  ```text
-  Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5.
-  - [Release notes](https://github.com/softprops/action-gh-release/releases)
-  - [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
-  - [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
-  
-  ---
-  updated-dependencies:
-  - dependency-name: softprops/action-gh-release
-    dependency-version: 3.0.5
-    dependency-type: direct:production
-    update-type: version-update:semver-patch
-  ...
-  ```
-- [`0915660`](https://github.com/ghostty-org/ghostty/commit/09156609ea3c45b5c574c7d98f4806022e4f7cb7) build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 ([#15469](https://github.com/ghostty-org/ghostty/issues/15469)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Bumps
-  [softprops/action-gh-release](https://github.com/softprops/action-gh-release)
-  from 3.0.4 to 3.0.5.
-  <details>
-  <summary>Release notes</summary>
-  <p><em>Sourced from <a
-  href="https://github.com/softprops/action-gh-release/releases">softprops/action-gh-release's
-  releases</a>.</em></p>
-  <blockquote>
-  <h2>v3.0.5</h2>
-  <p>Release reruns now replace generated notes instead of duplicating
-  them, and asset-only runs skip unchanged release metadata. Explicitly
-  requested edits still fail if GitHub denies them. Draft discovery avoids
-  downloading unrelated releases' asset lists, and overlapping file
-  patterns upload each matched path once.</p>
-  <ul>
-  <li>Notes and metadata: <a
-  href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>)
-  and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>),
-  integrated in <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>.
-  With <code>generate_release_notes: true</code>, reruns replace existing
-  notes, including manual edits. Supply <code>body</code> or
-  <code>body_path</code> on each run to keep an introduction. Set
-  <code>append_body: true</code> only if you want the old text and another
-  generated block.</li>
-  <li>Draft lookup: <a
-  href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/834">#834</a>),
-  integrated in <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/871">#871</a>.
-  A draft deleted by another job during lookup no longer hides other
-  matching drafts. Servers without a GraphQL endpoint retain a REST
-  fallback.</li>
-  <li>Overlapping globs: <a
-  href="https://github.com/simpleqt"><code>@​simpleqt</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/860">#860</a>).
-  This deduplicates matched paths, not distinct files with the same asset
-  name.</li>
-  <li>Documentation and maintenance: corrected CI badge by <a
-  href="https://github.com/sarankumar1325"><code>@​sarankumar1325</code></a>
-  (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/858">#858</a>);
-  dependency updates in <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/870">#870</a>.</li>
-  </ul>
-  </blockquote>
-  </details>
-  <details>
-  <summary>Changelog</summary>
-  <p><em>Sourced from <a
-  href="https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md">softprops/action-gh-release's
-  changelog</a>.</em></p>
-  <blockquote>
-  <h2>3.0.5</h2>
-  <p>Release reruns now replace generated notes instead of duplicating
-  them, and asset-only runs skip unchanged release metadata. Explicitly
-  requested edits still fail if GitHub denies them. Draft discovery avoids
-  downloading unrelated releases' asset lists, and overlapping file
-  patterns upload each matched path once.</p>
-  <ul>
-  <li>Notes and metadata: <a
-  href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>)
-  and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>),
-  integrated in <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>.
-  With <code>generate_release_notes: true</code>, reruns replace existing
-  notes, including manual edits. Supply <code>body</code> or
-  <code>body_path</code> on each run to keep an introduction. Set
-  <code>append_body: true</code> only if you want the old text and another
-  generated block.</li>
-  <li>Draft lookup: <a
-  href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/834">#834</a>),
-  integrated in <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/871">#871</a>.
-  A draft deleted by another job during lookup no longer hides other
-  matching drafts. Servers without a GraphQL endpoint retain a REST
-  fallback.</li>
-  <li>Overlapping globs: <a
-  href="https://github.com/simpleqt"><code>@​simpleqt</code></a> (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/860">#860</a>).
-  This deduplicates matched paths, not distinct files with the same asset
-  name.</li>
-  <li>Documentation and maintenance: corrected CI badge by <a
-  href="https://github.com/sarankumar1325"><code>@​sarankumar1325</code></a>
-  (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/858">#858</a>);
-  dependency updates in <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/870">#870</a>.</li>
-  </ul>
-  <h2>3.0.4</h2>
-  <ul>
-  <li>maintenance release with updated dependencies</li>
-  </ul>
-  <h2>3.0.3</h2>
-  <p><code>3.0.3</code> is a maintenance release with updated
-  dependencies. It also safely
-  classifies malformed GitHub API errors to avoid secondary failures (<a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/822">#822</a>).</p>
-  <h2>What's Changed</h2>
-  <h3>Bug fixes 🐛</h3>
-  <ul>
-  <li>fix: safely classify GitHub API errors by <a
-  href="https://github.com/chenrui333"><code>@​chenrui333</code></a> in <a
-  href="https://redirect.github.com/softprops/action-gh-release/pull/822">softprops/action-gh-release#822</a></li>
-  </ul>
-  <h3>Other Changes 🔄</h3>
-  <ul>
-  <li>dependency updates</li>
-  </ul>
-  <h2>3.0.2</h2>
-  <p><code>3.0.2</code> is a patch release focused on release reliability
-  and compatibility. It
-  reuses existing draft releases when publishing prereleases, supports
-  replacing
-  release assets on Gitea, hardens streamed asset uploads, and provides
-  clearer
-  release-creation diagnostics. It also includes TypeScript, coverage, and
-  tooling
-  maintenance merged since <code>3.0.1</code>.</p>
-  <p>This release fixes <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/795">#795</a>,
-  <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/438">#438</a>,
-  and <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/803">#803</a>.
-  The upload transport hardening covers the
-  historical failure reported in <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/790">#790</a>,
-  although current hosted Node 24 runners did
-  not reproduce it naturally. The diagnostics work is related to <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/786">#786</a>
-  and does not
-  claim a reproducible release-creation fix.</p>
-  <h2>What's Changed</h2>
-  <h3>Exciting New Features 🎉</h3>
-  <ul>
-  <li>feat: improve release error reporting and test coverage by <a
-  href="https://github.com/chenrui333"><code>@​chenrui333</code></a> in <a
-  href="https://redirect.github.com/softprops/action-gh-release/pull/813">softprops/action-gh-release#813</a></li>
-  </ul>
-  <h3>Bug fixes 🐛</h3>
-  <ul>
-  <li>fix: publish existing draft releases as prereleases by <a
-  href="https://github.com/godfengliang"><code>@​godfengliang</code></a>
-  in <a
-  href="https://redirect.github.com/softprops/action-gh-release/pull/801">softprops/action-gh-release#801</a></li>
-  </ul>
-  <!-- raw HTML omitted -->
-  </blockquote>
-  <p>... (truncated)</p>
-  </details>
-  <details>
-  <summary>Commits</summary>
-  <ul>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/88b783939ccdbabad21b9a37510aed7fad5f2e60"><code>88b7839</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/874">#874</a>
-  from softprops/fix-disappearing-release-candidate</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/bbaf5033302ba51dbd76d0e1ca500955eacbe6c0"><code>bbaf503</code></a>
-  fix: continue lookup when a matching draft has disappeared</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/58c181c365cc00df39e8b26b650d11bdd50863b2"><code>58c181c</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/873">#873</a>
-  from softprops/release-3.0.5</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/515c106ee6152544e99d9a344752b11080ea4a86"><code>515c106</code></a>
-  release 3.0.5</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/ee3ec8fedbb38f2a7e529e1494b43286d12fb136"><code>ee3ec8f</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/860">#860</a>
-  from simpleqt/fix/dedupe-overlapping-file-patterns</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/bf90d3b6d359b29ba51914f2226c123dffd15ac7"><code>bf90d3b</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/858">#858</a>
-  from sarankumar1325/docs/fix-readme-ci-badge</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/45a868eabf7681898b2be252339ee36813f5dab2"><code>45a868e</code></a>
-  Merge updated release lookup and metadata handling into the overlap
-  fix</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/8f0b0bad505fbdff5185a9ca4da9e3c0d5228978"><code>8f0b0ba</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/871">#871</a>
-  from softprops/triagelookup-834</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/a7097a7c2a8302f334380bf1d75d832839828d96"><code>a7097a7</code></a>
-  Merge commit '5ab500f55b5715f3603106d792676d1fe357d5ae' into
-  triagelookup-834</li>
-  <li><a
-  href="https://github.com/softprops/action-gh-release/commit/5ab500f55b5715f3603106d792676d1fe357d5ae"><code>5ab500f</code></a>
-  Merge pull request <a
-  href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>
-  from softprops/triagemeta-notes</li>
-  <li>Additional commits viewable in <a
-  href="https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60">compare
-  view</a></li>
-  </ul>
-  </details>
-  <br />
-  
-  
-  [![Dependabot compatibility
-  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=softprops/action-gh-release&package-manager=github_actions&previous-version=3.0.4&new-version=3.0.5)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-  
-  Dependabot will resolve any conflicts with this PR as long as you don't
-  alter it yourself. You can also trigger a rebase manually by commenting
-  `@dependabot rebase`.
-  
-  [//]: # (dependabot-automerge-start)
-  [//]: # (dependabot-automerge-end)
-  
-  ---
-  
-  <details>
-  <summary>Dependabot commands and options</summary>
-  <br />
-  
-  You can trigger Dependabot actions by commenting on this PR:
-  - `@dependabot rebase` will rebase this PR
-  - `@dependabot recreate` will recreate this PR, overwriting any edits
-  that have been made to it
-  - `@dependabot show <dependency name> ignore conditions` will show all
-  of the ignore conditions of the specified dependency
-  - `@dependabot ignore this major version` will close this PR and stop
-  Dependabot creating any more for this major version (unless you reopen
-  the PR or upgrade to it yourself)
-  - `@dependabot ignore this minor version` will close this PR and stop
-  Dependabot creating any more for this minor version (unless you reopen
-  the PR or upgrade to it yourself)
-  - `@dependabot ignore this dependency` will close this PR and stop
-  Dependabot creating any more for this dependency (unless you reopen the
-  PR or upgrade to it yourself)
-  
-  
-  </details>
   ```
 
