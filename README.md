@@ -8,7 +8,7 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 11, 2026 at 08:48 UTC.
+> Last updated: December 12, 2026 at 02:03 UTC.
 
 ## December 10, 2026
 
@@ -1141,43 +1141,5 @@ Summary: 1 runs • 5 commits • 4 authors
   from @jcollie.
   
   Vouch: @Tinix
-  ```
-
-## December 5, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47536691576), [2](https://github.com/ghostty-org/ghostty/actions/runs/47521690694)  
-Summary: 2 runs • 4 commits • 3 authors
-
-### Changes
-
-- [`44f6110`](https://github.com/ghostty-org/ghostty/commit/44f61107a8c8b95d8c247becddb5f300c87b2f9d) nushell: handle unset GHOSTTY_SHELL_FEATURES ([@Malix-Labs](https://github.com/Malix-Labs))
-- [`74e4dac`](https://github.com/ghostty-org/ghostty/commit/74e4dac60dde2b2f365b5067fad8c23933fba8ba) nushell: handle unset GHOSTTY_SHELL_FEATURES ([#15495](https://github.com/ghostty-org/ghostty/issues/15495)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Use `$env.GHOSTTY_SHELL_FEATURES?` in `has_feature` so `ssh` and `sudo`
-  wrappers don't fail with `Cannot find column 'GHOSTTY_SHELL_FEATURES'`
-  when `ghostty.nu` is sourced manually outside Ghostty.
-  
-  Supersedes #15492 (vouch: #15493).
-  Context:
-  https://github.com/nix-community/home-manager/pull/8367#pullrequestreview-6154916641
-  
-  AI disclosure: Antigravity 1.5.13 + Gemini 4 Neon High (investigated the
-  bug, wrote/tested the 1-character fix, and drafted the PR).
-  ```
-- [`d0c242f`](https://github.com/ghostty-org/ghostty/commit/d0c242fd378408a890a7490748b03f9099af87b1) Update VOUCHED list ([#15499](https://github.com/ghostty-org/ghostty/issues/15499)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15456#discussioncomment-20162860)
-  from @bo2themax.
-  
-  Vouch: @moon-jam
-  ```
-- [`6268cca`](https://github.com/ghostty-org/ghostty/commit/6268ccae1a8718641b9c7300b9e29ca5c7ece05b) Update VOUCHED list ([#15494](https://github.com/ghostty-org/ghostty/issues/15494)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15493#discussioncomment-20160206)
-  from @trag1c.
-  
-  Vouch: @Malix-Labs
   ```
 
