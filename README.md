@@ -8,7 +8,21 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 12, 2026 at 17:39 UTC.
+> Last updated: December 13, 2026 at 07:15 UTC.
+
+## December 13, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49050143598)  
+Summary: 1 runs • 2 commits • 2 authors
+
+### Changes
+
+- [`01bbaa8`](https://github.com/ghostty-org/ghostty/commit/01bbaa8381de2f97a8f98a269ad3d384eae98e12) deps: Update iTerm2 color schemes ([@mitchellh](https://github.com/mitchellh))
+- [`a5ed303`](https://github.com/ghostty-org/ghostty/commit/a5ed303d0a067e11b839b9d63dc7e4dfe5123faf) Update iTerm2 colorschemes ([#15592](https://github.com/ghostty-org/ghostty/issues/15592)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Upstream release:
+  https://github.com/mbadolato/iTerm2-Color-Schemes/releases/tag/release-20261207-150629-efd3818
+  ```
 
 ## December 10, 2026
 
@@ -1105,41 +1119,5 @@ Summary: 1 runs • 20 commits • 6 authors
   start in.
   
   AI disclosure: Claude Code was used in the development of this PR.
-  ```
-
-## December 6, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/47686548384)  
-Summary: 1 runs • 5 commits • 4 authors
-
-### Changes
-
-- [`25042ad`](https://github.com/ghostty-org/ghostty/commit/25042ad6ed88678df52e93b0e96aebe87f4499a0) flatpak: bump org.gnome.Sdk to version 51 ([@alaviss](https://github.com/alaviss))
-  ```text
-  Dependency changes:
-  
-  - gtk 4.22.5 -> 4.24.1
-  - libadwaita 1.9.4 -> 1.10.0
-  ```
-- [`11fc1fb`](https://github.com/ghostty-org/ghostty/commit/11fc1fbb488a6b2e463e9553ba1a6d81ba01f9e2) flatpak: bump org.gnome.Sdk to version 51 ([#15490](https://github.com/ghostty-org/ghostty/issues/15490)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Dependency changes:
-  
-  - gtk 4.22.5 -> 4.24.1
-  - libadwaita 1.9.4 -> 1.10.0
-  ```
-- [`ba23b20`](https://github.com/ghostty-org/ghostty/commit/ba23b2058995781f789c456e65a187c643d35bd0) deps: Update iTerm2 color schemes ([@mitchellh](https://github.com/mitchellh))
-- [`9564c9e`](https://github.com/ghostty-org/ghostty/commit/9564c9eda70cfff47542c78a53f4cfaeff635c49) Update iTerm2 colorschemes ([#15503](https://github.com/ghostty-org/ghostty/issues/15503)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  Upstream release:
-  https://github.com/mbadolato/iTerm2-Color-Schemes/releases/tag/release-20261204-190047-9ad0646
-  ```
-- [`60ed54b`](https://github.com/ghostty-org/ghostty/commit/60ed54bedd121fa2b40b4845a2226c564d00e56e) Update VOUCHED list ([#15514](https://github.com/ghostty-org/ghostty/issues/15514)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15512#discussioncomment-20187079)
-  from @jcollie.
-  
-  Vouch: @Tinix
   ```
 
