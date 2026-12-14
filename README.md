@@ -8,7 +8,31 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 14, 2026 at 00:26 UTC.
+> Last updated: December 14, 2026 at 18:22 UTC.
+
+## December 14, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49324205911), [2](https://github.com/ghostty-org/ghostty/actions/runs/49201116797)  
+Summary: 2 runs • 2 commits • 1 authors
+
+### Changes
+
+- [`ebb2320`](https://github.com/ghostty-org/ghostty/commit/ebb232093749521599599e4f9455b6cad84d7ac8) Update VOUCHED list ([#15599](https://github.com/ghostty-org/ghostty/issues/15599)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15598#discussioncomment-20393403)
+  from @jcollie.
+  
+  Vouch: @JackDalberg
+  ```
+- [`3ffe84d`](https://github.com/ghostty-org/ghostty/commit/3ffe84dc137d70eb7dce7d5a22ed7a5e85f2e480) Update VOUCHED list ([#15595](https://github.com/ghostty-org/ghostty/issues/15595)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15594#discussioncomment-20378308)
+  from @jcollie.
+  
+  Vouch: @jackfreem
+  ```
 
 ## December 13, 2026
 
