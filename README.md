@@ -8,15 +8,77 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 14, 2026 at 18:22 UTC.
+> Last updated: December 15, 2026 at 15:13 UTC.
 
-## December 14, 2026
+## December 15, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49324205911), [2](https://github.com/ghostty-org/ghostty/actions/runs/49201116797)  
-Summary: 2 runs • 2 commits • 1 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49563350273), [2](https://github.com/ghostty-org/ghostty/actions/runs/49537011148)  
+Summary: 2 runs • 3 commits • 3 authors
 
 ### Changes
 
+- [`a190e0b`](https://github.com/ghostty-org/ghostty/commit/a190e0b88d085b9539f598f3cc2463b50c9a5e56) macOS: allow dragging window by single-tab title label ([@SleepyChaos](https://github.com/SleepyChaos))
+  ```text
+  Fixes #15475
+  
+  In `TitlebarTabsTahoeTerminalWindow`, `ClickThroughHostingView` overrides
+  `NSView.hitTest(_:)` to return `nil` so titlebar double-clicks pass
+  through to zoom the window. However, AppKit derives window-drag blocking
+  regions on `NSHostingView` from SwiftUI's hit-testing graph rather than
+  `NSView.hitTest(_:)`, leaving the `TitleItem` text rect non-draggable
+  when there is a single tab.
+  
+  Disable SwiftUI hit testing on `titleText` with `.allowsHitTesting(false)`
+  so the window can be dragged from the title label, and add a UI test
+  covering single-tab title dragging.
+  
+  AI disclosure: Used T3 Code (Gemini) to investigate the AppKit/SwiftUI
+  drag-region behavior, draft the fix, and run the UI test. Reviewed and
+  verified locally on macOS 27.2.1.
+  ```
+- [`1364e5a`](https://github.com/ghostty-org/ghostty/commit/1364e5a27cd97b0bec82147f0581876400cc2502) macOS: allow dragging window by single-tab title label ([#15610](https://github.com/ghostty-org/ghostty/issues/15610)) ([@bo2themax](https://github.com/bo2themax))
+  ```text
+  Fixes #15475
+  
+  In `TitlebarTabsTahoeTerminalWindow`, `ClickThroughHostingView`
+  overrides `NSView.hitTest(_:)` to return `nil` so titlebar double-clicks
+  pass through to zoom the window. However, AppKit derives window-drag
+  blocking regions on `NSHostingView` from SwiftUI's hit-testing graph
+  rather than `NSView.hitTest(_:)`, leaving the `TitleItem` text rect
+  non-draggable when there is a single tab.
+  
+  Disable SwiftUI hit testing on `titleText` with
+  `.allowsHitTesting(false)` so the window can be dragged from the title
+  label, and add a UI test covering single-tab title dragging.
+  
+  AI disclosure: Used T3 Code (Gemini) to investigate the AppKit/SwiftUI
+  drag-region behavior, draft the fix, and run the UI test. Reviewed and
+  verified locally on macOS 27.2.1.
+  ```
+- [`75581f7`](https://github.com/ghostty-org/ghostty/commit/75581f7a83e2b852362215a8d4d5ada417cd3c1e) Update VOUCHED list ([#15609](https://github.com/ghostty-org/ghostty/issues/15609)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15607#discussioncomment-20421139)
+  from @bo2themax.
+  
+  Vouch: @SleepyChaos
+  ```
+
+## December 14, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49367117681), [2](https://github.com/ghostty-org/ghostty/actions/runs/49324205911), [3](https://github.com/ghostty-org/ghostty/actions/runs/49201116797)  
+Summary: 3 runs • 4 commits • 3 authors
+
+### Changes
+
+- [`96286c2`](https://github.com/ghostty-org/ghostty/commit/96286c28786e0c75235ceac535c1f187b55cf8e2) datastruct: remove compat/thread and use std.Io.Condition.waitTimeout ([@JackDalberg](https://github.com/JackDalberg))
+- [`c390e71`](https://github.com/ghostty-org/ghostty/commit/c390e717dcda5a6ea85895c5bb3de9b768de85f2) datastruct: remove compat/thread and use std.Io.Condition.waitTimeout ([#15600](https://github.com/ghostty-org/ghostty/issues/15600)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  src/lib/compat/thread.zig was marked with a FIXME to remove when zig
+  0.17 landed. Since minimum_zig_version = "0.17", we can now use
+  std.Io.Condition.waitTimeout (which thread.zig was originally copied
+  from) instead of the compatible version.
+  ```
 - [`ebb2320`](https://github.com/ghostty-org/ghostty/commit/ebb232093749521599599e4f9455b6cad84d7ac8) Update VOUCHED list ([#15599](https://github.com/ghostty-org/ghostty/issues/15599)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
   ```text
   Triggered by [discussion
@@ -547,134 +609,4 @@ Summary: 4 runs • 10 commits • 6 authors
   
   Spec: https://github.com/microsoft/terminal/blob/main/doc/specs/%234999%20-%20Improved%20keyboard%20handling%20in%20Conpty.md
   ```
-
-## December 8, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48145766049), [2](https://github.com/ghostty-org/ghostty/actions/runs/48143329643)  
-Summary: 2 runs • 13 commits • 3 authors
-
-### Changes
-
-- [`44a635d`](https://github.com/ghostty-org/ghostty/commit/44a635d82847e5f815eee9fe018d983cda3d2647) macOS: refactor UpdatePill to a generic one ([@bo2themax](https://github.com/bo2themax))
-  ```text
-  Other features can then post a pill with the same style.
-  ```
-- [`67dd25c`](https://github.com/ghostty-org/ghostty/commit/67dd25c5bda51d95b5e8039d2ee332d8b580cc55) macOS: refactor UpdatePill to a generic one ([#15510](https://github.com/ghostty-org/ghostty/issues/15510)) ([@bo2themax](https://github.com/bo2themax))
-- [`4f4bf18`](https://github.com/ghostty-org/ghostty/commit/4f4bf181720873a2cfb8a0ff2b46732d942afcea) ci: build the Debian Docker image with Zig 0.17.1 ([@jcollie](https://github.com/jcollie))
-  ```text
-  The Debian test build took its Zig version from minimum_zig_version in
-  build.zig.zon, so it built with 0.17.0 while every other Linux build
-  (Nix, Snap and Flatpak) uses 0.17.1. That made it the only CI job
-  exercising 0.17.0, and it has been seen crashing inside `zig build`
-  with a general protection exception.
-  
-  minimum_zig_version is the oldest Zig that can build Ghostty, not the
-  one we build with, so pin the version in the Dockerfile instead, as the
-  Snap and Flatpak builds already do. Without the version lookup the
-  early COPY of build.zig and build.zig.zon is no longer needed, and
-  dropping it keeps the Zig download layer cached when those files
-  change.
-  ```
-- [`d5f983e`](https://github.com/ghostty-org/ghostty/commit/d5f983e2e0d0fc36bad67cf26262319b4749dbfc) build: make the aro dependency eager ([@jcollie](https://github.com/jcollie))
-  ```text
-  Ghostty lists aro as a lazy dependency so that it is fetched from
-  deps.files.ghostty.org. translate_c's own build.zig.zon asks for the
-  same package eagerly, from git+https://codeberg.org/ziglang/arocc. When
-  Zig 0.17 has a lazy entry for a package that something else then needs
-  eagerly, it replaces the entry with a fetch from the eager request's
-  URL, so aro was always being fetched from Codeberg rather than from
-  our mirror.
-  
-  If that fetch fails, Zig does not report it: the replacement fetch is
-  not in the list errors are collected from, its package_root is left
-  undefined, and the build runner crashes with a general protection
-  exception in createDependenciesSource when it prints it. That is what
-  the Debian Docker build has been doing while Codeberg is unreachable.
-  
-  Keeping the entry eager means there is nothing to promote, and aro
-  comes from deps.files.ghostty.org like every other dependency.
-  ```
-- [`fe820a1`](https://github.com/ghostty-org/ghostty/commit/fe820a13a137898201dbe4ba4432f6de63ddeb1c) build: use the system font, png and zlib libraries with the GTK runtime ([@jcollie](https://github.com/jcollie))
-  ```text
-  GTK's own libraries load the system freetype, harfbuzz, fontconfig,
-  zlib and libpng; Pango alone uses the first three. Without system
-  package mode or the matching -fsys flags, Ghostty also statically linked
-  its own copies, so the process had two of each. The executable exports
-  the functions of its copies that the system libraries reference (518
-  from harfbuzz, 57 from freetype, 28 from fontconfig and several from
-  zlib in a default `zig build`), so those calls from the system libraries
-  went to Ghostty's copies and their other calls to the system ones, with
-  objects and global state passed between the two. For example, Pango
-  created and substituted patterns with Ghostty's fontconfig and used the
-  system one elsewhere, and each copy loaded its own default
-  configuration.
-  
-  With the GTK runtime, default these libraries to the system ones and
-  fail the build with an explanation if one is disabled with -fno-sys:
-  harfbuzz and fontconfig when the font backend uses them, and freetype,
-  zlib and libpng always. Nothing in a GTK build uses the bundled libpng
-  once freetype comes from the system, so it is no longer built. Other
-  runtimes, and macOS, keep their current defaults.
-  ```
-- [`ec818a5`](https://github.com/ghostty-org/ghostty/commit/ec818a5e8b01743a88f7bf5319b77aec1ef06a6f) pkg/harfbuzz: support system HarfBuzz older than 11.0.0 ([@jcollie](https://github.com/jcollie))
-  ```text
-  ClusterLevel listed HB_BUFFER_CLUSTER_LEVEL_GRAPHEMES, which HarfBuzz
-  added in 11.0.0, so building with -fsys=harfbuzz against an older
-  HarfBuzz, such as Debian 13's 10.2.0, failed to compile. Nothing uses
-  that level (the shaper uses `characters`), so drop it.
-  ```
-- [`71bc357`](https://github.com/ghostty-org/ghostty/commit/71bc3577955b1cfc7348df983719f6891bb0460c) font: share fontconfig's default configuration instead of loading another ([@jcollie](https://github.com/jcollie))
-  ```text
-  Fontconfig.init called FcInit, which loads fontconfig's default
-  configuration, and then FcInitLoadConfigAndFonts, which loads a second,
-  private one that discovery actually used. Each load parses every config
-  file and reads every font cache, so `ghostty +list-fonts` loaded the
-  configuration twice. In the GUI, GTK's text rendering (through Pango)
-  uses the default configuration too, so Ghostty's private one was always
-  a second copy.
-  
-  Take a reference to the default configuration with FcConfigReference
-  instead, which loads it if nothing has yet. With fontconfig linked as a
-  system library this loads the configuration once for both
-  `+list-fonts` and the GUI, where it was loaded twice before.
-  ```
-- [`07cce4b`](https://github.com/ghostty-org/ghostty/commit/07cce4bb54b7b365ad0f3f608605d9b8caac3920) font: fail discovery init when fontconfig can't load its configuration ([@jcollie](https://github.com/jcollie))
-  ```text
-  FcConfigReference(NULL) returns NULL if the default configuration
-  can't be loaded, and referenceCurrentConfig cast that straight to a
-  *Config, so a failed load became a null pointer that discovery used
-  later. Return error.FontconfigFailed instead.
-  
-  Fontconfig.init now returns an error union, and callers reach it
-  through the generic Discover type, so CoreText.init and Windows.init
-  return one too, with an empty error set, and every caller uses try.
-  ```
-- [`288f8ce`](https://github.com/ghostty-org/ghostty/commit/288f8ce5b1d5c27c5a2fa2d50caf0c1c71f93323) terminal/kitty: test a zlib image that inflates past the deflate window ([@jcollie](https://github.com/jcollie))
-  ```text
-  Add the stream from #15513 as a regression test. It was made by zlib-rs
-  at its fastest level and inflates to 66,560 bytes, more than the 64 KiB
-  deflate window. Zig 0.15's std.compress.flate reached unreachable code
-  on it once the window was full, which crashed Ghostty 1.3 release
-  builds. The Wuffs decoder that replaced it in #14422 inflates it to the
-  expected 256x65 white RGBA image, and this keeps it that way.
-  ```
-- [`55ddc3b`](https://github.com/ghostty-org/ghostty/commit/55ddc3b6c61bf27394831b51e9812c2571946ccd) terminal: triple-click selects the whole line, whitespace included ([@teddytennant](https://github.com/teddytennant))
-- [`ea6b9c5`](https://github.com/ghostty-org/ghostty/commit/ea6b9c598b4925c4765fd59a10a045edc7a54919) ci: pin sentry-cli to 3.8.2 for dSYM uploads ([@jcollie](https://github.com/jcollie))
-  ```text
-  https://sentry.io/get-cli/ now installs Sentry CLI v4, whose command is
-  `sentry`. The `sentry-cli` it leaves on the PATH only prints a migration
-  notice and exits 1, so every `sentry-cli dif upload` step fails. Pin the
-  installer to the last v3 release so the upload commands keep working.
-  ```
-- [`80d7a77`](https://github.com/ghostty-org/ghostty/commit/80d7a77c48ecbe3d47a79cad5a1540042246be66) terminal: clear a partly written cell before reflow retries it ([@jcollie](https://github.com/jcollie))
-  ```text
-  If a cell's grapheme is copied but its hyperlink then hits OutOfSpace,
-  reflow moves the row to a new page and writes the cell again. The
-  grapheme came along with the row, so the retry tripped the
-  putNoClobber assertion in setGraphemes. Release the leftover grapheme
-  and hyperlink before retrying.
-  
-  Fixes #15441
-  ```
-- [`421e2fb`](https://github.com/ghostty-org/ghostty/commit/421e2fb397dc1c909f6bb49814a4f7f545e1bd63) terminal: inline clearPartialCell at its only caller ([@jcollie](https://github.com/jcollie))
 
