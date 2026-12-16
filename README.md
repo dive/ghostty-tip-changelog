@@ -8,15 +8,48 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 15, 2026 at 15:13 UTC.
+> Last updated: December 16, 2026 at 08:19 UTC.
 
-## December 15, 2026
+## December 16, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49563350273), [2](https://github.com/ghostty-org/ghostty/actions/runs/49537011148)  
-Summary: 2 runs • 3 commits • 3 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49717532716)  
+Summary: 1 runs • 2 commits • 2 authors
 
 ### Changes
 
+- [`a483e24`](https://github.com/ghostty-org/ghostty/commit/a483e24348fc5d6210d77924f68bd55e33368454) nix: leave `vendor` out of libghostty's source ([@noib3](https://github.com/noib3))
+  ```text
+  It doesn't need the `vendor` directory, keeping it in causes `libghostty-vt.nix`
+  to fail evaluation when building from the libghostty release tarball.
+  ```
+- [`5d1dc62`](https://github.com/ghostty-org/ghostty/commit/5d1dc626f6e6ca98cf6187042837c4c6ca1996f9) nix: leave `vendor` out of libghostty's source ([#15616](https://github.com/ghostty-org/ghostty/issues/15616)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  It doesn't need the `vendor` directory, keeping it in causes
+  `libghostty-vt.nix` to fail evaluation when building from the libghostty
+  release tarball.
+  
+  AI-disclosure: didn't use AI.
+  ```
+
+## December 15, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49570992978), [2](https://github.com/ghostty-org/ghostty/actions/runs/49563350273), [3](https://github.com/ghostty-org/ghostty/actions/runs/49537011148)  
+Summary: 3 runs • 4 commits • 4 authors
+
+### Changes
+
+- [`5a4fa5e`](https://github.com/ghostty-org/ghostty/commit/5a4fa5eb335133a856d44c4929dfd7c8ca81cf0e) datastruct: recheck for room when a timed push times out ([@jcollie](https://github.com/jcollie))
+  ```text
+  A timed push that times out returned 0 straight away, even if the
+  consumer had made room just as the deadline passed. Since #15600 the
+  standard library's Condition.waitTimeout reports error.Timeout in that
+  race and hands any pending signal to another waiter, so the push could
+  fail with space available.
+  
+  Treat a timeout like any other wakeup and fall through to the existing
+  full() recheck, so the push succeeds whenever there is room. Cancelation
+  still fails the push, as before.
+  ```
 - [`a190e0b`](https://github.com/ghostty-org/ghostty/commit/a190e0b88d085b9539f598f3cc2463b50c9a5e56) macOS: allow dragging window by single-tab title label ([@SleepyChaos](https://github.com/SleepyChaos))
   ```text
   Fixes #15475
@@ -463,150 +496,5 @@ Summary: 10 runs • 28 commits • 10 authors
 - [`50930a4`](https://github.com/ghostty-org/ghostty/commit/50930a4f24ed6a565dd3174491a4d841b08dba03) Revert "ci: run libghostty-vt tests on macOS 14" ([@Uzaaft](https://github.com/Uzaaft))
   ```text
   This reverts commit 64262d53321d2b0924676939598b3862c92fbd2e.
-  ```
-
-## December 9, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/48368609180), [2](https://github.com/ghostty-org/ghostty/actions/runs/48283888130), [3](https://github.com/ghostty-org/ghostty/actions/runs/48279819878), [4](https://github.com/ghostty-org/ghostty/actions/runs/48235428240)  
-Summary: 4 runs • 10 commits • 6 authors
-
-### Changes
-
-- [`681c1ba`](https://github.com/ghostty-org/ghostty/commit/681c1baa4670fa60583eb82a1f931c9bd23746b3) core: keep the scroll remainder past a whole cell ([@jcollie](https://github.com/jcollie))
-  ```text
-  Once accumulated scroll passed a cell, the pending remainder was set
-  to poff - (poff / cell_size) * cell_size, which is always zero, so the
-  fraction of a cell past the last whole one was dropped. The comment
-  says it saves the remainder; it never did. Slow fractional scrolling
-  lost up to a cell each time it crossed one.
-  
-  Both axes now go through ScrollAmount.accumulate, which keeps the
-  remainder after rounding towards zero.
-  ```
-- [`2be7d47`](https://github.com/ghostty-org/ghostty/commit/2be7d4706e1f97d91819546209f3ab9481c37b4e) libghostty-vt: check the aarch64-macos ABI from any host ([@jcollie](https://github.com/jcollie))
-  ```text
-  The ABI tool reads the cross-compiled library rather than running it,
-  so `zig build update-lib-vt-abi -Dtarget=aarch64-macos` works from
-  Linux and records the same manifest. The docs said it needed a Mac.
-  
-  The check for that target still failed from Linux: the dylib Zig links
-  there exports _mh_dylib_header and __dso_handle, which aren't in
-  symbols.txt. Those are the linker's own symbols, not ABI, so
-  machoExports skips them, as wasm_runtime_exports covers the
-  WebAssembly linker's.
-  ```
-- [`0283f03`](https://github.com/ghostty-org/ghostty/commit/0283f0337b0aaf1eb6ebadd85a9bf9b2e2484f49) build: lower libghostty-vt's macOS deployment target to 11.0 ([@Uzaaft](https://github.com/Uzaaft))
-  ```text
-  libghostty-vt used the app's macOS deployment target (13.0). It
-  doesn't need the newer macOS APIs the app uses, so it now has its
-  own minimum of 11.0, the oldest macOS that libc++ supports since
-  LLVM 22. The app stays at 13.0.
-  
-  genericMacOSTarget now takes the minimum OS version from its caller.
-  Previously it always applied the app's minimum, which also replaced
-  any version given in -Dtarget when building on macOS. A version in
-  -Dtarget is now kept, and a target without one gets the default for
-  the build.
-  
-  Change-Id: Ia05b5658c7094870f724e5b7531423316a6a6964
-  ```
-- [`2149eeb`](https://github.com/ghostty-org/ghostty/commit/2149eeba6f69d12b0e8960f79f02778eb8905f61) doc: list macOS 11 to 13 as libghostty-vt tier 2 platforms ([@Uzaaft](https://github.com/Uzaaft))
-  ```text
-  Change-Id: I22a49e328f8d4fcbd70f2a424951737d6a6a6964
-  ```
-- [`64262d5`](https://github.com/ghostty-org/ghostty/commit/64262d53321d2b0924676939598b3862c92fbd2e) ci: run libghostty-vt tests on macOS 14 ([@Uzaaft](https://github.com/Uzaaft))
-  ```text
-  The libghostty-vt tests only ran on Linux. On macOS, CI built the
-  library and checked the dylib and ABI, and the app's test suite ran on
-  the golden runner, which is on a current macOS release.
-  
-  This adds a job on a macOS 14 runner, the oldest macOS we can run in
-  CI, that runs test-lib-vt with -Demit-lib-vt. The tests are then built
-  for the library's macOS 11 minimum and run on macOS 14, which is the
-  oldest release we list as tested.
-  
-  Change-Id: I78522f4d20a20478e174b2dc901e24026a6a6964
-  ```
-- [`934b754`](https://github.com/ghostty-org/ghostty/commit/934b754d767a176d7f214452000febe306ca9d29) macOS: keep tab order in sync when undoing a closed tab ([@3x-haust](https://github.com/3x-haust))
-  ```text
-  Undoing a closed tab calls showWindow before re-inserting the window at
-  its old index. The new window still has tabbingMode = .preferred at that
-  point, so AppKit already adds it to the tab group. Adding it again with
-  addTabbedWindow leaves tabbedWindows out of sync with the visual tab
-  order: goto_tab labels are shuffled and double-click rename edits the
-  title of a different tab.
-  
-  Remove the window from the auto-joined group first, like newTab does.
-  ```
-- [`e1435a3`](https://github.com/ghostty-org/ghostty/commit/e1435a3e1d80f13f0d6c9a17167d8df2e8d1510c) macOS: keep tab order in sync when undoing a closed tab ([#15448](https://github.com/ghostty-org/ghostty/issues/15448)) ([@bo2themax](https://github.com/bo2themax))
-  ```text
-  Fixes #15445
-  
-  Undoing a closed tab calls `showWindow` before re-inserting the window
-  at its old index. The new window still has `tabbingMode = .preferred` at
-  that point, so AppKit has already added it to the tab group. Adding it
-  again with `addTabbedWindow` leaves `tabbedWindows` out of sync with the
-  visual tab order: the `goto_tab` labels get shuffled and double-click
-  rename edits the title of a different tab.
-  
-  This removes the window from the auto-joined group first, the same way
-  `newTab` already does.
-  
-  ### Testing
-  
-  Built a Debug app and, with 5 tabs, closed tab 1, 3, 4 and 5 and undid
-  each. Compared `tabbedWindows` order against the visual tab button order
-  (temporary logging, not included):
-  
-  - Before: closing tab 4 → model `T1 T2 T3 T4' T5`, visual `T1 T2 T3 T5
-  T4'`, labels ⌘1 ⌘2 ⌘3 ⌘5 ⌘4
-  - After: the restored tab goes back to its original position and both
-  orders match in every case
-  
-  ### AI disclosure
-  
-  I used Claude Code to find the cause, write the fix and run the tests
-  above. I reviewed the change and checked the behavior myself.
-  
-  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-  ```
-- [`377563e`](https://github.com/ghostty-org/ghostty/commit/377563eac5209a27a89f1523d75714e789b62826) gtk: take both scroll axes in one controller ([@jcollie](https://github.com/jcollie))
-  ```text
-  Each axis had its own EventControllerScroll, and the horizontal one
-  runs first. Since #12659 it forwards wheel scrolls to the terminal and
-  claims the event, so a scroll with any sideways movement never reached
-  the vertical handler. A tablet pen panning with xf86-input-wacom
-  almost always has some, and so barely scrolled at all.
-  
-  One controller now gets both axes and handles each of them.
-  
-  https://github.com/ghostty-org/ghostty/discussions/15527
-  ```
-- [`cdd2e0c`](https://github.com/ghostty-org/ghostty/commit/cdd2e0c64083be2172145ee63acfa9d84fc8b670) gtk: take both scroll axes in one controller ([#15543](https://github.com/ghostty-org/ghostty/issues/15543)) ([@pluiedev](https://github.com/pluiedev))
-  ```text
-  Each axis had its own EventControllerScroll, and the horizontal one runs
-  first. Since #12659 it forwards wheel scrolls to the terminal and claims
-  the event, so a scroll with any sideways movement never reached the
-  vertical handler. A tablet pen panning with xf86-input-wacom almost
-  always has some, and so barely scrolled at all.
-  
-  One controller now gets both axes and handles each of them.
-  
-  https://github.com/ghostty-org/ghostty/discussions/15527
-  
-  AI disclosure: Claude Code was used in the development of this PR.
-  ```
-- [`57f843b`](https://github.com/ghostty-org/ghostty/commit/57f843b352563043c9bce45a9c44b12c59f4d902) terminal: add mode 9001 (win32-input-mode) to the mode table ([@mitchellh](https://github.com/mitchellh))
-  ```text
-  This adds mode 9001 awareness to the mode table so that setting, DECRQM,
-  etc. all work, but this doesn't add a win32 input encoder yet (coming
-  soon) and Ghostty GUI remains unaware of mode 9001 since it doesn't run
-  on Windows.
-  
-  A console host on Windows (conhost or OpenConsole) that understands
-  win32-input-mode writes `CSI ? 9001 h` when it starts and `CSI ? 9001 l`
-  when it exits.
-  
-  Spec: https://github.com/microsoft/terminal/blob/main/doc/specs/%234999%20-%20Improved%20keyboard%20handling%20in%20Conpty.md
   ```
 
