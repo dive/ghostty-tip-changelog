@@ -8,15 +8,32 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 16, 2026 at 08:19 UTC.
+> Last updated: December 16, 2026 at 19:14 UTC.
 
 ## December 16, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49717532716)  
-Summary: 1 runs • 2 commits • 2 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49853766838), [2](https://github.com/ghostty-org/ghostty/actions/runs/49717532716)  
+Summary: 2 runs • 3 commits • 3 authors
 
 ### Changes
 
+- [`86836ac`](https://github.com/ghostty-org/ghostty/commit/86836ac85f02af3443454f0731b176b1b73211bf) termio: don't pass an inherited OSC7577_TOKEN to child processes ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  Terminals that support OSC 7577 (Program Resume) set a secret
+  `OSC7577_TOKEN` for every program they start. Programs check for it to
+  know if the terminal supports the protocol.
+  
+  Ghostty doesn't support this yet. But if you start Ghostty from a
+  terminal that does, everything you run in Ghostty inherits the other
+  terminal's token. Programs then think we support it and send reports
+  that we ignore, and they also hold a secret that was meant for another
+  terminal.
+  
+  We now remove it in the same place we already remove `VTE_VERSION`. If
+  you set it yourself with the `env` config then it still gets through.
+  
+  Spec: https://www.superlogical.com/rex/docs/build/program-resume
+  ```
 - [`a483e24`](https://github.com/ghostty-org/ghostty/commit/a483e24348fc5d6210d77924f68bd55e33368454) nix: leave `vendor` out of libghostty's source ([@noib3](https://github.com/noib3))
   ```text
   It doesn't need the `vendor` directory, keeping it in causes `libghostty-vt.nix`
