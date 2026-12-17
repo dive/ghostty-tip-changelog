@@ -8,7 +8,30 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 17, 2026 at 01:40 UTC.
+> Last updated: December 17, 2026 at 09:11 UTC.
+
+## December 17, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49977656185)  
+Summary: 1 runs • 1 commits • 1 authors
+
+### Changes
+
+- [`96dfdb4`](https://github.com/ghostty-org/ghostty/commit/96dfdb43eef43aa7bc3b83877537bf2ec9d11242) build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.5 to 3.0.6.
+  - [Release notes](https://github.com/softprops/action-gh-release/releases)
+  - [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+  - [Commits](https://github.com/softprops/action-gh-release/compare/88b783939ccdbabad21b9a37510aed7fad5f2e60...76df9a0d4636bcedaa4271df5a97749b18adabf5)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: softprops/action-gh-release
+    dependency-version: 3.0.6
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+  ```
 
 ## December 16, 2026
 
