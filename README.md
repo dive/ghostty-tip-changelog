@@ -8,15 +8,23 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 17, 2026 at 09:11 UTC.
+> Last updated: December 17, 2026 at 17:33 UTC.
 
 ## December 17, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49977656185)  
-Summary: 1 runs • 1 commits • 1 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50081477695), [2](https://github.com/ghostty-org/ghostty/actions/runs/49977656185)  
+Summary: 2 runs • 2 commits • 2 authors
 
 ### Changes
 
+- [`6f8ac8a`](https://github.com/ghostty-org/ghostty/commit/6f8ac8af1aa3eae3a4f97a46c2817161d74cf3a3) Update VOUCHED list ([#15625](https://github.com/ghostty-org/ghostty/issues/15625)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15624#discussioncomment-20489244)
+  from @jcollie.
+  
+  Vouch: @janhejzl
+  ```
 - [`96dfdb4`](https://github.com/ghostty-org/ghostty/commit/96dfdb43eef43aa7bc3b83877537bf2ec9d11242) build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 ([@dependabot[bot]](https://github.com/apps/dependabot))
   ```text
   Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.5 to 3.0.6.
