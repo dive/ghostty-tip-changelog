@@ -8,15 +8,318 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 18, 2026 at 03:42 UTC.
+> Last updated: December 18, 2026 at 11:54 UTC.
 
 ## December 18, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50189001601)  
-Summary: 1 runs • 2 commits • 2 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50282728253), [2](https://github.com/ghostty-org/ghostty/actions/runs/50258429943), [3](https://github.com/ghostty-org/ghostty/actions/runs/50225108662), [4](https://github.com/ghostty-org/ghostty/actions/runs/50189001601)  
+Summary: 4 runs • 9 commits • 6 authors
 
 ### Changes
 
+- [`2b913a8`](https://github.com/ghostty-org/ghostty/commit/2b913a8b7ff2c81b557519511e8b2549bc4b0092) Update VOUCHED list ([#15636](https://github.com/ghostty-org/ghostty/issues/15636)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15432#discussioncomment-20513624)
+  from @trag1c.
+  
+  Vouch: @xd009642
+  ```
+- [`9cad8d8`](https://github.com/ghostty-org/ghostty/commit/9cad8d8ae3e9ed7317dd386acb48ee5a8441aaee) po/zh_TW: translate new strings ([@pan93412](https://github.com/pan93412))
+  ```text
+  56de3f0f6786a3ff4f971d075a28f73409212983
+  ```
+- [`18a6362`](https://github.com/ghostty-org/ghostty/commit/18a63623ef8699cfe2c98e1c001935613c9d362d) po/zh_TW: translate new strings ([#15398](https://github.com/ghostty-org/ghostty/issues/15398)) ([@trag1c](https://github.com/trag1c))
+  ```text
+  56de3f0f6786a3ff4f971d075a28f73409212983
+  ```
+- [`cbc2124`](https://github.com/ghostty-org/ghostty/commit/cbc21240f5c521f8150680e3194101bd401d4b38) build(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.3 to 8.1.4.
+  - [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+  - [Commits](https://github.com/peter-evans/create-pull-request/compare/3ffccacd46053766916f087ce41d627c0b8cf2d1...197560e40247a4a511e4a792e6dbcfbcabd37b03)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: peter-evans/create-pull-request
+    dependency-version: 8.1.4
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+  ```
+- [`65f31c2`](https://github.com/ghostty-org/ghostty/commit/65f31c2647856b2bf9da26224f44ab6fa1f8e882) build(deps): bump cachix/install-nix-action from 32.1.0 to 32.1.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 32.1.0 to 32.1.1.
+  - [Release notes](https://github.com/cachix/install-nix-action/releases)
+  - [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+  - [Commits](https://github.com/cachix/install-nix-action/compare/382a9ed9481c7c1f94f68b72ef105b3417c73877...f0447bf06aa65bf41cbcb8dc59be1676534b620c)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: cachix/install-nix-action
+    dependency-version: 32.1.1
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+  ```
+- [`0658673`](https://github.com/ghostty-org/ghostty/commit/0658673f6b1ce1fc9d30a567c09a802e4be1352c) build(deps): bump cachix/install-nix-action from 32.1.0 to 32.1.1 ([#15632](https://github.com/ghostty-org/ghostty/issues/15632)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Bumps
+  [cachix/install-nix-action](https://github.com/cachix/install-nix-action)
+  from 32.1.0 to 32.1.1.
+  <details>
+  <summary>Release notes</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/cachix/install-nix-action/releases">cachix/install-nix-action's
+  releases</a>.</em></p>
+  <blockquote>
+  <h2>v32.1.1</h2>
+  <h2>What's Changed</h2>
+  <ul>
+  <li>nix: 2.36.0 -&gt; 2.36.1 by <a
+  href="https://github.com/github-actions"><code>@​github-actions</code></a>[bot]
+  in <a
+  href="https://redirect.github.com/cachix/install-nix-action/pull/289">cachix/install-nix-action#289</a>
+  Fixes downloads stalling indefinitely with libcurl 8.24.
+  Release notes: <a
+  href="https://nix.dev/manual/nix/2.36/release-notes/rl-2.36.html#release-2361-2026-12-13">https://nix.dev/manual/nix/2.36/release-notes/rl-2.36.html#release-2361-2026-12-13</a>
+  <a
+  href="https://github.com/NixOS/nix/compare/2.36.0...2.36.1">https://github.com/NixOS/nix/compare/2.36.0...2.36.1</a></li>
+  </ul>
+  <p><strong>Full Changelog</strong>: <a
+  href="https://github.com/cachix/install-nix-action/compare/v32.1.0...v32.1.1">https://github.com/cachix/install-nix-action/compare/v32.1.0...v32.1.1</a></p>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Changelog</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/cachix/install-nix-action/blob/master/RELEASE.md">cachix/install-nix-action's
+  changelog</a>.</em></p>
+  <blockquote>
+  <h1>Release</h1>
+  <p>As of v31, releases of this action follow Semantic Versioning.</p>
+  <h3>Publishing a new release</h3>
+  <h4>Publish the release</h4>
+  <p>Draft <a
+  href="https://github.com/cachix/install-nix-action/releases">a new
+  release on GitHub</a>:</p>
+  <ul>
+  <li>In <code>Choose a tag</code>, create a new tag, like
+  <code>v32.0.0</code>, following semver.</li>
+  <li>Click <code>Generate release notes</code>.</li>
+  <li><code>Set as the latest release</code> should be selected
+  automatically.</li>
+  <li>Publish release</li>
+  </ul>
+  <h4>Update the major tag</h4>
+  <p>The major tag, like <code>v32</code>, allows downstream users to
+  opt-in to automatic non-breaking updates.
+  It should always point to the latest release of that major version.</p>
+  <p>This process follows GitHub's own guidelines:
+  <a
+  href="https://github.com/actions/toolkit/blob/main/docs/action-versioning.md">https://github.com/actions/toolkit/blob/main/docs/action-versioning.md</a></p>
+  <h5>After a major release</h5>
+  <p>Create a new major tag and push it. Do not create a GitHub release
+  for it.
+  For example, after publishing <code>v33.0.0</code>:</p>
+  <p>With git:</p>
+  <pre><code>git fetch --tags --force
+  git tag v33 v33.0.0
+  git push origin v33
+  </code></pre>
+  <p>With jj:</p>
+  <pre><code>jj git fetch
+  jj tag set v33 -r v33.0.0
+  jj git push --tag v33
+  </code></pre>
+  <h5>After a minor or patch release</h5>
+  <p>Move the existing major tag and push it. Do not create a GitHub
+  release for it.
+  For example, after publishing <code>v32.1.1</code>:</p>
+  <p>With git:</p>
+  <!-- raw HTML omitted -->
+  </blockquote>
+  <p>... (truncated)</p>
+  </details>
+  <details>
+  <summary>Commits</summary>
+  <ul>
+  <li><a
+  href="https://github.com/cachix/install-nix-action/commit/f0447bf06aa65bf41cbcb8dc59be1676534b620c"><code>f0447bf</code></a>
+  Merge pull request <a
+  href="https://redirect.github.com/cachix/install-nix-action/issues/289">#289</a>
+  from cachix/create-pull-request/patch</li>
+  <li><a
+  href="https://github.com/cachix/install-nix-action/commit/00d7ec4522daf8aae7a1f0995854def44f337ec0"><code>00d7ec4</code></a>
+  nix: 2.36.0 -&gt; 2.36.1</li>
+  <li>See full diff in <a
+  href="https://github.com/cachix/install-nix-action/compare/382a9ed9481c7c1f94f68b72ef105b3417c73877...f0447bf06aa65bf41cbcb8dc59be1676534b620c">compare
+  view</a></li>
+  </ul>
+  </details>
+  <br />
+  
+  
+  [![Dependabot compatibility
+  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=32.1.0&new-version=32.1.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+  
+  Dependabot will resolve any conflicts with this PR as long as you don't
+  alter it yourself. You can also trigger a rebase manually by commenting
+  `@dependabot rebase`.
+  
+  [//]: # (dependabot-automerge-start)
+  [//]: # (dependabot-automerge-end)
+  
+  ---
+  
+  <details>
+  <summary>Dependabot commands and options</summary>
+  <br />
+  
+  You can trigger Dependabot actions by commenting on this PR:
+  - `@dependabot rebase` will rebase this PR
+  - `@dependabot recreate` will recreate this PR, overwriting any edits
+  that have been made to it
+  - `@dependabot show <dependency name> ignore conditions` will show all
+  of the ignore conditions of the specified dependency
+  - `@dependabot ignore this major version` will close this PR and stop
+  Dependabot creating any more for this major version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this minor version` will close this PR and stop
+  Dependabot creating any more for this minor version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this dependency` will close this PR and stop
+  Dependabot creating any more for this dependency (unless you reopen the
+  PR or upgrade to it yourself)
+  
+  
+  </details>
+  ```
+- [`415fd12`](https://github.com/ghostty-org/ghostty/commit/415fd12c8c5161a2c0d08650a6e4b34f330e47f3) build(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 ([#15631](https://github.com/ghostty-org/ghostty/issues/15631)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Bumps
+  [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request)
+  from 8.1.3 to 8.1.4.
+  <details>
+  <summary>Release notes</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/peter-evans/create-pull-request/releases">peter-evans/create-pull-request's
+  releases</a>.</em></p>
+  <blockquote>
+  <h2>Create Pull Request v8.1.4</h2>
+  <h2>What's Changed</h2>
+  <ul>
+  <li>ci: harden update-major-version workflow inputs by <a
+  href="https://github.com/peter-evans"><code>@​peter-evans</code></a> in
+  <a
+  href="https://redirect.github.com/peter-evans/create-pull-request/pull/4535">peter-evans/create-pull-request#4535</a></li>
+  <li>build(deps-dev): bump prettier from 3.9.10 to 3.10.1 in the npm
+  group by <a
+  href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot]
+  in <a
+  href="https://redirect.github.com/peter-evans/create-pull-request/pull/4541">peter-evans/create-pull-request#4541</a></li>
+  <li>build(deps): bump peter-evans/create-pull-request from 8.1.1 to
+  8.1.3 in the github-actions group by <a
+  href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot]
+  in <a
+  href="https://redirect.github.com/peter-evans/create-pull-request/pull/4540">peter-evans/create-pull-request#4540</a></li>
+  <li>build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 by <a
+  href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot]
+  in <a
+  href="https://redirect.github.com/peter-evans/create-pull-request/pull/4546">peter-evans/create-pull-request#4546</a></li>
+  <li>feat: support sha-256 github repos by <a
+  href="https://github.com/BostjanBozic"><code>@​BostjanBozic</code></a>
+  in <a
+  href="https://redirect.github.com/peter-evans/create-pull-request/pull/4556">peter-evans/create-pull-request#4556</a></li>
+  <li>fix: handle type changes and unexpected diff entries when signing
+  commits by <a
+  href="https://github.com/peter-evans"><code>@​peter-evans</code></a> in
+  <a
+  href="https://redirect.github.com/peter-evans/create-pull-request/pull/4559">peter-evans/create-pull-request#4559</a></li>
+  </ul>
+  <h2>New Contributors</h2>
+  <ul>
+  <li><a
+  href="https://github.com/BostjanBozic"><code>@​BostjanBozic</code></a>
+  made their first contribution in <a
+  href="https://redirect.github.com/peter-evans/create-pull-request/pull/4556">peter-evans/create-pull-request#4556</a></li>
+  </ul>
+  <p><strong>Full Changelog</strong>: <a
+  href="https://github.com/peter-evans/create-pull-request/compare/v8.1.3...v8.1.4">https://github.com/peter-evans/create-pull-request/compare/v8.1.3...v8.1.4</a></p>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Commits</summary>
+  <ul>
+  <li><a
+  href="https://github.com/peter-evans/create-pull-request/commit/197560e40247a4a511e4a792e6dbcfbcabd37b03"><code>197560e</code></a>
+  fix: handle type changes and unexpected diff entries when signing
+  commits (<a
+  href="https://redirect.github.com/peter-evans/create-pull-request/issues/4">#4</a>...</li>
+  <li><a
+  href="https://github.com/peter-evans/create-pull-request/commit/b4527017dbb5277366416c3f6158b1a93c80560a"><code>b452701</code></a>
+  fix: support sha-256 github repos (<a
+  href="https://redirect.github.com/peter-evans/create-pull-request/issues/4556">#4556</a>)</li>
+  <li><a
+  href="https://github.com/peter-evans/create-pull-request/commit/b7e12f4cd17744801df77793f3a957539f56fe2c"><code>b7e12f4</code></a>
+  build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (<a
+  href="https://redirect.github.com/peter-evans/create-pull-request/issues/4546">#4546</a>)</li>
+  <li><a
+  href="https://github.com/peter-evans/create-pull-request/commit/658c0d372401dc1929b6beea203c82cae2e2fdc3"><code>658c0d3</code></a>
+  build(deps): bump peter-evans/create-pull-request (<a
+  href="https://redirect.github.com/peter-evans/create-pull-request/issues/4540">#4540</a>)</li>
+  <li><a
+  href="https://github.com/peter-evans/create-pull-request/commit/2261dc5d7789d59bc854f1e992164212957440d2"><code>2261dc5</code></a>
+  build(deps-dev): bump prettier from 3.9.10 to 3.10.1 in the npm group
+  (<a
+  href="https://redirect.github.com/peter-evans/create-pull-request/issues/4541">#4541</a>)</li>
+  <li><a
+  href="https://github.com/peter-evans/create-pull-request/commit/b457f7bfef24885a3205c897fbf83a4fbcb00605"><code>b457f7b</code></a>
+  ci: harden update-major-version workflow inputs (<a
+  href="https://redirect.github.com/peter-evans/create-pull-request/issues/4535">#4535</a>)</li>
+  <li>See full diff in <a
+  href="https://github.com/peter-evans/create-pull-request/compare/3ffccacd46053766916f087ce41d627c0b8cf2d1...197560e40247a4a511e4a792e6dbcfbcabd37b03">compare
+  view</a></li>
+  </ul>
+  </details>
+  <br />
+  
+  
+  [![Dependabot compatibility
+  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=peter-evans/create-pull-request&package-manager=github_actions&previous-version=8.1.3&new-version=8.1.4)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+  
+  Dependabot will resolve any conflicts with this PR as long as you don't
+  alter it yourself. You can also trigger a rebase manually by commenting
+  `@dependabot rebase`.
+  
+  [//]: # (dependabot-automerge-start)
+  [//]: # (dependabot-automerge-end)
+  
+  ---
+  
+  <details>
+  <summary>Dependabot commands and options</summary>
+  <br />
+  
+  You can trigger Dependabot actions by commenting on this PR:
+  - `@dependabot rebase` will rebase this PR
+  - `@dependabot recreate` will recreate this PR, overwriting any edits
+  that have been made to it
+  - `@dependabot show <dependency name> ignore conditions` will show all
+  of the ignore conditions of the specified dependency
+  - `@dependabot ignore this major version` will close this PR and stop
+  Dependabot creating any more for this major version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this minor version` will close this PR and stop
+  Dependabot creating any more for this minor version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this dependency` will close this PR and stop
+  Dependabot creating any more for this dependency (unless you reopen the
+  PR or upgrade to it yourself)
+  
+  
+  </details>
+  ```
 - [`873bf60`](https://github.com/ghostty-org/ghostty/commit/873bf603adc1fa37e619a3e4dfdb73203a6c07d7) cli: report errors from compatibility handlers ([@jparise](https://github.com/jparise))
   ```text
   A renamed setting with an invalid value was reported as an unknown
