@@ -8,7 +8,108 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 20, 2026 at 03:23 UTC.
+> Last updated: December 20, 2026 at 11:30 UTC.
+
+## December 20, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50583203724), [2](https://github.com/ghostty-org/ghostty/actions/runs/50580236954)  
+Summary: 2 runs • 9 commits • 6 authors
+
+### Changes
+
+- [`575d748`](https://github.com/ghostty-org/ghostty/commit/575d7488291469def074cf2087a46b3794514cb2) renderer: cancel queued unloads for visible Kitty images ([@jackfreem](https://github.com/jackfreem))
+  ```text
+  Fixes #15612
+  
+  Switching to the alternate screen can queue an image for removal.
+  If the primary screen returns before the next upload, the renderer
+  finds the same generation and skips preparation. The upload then
+  deletes the texture even though the placement is visible again.
+  
+  Cancel the unload on a generation match, preserving the texture
+  and any pending pixels. Install a replacement and its generation
+  together after conversion so a failed replacement cannot be
+  mistaken for the cached image.
+  
+  OpenAI Codex wrote the patch and regression tests, reproduced the
+  bug and checked the fix. Claude Fable, Gemini Neon and Codex agents
+  helped review the implementation.
+  ```
+- [`30c0c07`](https://github.com/ghostty-org/ghostty/commit/30c0c079f3e11a006de893d5eec2b13eaf07f08e) renderer: remove unused image conversion code ([@mitchellh](https://github.com/mitchellh))
+- [`d198135`](https://github.com/ghostty-org/ghostty/commit/d198135a3e8cf5b2db35028860ee300750fd0739) terminal: copy the primary cursor before erasing on mode 1049 entry ([@PavolUlicny](https://github.com/PavolUlicny))
+  ```text
+  The erase used the alt screen's own cursor, which still held the pen
+  of the previous alt screen app, so its background filled the new
+  screen. Copy the primary cursor first, as xterm shares SGR state.
+  
+  Fixes https://github.com/ghostty-org/ghostty/discussions/12312
+  ```
+- [`176823e`](https://github.com/ghostty-org/ghostty/commit/176823e54b714135e1a96b8e53aaff072ba9f772) terminal: erase protected cells when switching alt screens ([@mitchellh](https://github.com/mitchellh))
+  ```text
+  Switching screens with mode 1047 or 1049 skipped protected cells when
+  it erased the alt screen. Text protected with SPA by one program stayed
+  on screen for the next one. Erase everything instead, as xterm does.
+  
+  This also fixes cursorCopy when it runs out of memory. It went back to
+  the old cursor style, but that style had already been released. This is
+  easier to hit now that 1049 copies the cursor before erasing. Fall back
+  to the default style instead.
+  
+  Also add a test that 1049 erases again if we're already on the alt
+  screen.
+  ```
+- [`859e125`](https://github.com/ghostty-org/ghostty/commit/859e12586a9aabf7935b7f1a34d67032932d7122) terminal/kitty: check the storage limit before decoding images ([@fornwall](https://github.com/fornwall))
+  ```text
+  Ghostty only checked the size of the pixel data against the image
+  storage limit after decoding. Even with a 10 MB limit, it could
+  allocate 1 GB before rejecting a 12 KiB PNG.
+  
+  Check the size before decoding, and stop reading or inflating data at
+  the limit.
+  
+  This changes two things for programs that send images:
+  
+  - Encoded data larger than the limit is rejected even if the pixels
+    would fit. Chunked transmissions already worked this way.
+  - Queries (a=q) for images larger than the limit fail, just like
+    transmitting them does.
+  
+  The size of a PNG is read from its header, so custom decoders in
+  libghostty are no longer called for data that isn't a PNG.
+  ```
+- [`078c188`](https://github.com/ghostty-org/ghostty/commit/078c188f0deb7632be0aaf194ea3c056d55bf84a) terminal: don't grow a capacity to a max that adds no room ([@PRIHLOP](https://github.com/PRIHLOP))
+  ```text
+  Fixes #15464
+  
+  When doubling a capacity overflows its integer, increaseCapacity grows
+  it to the largest value instead. Page.layout rounds the sets and maps up
+  to a power of two, though, so the largest value can round to the same
+  storage the page already has. A hyperlink set at 54,422 bytes and one at
+  65,535 bytes both hold 1,664 links. The growth succeeded, the caller
+  retried its write, and the write failed again. During reflow this hit
+  `unreachable` in writeCell in safe builds.
+  
+  Growing to the largest value now requires that it adds room. Otherwise
+  we return OutOfSpace, and the callers move the row to a new page as
+  they already do for a page at its maximum capacity. This applies to
+  styles and the hyperlink map too, which round the same way.
+  ```
+- [`ef34846`](https://github.com/ghostty-org/ghostty/commit/ef34846e7d3b73c50fee4a9160528ffdc3df6539) fix: implement requested changes ([@PRIHLOP](https://github.com/PRIHLOP))
+- [`22945b0`](https://github.com/ghostty-org/ghostty/commit/22945b003551ecbda56d4ca0ebc67f61ffcfb40d) deps: Update iTerm2 color schemes ([@mitchellh](https://github.com/mitchellh))
+- [`4fd080a`](https://github.com/ghostty-org/ghostty/commit/4fd080a9d22e8f542a99024bf7fbfe641451cad7) lib/tinyio: use llseek on 32-bit Linux without libc ([@reo101](https://github.com/reo101))
+  ```text
+  Previously, TinyIo's POSIX `fileSeekBy` and `fileSeekTo` always called
+  `lseek_sym`, which resolves to `std.os.linux.lseek` on Linux targets
+  without libc. On 32-bit Linux architectures, `syscall_arg_t` is 32 bits
+  wide while `off_t` is 64 bits, so `syscall3(.lseek, ...)` fails to
+  compile because 32-bit Linux kernels have no 64-bit `lseek` syscall.
+  
+  Extract a shared `fileSeek` helper for `fileSeekBy` and `fileSeekTo`.
+  On Linux without libc when `syscall_arg_t` is 4 bytes, it calls
+  `posix.system.llseek` to match `std.Io.Threaded`. Other targets call
+  `lseek_sym` (`lseek64` on `lfs64_abi` libc targets and `lseek`
+  elsewhere).
+  ```
 
 ## December 19, 2026
 
