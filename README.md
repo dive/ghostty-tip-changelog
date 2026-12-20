@@ -8,7 +8,7 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 19, 2026 at 23:41 UTC.
+> Last updated: December 20, 2026 at 03:23 UTC.
 
 ## December 19, 2026
 
@@ -497,7 +497,7 @@ Summary: 3 runs • 4 commits • 4 authors
 ## December 14, 2026
 
 Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49367117681), [2](https://github.com/ghostty-org/ghostty/actions/runs/49324205911), [3](https://github.com/ghostty-org/ghostty/actions/runs/49201116797)  
-Summary: 3 runs • 4 commits • 3 authors
+Summary: 3 runs • 253 commits • 31 authors
 
 ### Changes
 
@@ -517,23 +517,6 @@ Summary: 3 runs • 4 commits • 3 authors
   
   Vouch: @JackDalberg
   ```
-- [`3ffe84d`](https://github.com/ghostty-org/ghostty/commit/3ffe84dc137d70eb7dce7d5a22ed7a5e85f2e480) Update VOUCHED list ([#15595](https://github.com/ghostty-org/ghostty/issues/15595)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15594#discussioncomment-20378308)
-  from @jcollie.
-  
-  Vouch: @jackfreem
-  ```
-
-## December 13, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49050143598)  
-Summary: 1 runs • 250 commits • 30 authors
-
-### Changes
-
-- [`9451230`](https://github.com/ghostty-org/ghostty/commit/9451230b4e60758b4b446d1de3a53f7ecabedd2c) gtk: address second tab color review ([@edsarmiento](https://github.com/edsarmiento))
 - [`8de4824`](https://github.com/ghostty-org/ghostty/commit/8de4824a294d830471e13dbd1c8e05e1cd907092) gtk: add TabColor unit tests ([@edsarmiento](https://github.com/edsarmiento))
 - [`36fcc8c`](https://github.com/ghostty-org/ghostty/commit/36fcc8cebd9a9ec4ebf0bef20eee5efdea02042b) gtk: use Adwaita accents and fix tab color review nits ([@edsarmiento](https://github.com/edsarmiento))
   ```text
@@ -4325,5 +4308,13 @@ Summary: 1 runs • 250 commits • 30 authors
   ```text
   Upstream release:
   https://github.com/mbadolato/iTerm2-Color-Schemes/releases/tag/release-20261207-150629-efd3818
+  ```
+- [`3ffe84d`](https://github.com/ghostty-org/ghostty/commit/3ffe84dc137d70eb7dce7d5a22ed7a5e85f2e480) Update VOUCHED list ([#15595](https://github.com/ghostty-org/ghostty/issues/15595)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15594#discussioncomment-20378308)
+  from @jcollie.
+  
+  Vouch: @jackfreem
   ```
 
