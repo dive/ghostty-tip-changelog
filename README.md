@@ -8,15 +8,81 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 20, 2026 at 11:30 UTC.
+> Last updated: December 20, 2026 at 16:43 UTC.
 
 ## December 20, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50583203724), [2](https://github.com/ghostty-org/ghostty/actions/runs/50580236954)  
-Summary: 2 runs • 9 commits • 6 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50645585807), [2](https://github.com/ghostty-org/ghostty/actions/runs/50642999256), [3](https://github.com/ghostty-org/ghostty/actions/runs/50583203724), [4](https://github.com/ghostty-org/ghostty/actions/runs/50580236954)  
+Summary: 4 runs • 19 commits • 9 authors
 
 ### Changes
 
+- [`2d28705`](https://github.com/ghostty-org/ghostty/commit/2d28705f5fa93707854aa9ec2d565b0edf270b02) gtk: close dmabuf frame fds on OOM in rebuildDmabufTexture ([@Huge](https://github.com/Huge))
+  ```text
+  Match rebuildMemoryTexture() by calling frame.deinit() when
+  alloc.create(Planes) fails, preventing up to 4 DMABUF FDs from leaking
+  before ownership transfers to the Planes errdefer / destroy callback.
+  ```
+- [`67d06e0`](https://github.com/ghostty-org/ghostty/commit/67d06e00b4b5ad52a01ccb9f3808be302accd146) terminal/kitty: free anonymous images that leave history ([@teddytennant](https://github.com/teddytennant))
+- [`b9b8014`](https://github.com/ghostty-org/ghostty/commit/b9b80141c8d24cd0fc2bec3fda44d73b052700c3) terminal/kitty: free anonymous images orphaned by a pruned parent ([@teddytennant](https://github.com/teddytennant))
+- [`f794451`](https://github.com/ghostty-org/ghostty/commit/f7944512f735cf5fae72f03f36c417cc65cd3b46) terminal/kitty: free anonymous images with their last placement ([@mitchellh](https://github.com/mitchellh))
+- [`2112fd5`](https://github.com/ghostty-org/ghostty/commit/2112fd5587e716432a8a2a5baa15c4610e8c9836) terminal/kitty: free unplaced images on ED3 ([@mitchellh](https://github.com/mitchellh))
+- [`8c5812b`](https://github.com/ghostty-org/ghostty/commit/8c5812b5b375731de1c8c9e7eb26003d98e53d1a) terminal/kitty: clip scaled images by their displayed size ([@mitchellh](https://github.com/mitchellh))
+- [`985fc37`](https://github.com/ghostty-org/ghostty/commit/985fc37c2a733ae67517fc8cec7b9518ca6885c2) terminal: scroll images off the top without scrollback ([@mitchellh](https://github.com/mitchellh))
+- [`82796d8`](https://github.com/ghostty-org/ghostty/commit/82796d8c6056bde6fd4e9b95101488a13378caa6) gtk: close dmabuf frame fds if plane allocation fails ([#15653](https://github.com/ghostty-org/ghostty/issues/15653)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  ### Summary
+  
+  Close the exported DMABUF frame's file descriptors if
+  `alloc.create(Planes)` fails with `error.OutOfMemory` in
+  `RenderSurface.rebuildDmabufTexture()`.
+  
+  ### Root Cause & Impact
+  
+  `RenderSurface.rebuildTexture()` takes ownership of the `ExportedFrame`
+  returned by `core.renderer.takeFrame()`. In `rebuildDmabufTexture()`,
+  `try alloc.create(Planes)` returned before `planes.* = frame.planes` and
+  `errdefer planes.deinit()`, leaking up to 4 DMABUF file descriptors on
+  allocation failure. `rebuildMemoryTexture()` already handles the
+  equivalent allocation failure by calling `frame.deinit()` before
+  returning the error.
+  
+  ### Verification
+  
+  - `zig fmt --check src/apprt/gtk/class/render_surface.zig` passes.
+  - `zig ast-check src/apprt/gtk/class/render_surface.zig` passes.
+  - Not runtime-tested (macOS dev machine; Linux/GTK 4.14+ CI covers
+  compilation). The OOM branch is not directly exercisable without an
+  injectable allocator, so FD ownership was checked by inspection across
+  `snapshot`, `rebuildTexture`, `rebuildDmabufTexture`, `dmabufDestroy`,
+  and `rebuildMemoryTexture`.
+  
+  ### AI Disclosure
+  
+  - preview version of https://github.com/Huge/nano-analyzer used to spot
+  the issue
+  - Gemini Helium used to assist with the patch creation
+  ```
+- [`567eb06`](https://github.com/ghostty-org/ghostty/commit/567eb06017e0999a3d609d2d2746df1357738784) terminal: route DECCOLM through window resize requests ([@fornwall](https://github.com/fornwall))
+  ```text
+  DECCOLM resized the grid directly, leaving it out of sync with the
+  window and PTY. An embedder could only undo the resize after the
+  rest of the write had already been laid out at the wrong width.
+  
+  Request 80 or 132 columns through the same path as CSI 8 t, keeping
+  the current height. Ghostty applies vt-window-resize-allowed, and
+  libghostty-vt embedders receive the request in their
+  GHOSTTY_TERMINAL_OPT_RESIZE_WINDOW callback. Both ignore it by
+  default, so DECCOLM no longer resizes unless allowed.
+  
+  xterm also treats DECCOLM as a window operation: besides mode 40,
+  listing ColumnMode in disallowedWindowOps disables it. ColumnMode is
+  allowed by default there and controlled separately from CSI 8 t.
+  
+  With DEC mode 40 enabled, DECCOLM still clears the screen, resets
+  the margins and homes the cursor even if the request is ignored.
+  ```
+- [`7a40eeb`](https://github.com/ghostty-org/ghostty/commit/7a40eebdba8a78ee65852671bdb206d3e9323fc5) terminal: match xterm for DECCOLM erase and RIS, document resize timing ([@mitchellh](https://github.com/mitchellh))
 - [`575d748`](https://github.com/ghostty-org/ghostty/commit/575d7488291469def074cf2087a46b3794514cb2) renderer: cancel queued unloads for visible Kitty images ([@jackfreem](https://github.com/jackfreem))
   ```text
   Fixes #15612
