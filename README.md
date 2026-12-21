@@ -8,15 +8,23 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 21, 2026 at 09:59 UTC.
+> Last updated: December 21, 2026 at 20:42 UTC.
 
 ## December 21, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50737059894)  
-Summary: 1 runs • 3 commits • 1 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50882933694), [2](https://github.com/ghostty-org/ghostty/actions/runs/50737059894)  
+Summary: 2 runs • 4 commits • 2 authors
 
 ### Changes
 
+- [`546aed3`](https://github.com/ghostty-org/ghostty/commit/546aed3779c827bacceacc66dac884916ff73992) Update VOUCHED list ([#15668](https://github.com/ghostty-org/ghostty/issues/15668)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15667#discussioncomment-20604009)
+  from @jcollie.
+  
+  Vouch: @zariel
+  ```
 - [`b6752b7`](https://github.com/ghostty-org/ghostty/commit/b6752b7146511b684fa850f04b2d06ac1c13f690) gtk: release dmabuf frame fds with a single errdefer ([@jcollie](https://github.com/jcollie))
   ```text
   rebuildDmabufTexture owns the frame's fds until GTK takes them with the
