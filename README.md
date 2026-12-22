@@ -8,7 +8,258 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 21, 2026 at 20:42 UTC.
+> Last updated: December 22, 2026 at 02:31 UTC.
+
+## December 22, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50939831758)  
+Summary: 1 runs • 2 commits • 2 authors
+
+### Changes
+
+- [`7efe75d`](https://github.com/ghostty-org/ghostty/commit/7efe75d18b233b529759105691c8c847c07d4351) build(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 3.4.0 to 3.5.0.
+  - [Release notes](https://github.com/actions/create-github-app-token/releases)
+  - [Changelog](https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/actions/create-github-app-token/compare/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc...acaece7d8da19e4b5d04e168913c70a76932682e)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: actions/create-github-app-token
+    dependency-version: 3.5.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+  ```
+- [`8f8705b`](https://github.com/ghostty-org/ghostty/commit/8f8705b5dd28b6bf67d080ee8d48705e2a3e285f) build(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#15670](https://github.com/ghostty-org/ghostty/issues/15670)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Bumps
+  [actions/create-github-app-token](https://github.com/actions/create-github-app-token)
+  from 3.4.0 to 3.5.0.
+  <details>
+  <summary>Release notes</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/actions/create-github-app-token/releases">actions/create-github-app-token's
+  releases</a>.</em></p>
+  <blockquote>
+  <h2>v3.5.0</h2>
+  <h2>What's Changed</h2>
+  <h3>Features</h3>
+  <ul>
+  <li>support GitHub Actions OIDC authentication by <a
+  href="https://github.com/aiqiaoy"><code>@​aiqiaoy</code></a> in <a
+  href="https://redirect.github.com/actions/create-github-app-token/pull/434">actions/create-github-app-token#434</a></li>
+  </ul>
+  <h3>Bug Fixes</h3>
+  <ul>
+  <li><strong>deps:</strong> bump <code>@​octokit/request</code> from
+  10.0.16 to 10.0.19 in the production-dependencies group by <a
+  href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot]
+  in <a
+  href="https://redirect.github.com/actions/create-github-app-token/pull/423">actions/create-github-app-token#423</a></li>
+  <li><strong>deps:</strong> bump p-retry from 8.0.1 to 9.0.0 by <a
+  href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot]
+  in <a
+  href="https://redirect.github.com/actions/create-github-app-token/pull/418">actions/create-github-app-token#418</a></li>
+  </ul>
+  <p><strong>Full Changelog</strong>: <a
+  href="https://github.com/actions/create-github-app-token/compare/v3.4.0...v3.5.0">https://github.com/actions/create-github-app-token/compare/v3.4.0...v3.5.0</a></p>
+  <h2>v3.5.0-beta</h2>
+  <h2>What's Changed</h2>
+  <h3>Bug Fixes</h3>
+  <ul>
+  <li><strong>deps:</strong> bump p-retry from 8.0.1 to 9.0.0 (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/418">#418</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/b57684ac69cb6255df3cf2841189241f32fde3f0">b57684a</a>)</li>
+  <li><strong>deps:</strong> bump undici (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/406">#406</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/b57684ac69cb6255df3cf2841189241f32fde3f0">b57684a</a>)</li>
+  <li>show OIDC token claims on authentication failure by <a
+  href="https://github.com/aiqiaoy"><code>@​aiqiaoy</code></a> in <a
+  href="https://redirect.github.com/actions/create-github-app-token/pull/426">actions/create-github-app-token#426</a></li>
+  </ul>
+  <p><strong>Full Changelog</strong>: <a
+  href="https://github.com/actions/create-github-app-token/compare/v3.4.0-beta...v3.5.0-beta">https://github.com/actions/create-github-app-token/compare/v3.4.0-beta...v3.5.0-beta</a></p>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Changelog</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md">actions/create-github-app-token's
+  changelog</a>.</em></p>
+  <blockquote>
+  <h1>Changelog</h1>
+  <h2><a
+  href="https://github.com/actions/create-github-app-token/compare/v3.4.0...v3.5.0">3.5.0</a>
+  (2026-12-18)</h2>
+  <h3>Features</h3>
+  <ul>
+  <li>support GitHub Actions OIDC authentication (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/434">#434</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/65cdc59a021c1c0107a8408455c8858681b92033">65cdc59</a>)</li>
+  </ul>
+  <h3>Bug Fixes</h3>
+  <ul>
+  <li><strong>deps:</strong> bump <code>@​octokit/request</code> from
+  10.0.16 to 10.0.19 in the production-dependencies group (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/423">#423</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/b683997c55463d62cfe7c114ee20ede9872fb447">b683997</a>)</li>
+  <li><strong>deps:</strong> bump p-retry from 8.0.1 to 9.0.0 (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/418">#418</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/dfd707cab9acab8d10acd802f1cde7a30f17d644">dfd707c</a>)</li>
+  </ul>
+  <h2><a
+  href="https://github.com/actions/create-github-app-token/compare/v3.3.0...v3.4.0">3.4.0</a>
+  (2026-11-18)</h2>
+  <h3>Bug Fixes</h3>
+  <ul>
+  <li><strong>deps:</strong> bump undici (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/406">#406</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/18e9994c8d13ac7c7e2bbcc3355a1a4f31d30de7">18e9994</a>)</li>
+  </ul>
+  <h2><a
+  href="https://github.com/actions/create-github-app-token/compare/v3.2.0...v3.3.0">3.3.0</a>
+  (2026-10-12)</h2>
+  <h3>Features</h3>
+  <ul>
+  <li>update permission inputs (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/399">#399</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/a47236f79f79fcbc3532af49fe3a5ded89529b6e">a47236f</a>)</li>
+  </ul>
+  <h3>Bug Fixes</h3>
+  <ul>
+  <li><strong>deps:</strong> bump nested undici from 6.24.0 to 6.29.0 (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/403">#403</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/12461a3a794e67c032f1eff5bb95ece9427eb4fb">12461a3</a>)</li>
+  <li><strong>deps:</strong> bump the production-dependencies group across
+  1 directory with 3 updates (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/395">#395</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/a69c19ddfdf8e1ab093900e0064524ce9309c807">a69c19d</a>)</li>
+  </ul>
+  <h2><a
+  href="https://github.com/actions/create-github-app-token/compare/v3.1.1...v3.2.0">3.2.0</a>
+  (2026-05-12)</h2>
+  <h3>Features</h3>
+  <ul>
+  <li>add support for enterprise-level GitHub Apps (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/263">#263</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/952a2a7073df6bfa5f49bc469ec895b6ec1acea4">952a2a7</a>)</li>
+  <li>support full repository names in <code>repositories</code> input (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/372">#372</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/85eb8dd41472213aed25d1a126460e0069138ab6">85eb8dd</a>)</li>
+  </ul>
+  <h3>Bug Fixes</h3>
+  <ul>
+  <li><strong>deps:</strong> bump <code>@​actions/core</code> from 3.0.0
+  to 3.0.1 in the production-dependencies group (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/364">#364</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/43e5c345bfd4d4f3ecea019ad0042001a09dd857">43e5c34</a>)</li>
+  <li>validate private-key input (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/376">#376</a>)
+  (<a
+  href="https://github.com/actions/create-github-app-token/commit/f24bbd89643991c0de27ae823c01791b2c6bafdd">f24bbd8</a>)</li>
+  </ul>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Commits</summary>
+  <ul>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/acaece7d8da19e4b5d04e168913c70a76932682e"><code>acaece7</code></a>
+  chore(main): release 3.5.0 (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/420">#420</a>)</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/7f5d335683fa3a4364dcdaeadc39832a08ef88a1"><code>7f5d335</code></a>
+  ci(deps): bump the github-actions group with 2 updates (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/435">#435</a>)</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/4c31e9d921d0e848fa7161c2277411420b42d2d3"><code>4c31e9d</code></a>
+  build(deps-dev): bump undici from 8.14.0 to 8.14.1 in the
+  development-depende...</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/b683997c55463d62cfe7c114ee20ede9872fb447"><code>b683997</code></a>
+  fix(deps): bump <code>@​octokit/request</code> from 10.0.16 to 10.0.19
+  in the production-de...</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/65cdc59a021c1c0107a8408455c8858681b92033"><code>65cdc59</code></a>
+  feat: support GitHub Actions OIDC authentication (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/434">#434</a>)</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/6db7dd62cb69551f7c0195f4ba9973f4da63ff8a"><code>6db7dd6</code></a>
+  chore: add Actions OSS maintainers to CODEOWNERS (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/432">#432</a>)</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/edd4ce2ac6b91e8f3f0e74758a7cad6b0fd9d895"><code>edd4ce2</code></a>
+  chore: mark dist bundles as generated (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/427">#427</a>)</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/c856a59e64afce91ad470510f7b8fcd85f59371e"><code>c856a59</code></a>
+  ci: set Dependabot Actions prefix and clean up v3.4.0 changelog (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/422">#422</a>)</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/c9d65411cd49ca19caaa0db23378dce98e9b0690"><code>c9d6541</code></a>
+  build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/421">#421</a>)</li>
+  <li><a
+  href="https://github.com/actions/create-github-app-token/commit/dfd707cab9acab8d10acd802f1cde7a30f17d644"><code>dfd707c</code></a>
+  fix(deps): bump p-retry from 8.0.1 to 9.0.0 (<a
+  href="https://redirect.github.com/actions/create-github-app-token/issues/418">#418</a>)</li>
+  <li>Additional commits viewable in <a
+  href="https://github.com/actions/create-github-app-token/compare/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc...acaece7d8da19e4b5d04e168913c70a76932682e">compare
+  view</a></li>
+  </ul>
+  </details>
+  <br />
+  
+  
+  [![Dependabot compatibility
+  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/create-github-app-token&package-manager=github_actions&previous-version=3.4.0&new-version=3.5.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+  
+  Dependabot will resolve any conflicts with this PR as long as you don't
+  alter it yourself. You can also trigger a rebase manually by commenting
+  `@dependabot rebase`.
+  
+  [//]: # (dependabot-automerge-start)
+  [//]: # (dependabot-automerge-end)
+  
+  ---
+  
+  <details>
+  <summary>Dependabot commands and options</summary>
+  <br />
+  
+  You can trigger Dependabot actions by commenting on this PR:
+  - `@dependabot rebase` will rebase this PR
+  - `@dependabot recreate` will recreate this PR, overwriting any edits
+  that have been made to it
+  - `@dependabot show <dependency name> ignore conditions` will show all
+  of the ignore conditions of the specified dependency
+  - `@dependabot ignore this major version` will close this PR and stop
+  Dependabot creating any more for this major version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this minor version` will close this PR and stop
+  Dependabot creating any more for this minor version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this dependency` will close this PR and stop
+  Dependabot creating any more for this dependency (unless you reopen the
+  PR or upgrade to it yourself)
+  
+  
+  </details>
+  ```
 
 ## December 21, 2026
 
@@ -679,71 +930,5 @@ Summary: 2 runs • 3 commits • 3 authors
   release tarball.
   
   AI-disclosure: didn't use AI.
-  ```
-
-## December 15, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/49570992978), [2](https://github.com/ghostty-org/ghostty/actions/runs/49563350273), [3](https://github.com/ghostty-org/ghostty/actions/runs/49537011148)  
-Summary: 3 runs • 4 commits • 4 authors
-
-### Changes
-
-- [`5a4fa5e`](https://github.com/ghostty-org/ghostty/commit/5a4fa5eb335133a856d44c4929dfd7c8ca81cf0e) datastruct: recheck for room when a timed push times out ([@jcollie](https://github.com/jcollie))
-  ```text
-  A timed push that times out returned 0 straight away, even if the
-  consumer had made room just as the deadline passed. Since #15600 the
-  standard library's Condition.waitTimeout reports error.Timeout in that
-  race and hands any pending signal to another waiter, so the push could
-  fail with space available.
-  
-  Treat a timeout like any other wakeup and fall through to the existing
-  full() recheck, so the push succeeds whenever there is room. Cancelation
-  still fails the push, as before.
-  ```
-- [`a190e0b`](https://github.com/ghostty-org/ghostty/commit/a190e0b88d085b9539f598f3cc2463b50c9a5e56) macOS: allow dragging window by single-tab title label ([@SleepyChaos](https://github.com/SleepyChaos))
-  ```text
-  Fixes #15475
-  
-  In `TitlebarTabsTahoeTerminalWindow`, `ClickThroughHostingView` overrides
-  `NSView.hitTest(_:)` to return `nil` so titlebar double-clicks pass
-  through to zoom the window. However, AppKit derives window-drag blocking
-  regions on `NSHostingView` from SwiftUI's hit-testing graph rather than
-  `NSView.hitTest(_:)`, leaving the `TitleItem` text rect non-draggable
-  when there is a single tab.
-  
-  Disable SwiftUI hit testing on `titleText` with `.allowsHitTesting(false)`
-  so the window can be dragged from the title label, and add a UI test
-  covering single-tab title dragging.
-  
-  AI disclosure: Used T3 Code (Gemini) to investigate the AppKit/SwiftUI
-  drag-region behavior, draft the fix, and run the UI test. Reviewed and
-  verified locally on macOS 27.2.1.
-  ```
-- [`1364e5a`](https://github.com/ghostty-org/ghostty/commit/1364e5a27cd97b0bec82147f0581876400cc2502) macOS: allow dragging window by single-tab title label ([#15610](https://github.com/ghostty-org/ghostty/issues/15610)) ([@bo2themax](https://github.com/bo2themax))
-  ```text
-  Fixes #15475
-  
-  In `TitlebarTabsTahoeTerminalWindow`, `ClickThroughHostingView`
-  overrides `NSView.hitTest(_:)` to return `nil` so titlebar double-clicks
-  pass through to zoom the window. However, AppKit derives window-drag
-  blocking regions on `NSHostingView` from SwiftUI's hit-testing graph
-  rather than `NSView.hitTest(_:)`, leaving the `TitleItem` text rect
-  non-draggable when there is a single tab.
-  
-  Disable SwiftUI hit testing on `titleText` with
-  `.allowsHitTesting(false)` so the window can be dragged from the title
-  label, and add a UI test covering single-tab title dragging.
-  
-  AI disclosure: Used T3 Code (Gemini) to investigate the AppKit/SwiftUI
-  drag-region behavior, draft the fix, and run the UI test. Reviewed and
-  verified locally on macOS 27.2.1.
-  ```
-- [`75581f7`](https://github.com/ghostty-org/ghostty/commit/75581f7a83e2b852362215a8d4d5ada417cd3c1e) Update VOUCHED list ([#15609](https://github.com/ghostty-org/ghostty/issues/15609)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15607#discussioncomment-20421139)
-  from @bo2themax.
-  
-  Vouch: @SleepyChaos
   ```
 
