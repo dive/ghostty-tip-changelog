@@ -8,7 +8,400 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 23, 2026 at 00:57 UTC.
+> Last updated: December 23, 2026 at 09:29 UTC.
+
+## December 23, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/51213700186)  
+Summary: 1 runs • 2 commits • 2 authors
+
+### Changes
+
+- [`c12626a`](https://github.com/ghostty-org/ghostty/commit/c12626a2c9d4a5f9142463b50c20dd35d1d80cb1) build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  ```text
+  Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.6 to 3.1.0.
+  - [Release notes](https://github.com/softprops/action-gh-release/releases)
+  - [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+  - [Commits](https://github.com/softprops/action-gh-release/compare/76df9a0d4636bcedaa4271df5a97749b18adabf5...b8fc24e13ab96efed5a0dd7ec0e96411a26065e3)
+  
+  ---
+  updated-dependencies:
+  - dependency-name: softprops/action-gh-release
+    dependency-version: 3.1.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+  ```
+- [`d898337`](https://github.com/ghostty-org/ghostty/commit/d898337d17433100ae042a47a91934160f80c758) build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 ([#15689](https://github.com/ghostty-org/ghostty/issues/15689)) ([@jcollie](https://github.com/jcollie))
+  ```text
+  Bumps
+  [softprops/action-gh-release](https://github.com/softprops/action-gh-release)
+  from 3.0.6 to 3.1.0.
+  <details>
+  <summary>Release notes</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/softprops/action-gh-release/releases">softprops/action-gh-release's
+  releases</a>.</em></p>
+  <blockquote>
+  <p>v3.1.0 makes publishing safer: it checks every uploaded asset before
+  a release goes live, never deletes an asset it cannot positively
+  identify, and bounds how many existing assets are at risk while they are
+  being replaced. It also adds three outputs for downstream steps. The
+  Node 24 runtime and all input defaults are unchanged.</p>
+  <h2>Before upgrading</h2>
+  <ul>
+  <li><strong>Asset names must be unique.</strong> Two different local
+  paths that would upload under the same release asset name (including
+  after GitHub's name normalization) now fail the step instead of letting
+  the last upload win. Overlapping globs that select the <em>same</em>
+  file still upload it once.</li>
+  <li><strong>Unverified uploads now fail.</strong> A rejected upload, an
+  ambiguous replacement target, or an upload ID that cannot be confirmed
+  fails the step rather than reporting success.</li>
+  <li><strong>Keep one publisher per release.</strong> Replacement is
+  still not atomic. If a run is interrupted, inspect the release's assets
+  before rerunning.</li>
+  </ul>
+  <h2>Safety improvements</h2>
+  <ul>
+  <li><strong>Verified before publishing.</strong> Uploaded asset IDs,
+  sizes and, where the provider supplies them, SHA-256 digests are checked
+  before a draft is published. Incomplete listings are refreshed once;
+  anything still unresolved fails the step (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/915">#915</a>).</li>
+  <li><strong>No unintended deletions.</strong> A display label or a
+  duplicate-upload error no longer authorizes deleting another asset. Each
+  replacement is bound to one unambiguous original (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/914">#914</a>).</li>
+  <li><strong>Bounded exposure during replacement.</strong> At most eight
+  existing assets can be in the middle of replacement at once. The local
+  file is checked before its original is deleted, and new deletions stop
+  as soon as a failure response arrives; any originals left unresolved are
+  reported by ID (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/888">#888</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/889">#889</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/917">#917</a>).</li>
+  <li><strong>Immutable releases.</strong> Changes that a known immutable
+  release would reject are refused before any metadata or asset write (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/916">#916</a>).</li>
+  <li><strong>No silent replay.</strong> Failed POSTs and digest
+  mismatches are reported instead of being treated as uploaded. A lost
+  release-creation response is reconciled against the actual release
+  rather than repeated (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/905">#905</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/906">#906</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/908">#908</a>).</li>
+  <li><strong>Bounded resources.</strong> At most eight local files are
+  open, small files no longer hold a file handle for their whole request,
+  and large files still stream. <code>preserve_order</code> remains
+  strictly sequential.</li>
+  </ul>
+  <h2>New outputs and fixes</h2>
+  <ul>
+  <li><code>created</code> and <code>tag_name</code> distinguish a newly
+  created release from a reused one; <code>body</code> returns the final
+  release notes (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/900">#900</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/901">#901</a>).</li>
+  <li>Omitted titles are preserved, note-generation errors are no longer
+  reported as missing releases, and release notes keep all 125,000 Unicode
+  characters before truncating with a warning (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/892">#892</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/893">#893</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/895">#895</a>).</li>
+  <li>Clearer retry diagnostics and more tolerant transient reads (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/915">#915</a>).</li>
+  </ul>
+  <h2>Performance</h2>
+  <p>Creating releases and uploading new or large assets is as fast as
+  v3.0.6 or faster. <strong>Replacing many existing assets is slower by
+  design</strong>, because of the eight-replacement safety bound:</p>
+  <table>
+  <thead>
+  <tr>
+  <th>Workload (105 small assets, GitHub)</th>
+  <th align="right">v3.0.6</th>
+  <th align="right">v3.1.0</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>Create, active time</td>
+  <td align="right">8.9 s</td>
+  <td align="right">9.0 s</td>
+  </tr>
+  <tr>
+  <td>Replace all, active time</td>
+  <td align="right">5.6 s</td>
+  <td align="right">20.3 s</td>
+  </tr>
+  <tr>
+  <td>Replace all, total job time (incl. GitHub rate-limit pacing)</td>
+  <td align="right">189 s</td>
+  <td align="right">203 s</td>
+  </tr>
+  <tr>
+  <td>Existing assets at risk at once</td>
+  <td align="right">105</td>
+  <td align="right">8</td>
+  </tr>
+  <tr>
+  <td>Concurrent requests / open files</td>
+  <td align="right">64 / 105</td>
+  <td align="right">8 / 8</td>
+  </tr>
+  </tbody>
+  </table>
+  <p>Workflows that replace half their assets and create the rest see a
+  smaller increase (about 17% in local tests). Releases that mostly add
+  new assets are unaffected.</p>
+  <h2>Compatibility</h2>
+  <ul>
+  <li>Requires the Node 24 Actions runtime (unchanged since v3.0.0).</li>
+  <li>GitHub.com and Gitea (1.24 and 1.26) are tested. Providers that do
+  not return asset digests remain supported; their uploads are verified by
+  ID, name and size.</li>
+  <li>GitHub Enterprise Server is expected to work but was not certified
+  against a live instance.</li>
+  </ul>
+  <p>Full details: <a
+  href="https://github.com/softprops/action-gh-release/blob/v3.1.0/CHANGELOG.md">CHANGELOG.md</a></p>
+  </blockquote>
+  </details>
+  <details>
+  <summary>Changelog</summary>
+  <p><em>Sourced from <a
+  href="https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md">softprops/action-gh-release's
+  changelog</a>.</em></p>
+  <blockquote>
+  <h2>3.1.0</h2>
+  <p>This release adds three outputs for downstream steps, bounds upload
+  resource use and checks the provider's asset inventory before publishing
+  a draft. It keeps the Node 24 runtime and existing input defaults.</p>
+  <p><strong>Before upgrading:</strong> give each asset a unique filename,
+  including after provider normalization. Distinct paths with conflicting
+  names now fail instead of letting the last upload win. Overlapping globs
+  that select the same path still upload it once. A rejected upload,
+  ambiguous replacement or unresolved upload ID fails the step rather than
+  reporting an unverified result.</p>
+  <p><strong>Replacement tradeoff:</strong> uploads of new files can
+  overlap more than replacements. Replacing many existing files can take
+  longer than in v3.0.6 because the action limits unresolved replacements
+  to eight per invocation. This is not rollback protection. Keep one
+  publisher per release and inspect the inventory after an
+  interruption.</p>
+  <ul>
+  <li>Use <code>created</code> and <code>tag_name</code> to distinguish a
+  newly created release from a reused one, and <code>body</code> to read
+  the final release notes (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/900">#900</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/901">#901</a>).</li>
+  <li>Replacement now checks the local file before deleting the old asset.
+  Parallel uploads are bounded and active uploads finish before an error
+  is reported. Replacement is still non-atomic; use one publisher per
+  release (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/888">#888</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/889">#889</a>).</li>
+  <li>A display label or duplicate-upload error no longer authorizes
+  deleting another asset (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/914">#914</a>).</li>
+  <li>Refuse prohibited changes to known immutable releases. Stop new
+  deletions at terminal response headers and report unresolved original
+  IDs after in-flight work drains (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/916">#916</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/917">#917</a>).</li>
+  <li>Preserve omitted titles, distinguish note-generation errors from
+  missing releases, and keep all 125,000 Unicode characters before
+  truncating with a warning (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/892">#892</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/893">#893</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/895">#895</a>).</li>
+  <li>Improve retry diagnostics and transient read handling. Check
+  uploaded IDs and available SHA-256 digests before publishing drafts.
+  Incomplete listings are refreshed once; unresolved uploads fail the step
+  (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/915">#915</a>).</li>
+  <li>Reject failed POSTs and mismatched digests instead of claiming an
+  unconfirmed asset. Label recovery only touches the uploaded ID.
+  Providers without digests remain supported (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/905">#905</a>,
+  <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/906">#906</a>).</li>
+  <li>Stop polling when post-create reads exhaust their budget or
+  encounter access errors. A lost creation response is reconciled against
+  the actual truncated notes (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/908">#908</a>).</li>
+  <li>Let small files upload in parallel without keeping each file open
+  for the whole request. Large files still stream, and
+  <code>preserve_order</code> remains strictly sequential.</li>
+  </ul>
+  <h2>3.0.6</h2>
+  <ul>
+  <li>maintenance release with updated dependencies</li>
+  </ul>
+  <h2>3.0.5</h2>
+  <p>Release reruns now replace generated notes instead of duplicating
+  them, and asset-only runs skip unchanged release metadata. Explicitly
+  requested edits still fail if GitHub denies them. Draft discovery avoids
+  downloading unrelated releases' asset lists, and overlapping file
+  patterns upload each matched path once.</p>
+  <ul>
+  <li>Notes and metadata: <a
+  href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>)
+  and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>),
+  integrated in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>.
+  With <code>generate_release_notes: true</code>, reruns replace existing
+  notes, including manual edits. Supply <code>body</code> or
+  <code>body_path</code> on each run to keep an introduction. Set
+  <code>append_body: true</code> only if you want the old text and another
+  generated block.</li>
+  <li>Draft lookup: <a
+  href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/834">#834</a>),
+  integrated in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/871">#871</a>.
+  A draft deleted by another job during lookup no longer hides other
+  matching drafts. Servers without a GraphQL endpoint retain a REST
+  fallback.</li>
+  <li>Overlapping globs: <a
+  href="https://github.com/simpleqt"><code>@​simpleqt</code></a> (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/860">#860</a>).
+  This deduplicates matched paths, not distinct files with the same asset
+  name.</li>
+  <li>Documentation and maintenance: corrected CI badge by <a
+  href="https://github.com/sarankumar1325"><code>@​sarankumar1325</code></a>
+  (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/858">#858</a>);
+  dependency updates in <a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/870">#870</a>.</li>
+  </ul>
+  <h2>3.0.4</h2>
+  <ul>
+  <li>maintenance release with updated dependencies</li>
+  </ul>
+  <h2>3.0.3</h2>
+  <p><code>3.0.3</code> is a maintenance release with updated
+  dependencies. It also safely
+  classifies malformed GitHub API errors to avoid secondary failures (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/822">#822</a>).</p>
+  <h2>What's Changed</h2>
+  <h3>Bug fixes 🐛</h3>
+  <ul>
+  <li>fix: safely classify GitHub API errors by <a
+  href="https://github.com/chenrui333"><code>@​chenrui333</code></a> in <a
+  href="https://redirect.github.com/softprops/action-gh-release/pull/822">softprops/action-gh-release#822</a></li>
+  </ul>
+  <h3>Other Changes 🔄</h3>
+  <ul>
+  <li>dependency updates</li>
+  </ul>
+  <!-- raw HTML omitted -->
+  </blockquote>
+  <p>... (truncated)</p>
+  </details>
+  <details>
+  <summary>Commits</summary>
+  <ul>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/b8fc24e13ab96efed5a0dd7ec0e96411a26065e3"><code>b8fc24e</code></a>
+  test: cover replacement uploads interrupted before and after commit (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/921">#921</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/5a36e001e7b9eb3028ec19a661393b97f050f7ac"><code>5a36e00</code></a>
+  docs: prepare 3.1.0 upgrade notes and promotion checks (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/920">#920</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/b1f89be3714515579a8b6d9020107a5105dc7e0d"><code>b1f89be</code></a>
+  test: exercise ambiguous uploads, late evidence and gated fallback
+  requests (...</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/b98ebead2a30fbc378a4972d25146e1605fbbc3b"><code>b98ebea</code></a>
+  fix: suspend replacement admission when transport failures become
+  visible (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/917">#917</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/96b1e12160e5a8b545c3eb73fbe5b997dd77190c"><code>96b1e12</code></a>
+  fix: reject incompatible immutable asset changes before metadata writes
+  (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/916">#916</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/7c38859f298bb9a096549a778a86692047bce021"><code>7c38859</code></a>
+  fix: reconcile upload receipts before publishing drafts (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/915">#915</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/6ee0526b30e25553e0cb58735cf6fa33f7b011d2"><code>6ee0526</code></a>
+  fix: bind asset replacement to a single unambiguous original (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/914">#914</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/bd0aa6c39501356e09f3b9a6a1e55e6d0061bdf3"><code>bd0aa6c</code></a>
+  docs: separate bulk replacement safety and timing gates (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/913">#913</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/aa29aa0c8101f78575350c106ba845ed032368cc"><code>aa29aa0</code></a>
+  perf: resolve the asset MIME table at build time (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/911">#911</a>)</li>
+  <li><a
+  href="https://github.com/softprops/action-gh-release/commit/7b5792441c2f8e00abcabce918370d33eb7d5c51"><code>7b57924</code></a>
+  perf: overlap small asset requests without holding files open (<a
+  href="https://redirect.github.com/softprops/action-gh-release/issues/910">#910</a>)</li>
+  <li>Additional commits viewable in <a
+  href="https://github.com/softprops/action-gh-release/compare/76df9a0d4636bcedaa4271df5a97749b18adabf5...b8fc24e13ab96efed5a0dd7ec0e96411a26065e3">compare
+  view</a></li>
+  </ul>
+  </details>
+  <br />
+  
+  
+  [![Dependabot compatibility
+  score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=softprops/action-gh-release&package-manager=github_actions&previous-version=3.0.6&new-version=3.1.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+  
+  Dependabot will resolve any conflicts with this PR as long as you don't
+  alter it yourself. You can also trigger a rebase manually by commenting
+  `@dependabot rebase`.
+  
+  [//]: # (dependabot-automerge-start)
+  [//]: # (dependabot-automerge-end)
+  
+  ---
+  
+  <details>
+  <summary>Dependabot commands and options</summary>
+  <br />
+  
+  You can trigger Dependabot actions by commenting on this PR:
+  - `@dependabot rebase` will rebase this PR
+  - `@dependabot recreate` will recreate this PR, overwriting any edits
+  that have been made to it
+  - `@dependabot show <dependency name> ignore conditions` will show all
+  of the ignore conditions of the specified dependency
+  - `@dependabot ignore this major version` will close this PR and stop
+  Dependabot creating any more for this major version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this minor version` will close this PR and stop
+  Dependabot creating any more for this minor version (unless you reopen
+  the PR or upgrade to it yourself)
+  - `@dependabot ignore this dependency` will close this PR and stop
+  Dependabot creating any more for this dependency (unless you reopen the
+  PR or upgrade to it yourself)
+  
+  
+  </details>
+  ```
 
 ## December 22, 2026
 
