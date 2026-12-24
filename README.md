@@ -8,7 +8,7 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 23, 2026 at 18:35 UTC.
+> Last updated: December 24, 2026 at 01:05 UTC.
 
 ## December 23, 2026
 
@@ -1278,36 +1278,5 @@ Summary: 5 runs • 10 commits • 6 authors
   because the handler discarded the replacement parser's error. Let
   handlers return value errors for diagnostics, and propagate allocation
   failures without retrying the parse.
-  ```
-
-## December 17, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50081477695), [2](https://github.com/ghostty-org/ghostty/actions/runs/49977656185)  
-Summary: 2 runs • 2 commits • 2 authors
-
-### Changes
-
-- [`6f8ac8a`](https://github.com/ghostty-org/ghostty/commit/6f8ac8af1aa3eae3a4f97a46c2817161d74cf3a3) Update VOUCHED list ([#15625](https://github.com/ghostty-org/ghostty/issues/15625)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15624#discussioncomment-20489244)
-  from @jcollie.
-  
-  Vouch: @janhejzl
-  ```
-- [`96dfdb4`](https://github.com/ghostty-org/ghostty/commit/96dfdb43eef43aa7bc3b83877537bf2ec9d11242) build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 ([@dependabot[bot]](https://github.com/apps/dependabot))
-  ```text
-  Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.5 to 3.0.6.
-  - [Release notes](https://github.com/softprops/action-gh-release/releases)
-  - [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
-  - [Commits](https://github.com/softprops/action-gh-release/compare/88b783939ccdbabad21b9a37510aed7fad5f2e60...76df9a0d4636bcedaa4271df5a97749b18adabf5)
-  
-  ---
-  updated-dependencies:
-  - dependency-name: softprops/action-gh-release
-    dependency-version: 3.0.6
-    dependency-type: direct:production
-    update-type: version-update:semver-patch
-  ...
   ```
 
