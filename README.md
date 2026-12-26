@@ -8,7 +8,7 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 25, 2026 at 18:14 UTC.
+> Last updated: December 26, 2026 at 00:49 UTC.
 
 ## December 24, 2026
 
@@ -945,21 +945,5 @@ Summary: 5 runs • 21 commits • 9 authors
   `posix.system.llseek` to match `std.Io.Threaded`. Other targets call
   `lseek_sym` (`lseek64` on `lfs64_abi` libc targets and `lseek`
   elsewhere).
-  ```
-
-## December 19, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50525593358)  
-Summary: 1 runs • 1 commits • 1 authors
-
-### Changes
-
-- [`ac79985`](https://github.com/ghostty-org/ghostty/commit/ac799855da576e1b5eb8c1853085228f5d48c72e) Update VOUCHED list ([#15649](https://github.com/ghostty-org/ghostty/issues/15649)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15645#discussioncomment-20550618)
-  from @jcollie.
-  
-  Vouch: @aster-void
   ```
 
