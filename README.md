@@ -8,15 +8,31 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 27, 2026 at 19:22 UTC.
+> Last updated: December 28, 2026 at 00:30 UTC.
 
 ## December 27, 2026
 
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/52035651326)  
-Summary: 1 runs • 2 commits • 2 authors
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/52189556609), [2](https://github.com/ghostty-org/ghostty/actions/runs/52181573843), [3](https://github.com/ghostty-org/ghostty/actions/runs/52035651326)  
+Summary: 3 runs • 4 commits • 3 authors
 
 ### Changes
 
+- [`dfee099`](https://github.com/ghostty-org/ghostty/commit/dfee099cf7a4b4f229bc9ecb1a258bc36c6f2a52) Update VOUCHED list ([#15731](https://github.com/ghostty-org/ghostty/issues/15731)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15730#discussioncomment-20812811)
+  from @trag1c.
+  
+  Vouch: @eikehein
+  ```
+- [`29489b8`](https://github.com/ghostty-org/ghostty/commit/29489b89cc455b9a227c29d8e85525a2c641bbda) Update VOUCHED list ([#15728](https://github.com/ghostty-org/ghostty/issues/15728)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15720#discussioncomment-20811510)
+  from @jcollie.
+  
+  Vouch: @m-cro
+  ```
 - [`b9a08b5`](https://github.com/ghostty-org/ghostty/commit/b9a08b5b7a6afe24f1456184e19b1d24550b98c4) deps: Update iTerm2 color schemes ([@mitchellh](https://github.com/mitchellh))
 - [`277bf81`](https://github.com/ghostty-org/ghostty/commit/277bf810a6c08c4e8460c2afd7d2d00ce92bfb6d) Update iTerm2 colorschemes ([#15717](https://github.com/ghostty-org/ghostty/issues/15717)) ([@jcollie](https://github.com/jcollie))
   ```text
@@ -722,51 +738,5 @@ Summary: 3 runs • 4 commits • 3 authors
   
   
   </details>
-  ```
-
-## December 21, 2026
-
-Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/50882933694), [2](https://github.com/ghostty-org/ghostty/actions/runs/50737059894)  
-Summary: 2 runs • 4 commits • 2 authors
-
-### Changes
-
-- [`546aed3`](https://github.com/ghostty-org/ghostty/commit/546aed3779c827bacceacc66dac884916ff73992) Update VOUCHED list ([#15668](https://github.com/ghostty-org/ghostty/issues/15668)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
-  ```text
-  Triggered by [discussion
-  comment](https://github.com/ghostty-org/ghostty/discussions/15667#discussioncomment-20604009)
-  from @jcollie.
-  
-  Vouch: @zariel
-  ```
-- [`b6752b7`](https://github.com/ghostty-org/ghostty/commit/b6752b7146511b684fa850f04b2d06ac1c13f690) gtk: release dmabuf frame fds with a single errdefer ([@jcollie](https://github.com/jcollie))
-  ```text
-  rebuildDmabufTexture owns the frame's fds until GTK takes them with the
-  built texture. Close them with one errdefer at the top of the function
-  rather than a catch on the plane allocation plus a second errdefer on
-  the copied planes.
-  
-  GDK installs the destroy notify only once a build succeeds, so a failed
-  build never calls dmabufDestroy. After a successful build the texture
-  owns the planes, so mark the rest of the function infallible with
-  errdefer comptime unreachable.
-  ```
-- [`2df84ef`](https://github.com/ghostty-org/ghostty/commit/2df84ef88d91775581243be2b5a0f9b9c31853a5) gtk: forbid errors after a memory texture's bytes own its pixels ([@jcollie](https://github.com/jcollie))
-  ```text
-  Once glib.Bytes.newWithFreeFunc returns, the bytes own the holder and
-  free it through memoryDestroy. Replace errdefer bytes.unref(), which
-  never ran and would have freed the holder before the errdefer above it
-  freed it again, with errdefer comptime unreachable.
-  ```
-- [`5123a91`](https://github.com/ghostty-org/ghostty/commit/5123a918e0fcac363bbeeb8fbb906a72eaa7a6d8) gtk: tighten frame ownership in texture rebuilds ([#15654](https://github.com/ghostty-org/ghostty/issues/15654)) ([@jcollie](https://github.com/jcollie))
-  ```text
-  `RenderSurface` owns an exported frame's data until GTK takes it, and
-  each rebuild function now says so in one place. `rebuildDmabufTexture`
-  closes the frame's fds with a single `errdefer` at the top, instead of a
-  catch on the plane allocation plus a second `errdefer` on the copied
-  planes. After each hand-off, any error would free the data twice, so
-  both functions now make the remaining code infallible at compile time
-  
-  AI disclosure: Claude Code was used in the development of this PR.
   ```
 
