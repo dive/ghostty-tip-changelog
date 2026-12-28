@@ -8,7 +8,78 @@
 >
 > Entries are grouped by UTC day and combine commits across all successful runs for each day.
 >
-> Last updated: December 28, 2026 at 00:30 UTC.
+> Last updated: December 28, 2026 at 10:45 UTC.
+
+## December 28, 2026
+
+Runs: [1](https://github.com/ghostty-org/ghostty/actions/runs/52270992707), [2](https://github.com/ghostty-org/ghostty/actions/runs/52249584950), [3](https://github.com/ghostty-org/ghostty/actions/runs/52242950472)  
+Summary: 3 runs • 4 commits • 4 authors
+
+### Changes
+
+- [`bd736a5`](https://github.com/ghostty-org/ghostty/commit/bd736a58a0c0e8218f91a0fc33be3dd91f330b85) macos: add unit tests for QuickTerminalSize ([#15699](https://github.com/ghostty-org/ghostty/issues/15699)) ([@mackness](https://github.com/mackness))
+  ```text
+  The config cases verify the `quick-terminal-size` values can be loaded
+  from a temporary config file on the Zig side, passed through the C
+  bridge and arrive on the Swift side with the expected primary and
+  secondary values.
+  
+  Swift's
+  [QuickTerminalSize.calculate](https://github.com/ghostty-org/ghostty/blob/8bb0aac1959b8e260206301d1f7462385ce5a39b/macos/Sources/Features/QuickTerminal/QuickTerminalSize.swift#L52)
+  is a near direct port of the Zig implementation so I decided to port the
+  existing test
+  [cases](https://github.com/ghostty-org/ghostty/blob/8bb0aac1959b8e260206301d1f7462385ce5a39b/src/config/Config.zig?plain=1#L9853)
+  rather than design new ones from scratch.
+  
+  While porting the cases, I noticed Zig's
+  [toPixels](https://github.com/ghostty-org/ghostty/blob/8bb0aac1959b8e260206301d1f7462385ce5a39b/src/config/Config.zig?plain=1#L9660)
+  truncates to the whole number and discards the fractional part, Swift's
+  [toPixels](https://github.com/ghostty-org/ghostty/blob/8bb0aac1959b8e260206301d1f7462385ce5a39b/macos/Sources/Features/QuickTerminal/QuickTerminalSize.swift#L44)
+  doesn't. I ported the tests to match Swift's current behavior but if
+  that's not intentional I can update the Swift implementation to
+  truncate. In practice the diff probably isn't a big deal.
+  
+  AI disclosure: I used Claude Fable 5.2 to draft the change. I reviewed
+  and understand every line and can defend the decisions made.
+  ```
+- [`1436d54`](https://github.com/ghostty-org/ghostty/commit/1436d540f3b2d8647e7fbd12f4b15f06cb39e9a1) gtk: release the right button when the context menu opens ([@jcollie](https://github.com/jcollie))
+  ```text
+  The context menu opens on the right button's press, and its popover
+  then grabs the pointer, so the release usually goes to the popover and
+  never reaches the surface. The core keeps the right button pressed
+  until the next release it does see: the inspector shows it held, and a
+  program that later turns on button-event mouse tracking gets plain
+  motion reported as a right-button drag.
+  
+  Release the button in the core as soon as the menu is shown. A release
+  that GTK does deliver afterwards only sets the same state again.
+  
+  Fixes #15662
+  ```
+- [`81c9ee7`](https://github.com/ghostty-org/ghostty/commit/81c9ee7b1b9fc6870bc707fb611ff0b541b8631e) gtk: release the right button when the context menu opens ([#15663](https://github.com/ghostty-org/ghostty/issues/15663)) ([@pluiedev](https://github.com/pluiedev))
+  ```text
+  The context menu opens on the right button's press, and its popover then
+  grabs the pointer, so the release usually goes to the popover and never
+  reaches the surface. The core keeps the right button pressed until the
+  next release it does see: the inspector shows it held, and a program
+  that later turns on button-event mouse tracking gets plain motion
+  reported as a right-button drag.
+  
+  Release the button in the core as soon as the menu is shown. A release
+  that GTK does deliver afterwards only sets the same state again.
+  
+  Fixes #15662
+  
+  AI disclosure: Claude Code was used in the development of this PR.
+  ```
+- [`08b3485`](https://github.com/ghostty-org/ghostty/commit/08b34856f979f6965f5d4566d0a58384e0a3a43c) Update VOUCHED list ([#15734](https://github.com/ghostty-org/ghostty/issues/15734)) ([@ghostty-vouch[bot]](https://github.com/apps/ghostty-vouch))
+  ```text
+  Triggered by [discussion
+  comment](https://github.com/ghostty-org/ghostty/discussions/15733#discussioncomment-20822228)
+  from @jcollie.
+  
+  Vouch: @hermanmalik
+  ```
 
 ## December 27, 2026
 
